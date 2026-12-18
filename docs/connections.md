@@ -26,7 +26,7 @@ GET /api/browser-profiles
 
 ### Core — 18 площадок
 
-**Подключены:** СМИ, ВКонтакте, Telegram, YouTube, Дзен, Одноклассники, TenChat, Rutube, Яндекс.Карты, 2ГИС, Avito.
+**Подключены:** СМИ, ВКонтакте, Telegram, YouTube, Дзен, Одноклассники, TenChat, Rutube, Яндекс.Карты, 2ГИС, Google Maps, Avito, Отзовик, IRecommend, Yell.
 
 **Запланированы:** Одноклассники, TenChat, MAX, Google Maps, Отзовик, IRecommend, Flamp, Zoon, Yell.
 

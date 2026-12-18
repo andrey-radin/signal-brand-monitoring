@@ -192,3 +192,5 @@ docker run --rm -p 127.0.0.1:8000:8000 -v signal-data:/data signal
 - [Резервные копии и восстановление](docs/backup-recovery.md) — проверенные копии SQLite и ежедневное задание Windows.
 - [Локальный релиз Windows](docs/release.md) — снимок исходников, проверка архива, установка и откат.
 - [AGENTS.md](AGENTS.md) — процесс разработки и проверок ANCHOR7.
+- [CHANGELOG.md](CHANGELOG.md) — история выпусков.
+- [Dockerfile](Dockerfile) — контейнерный запуск API и интерфейса.

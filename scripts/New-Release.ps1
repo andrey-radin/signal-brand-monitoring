@@ -16,8 +16,10 @@ $output = if ([IO.Path]::IsPathRooted($OutputDirectory)) {
 } else { [IO.Path]::GetFullPath((Join-Path $root $OutputDirectory)) }
 
 # Exact top-level files; subtrees also require an allowed extension below.
-$rootFiles = @('README.md', 'AGENTS.md', 'anchor.toml', '.gitignore',
-    'requirements-api.txt', 'requirements-telegram.txt', 'requirements-runtime.lock', 'serve.pyw', 'install-monitor.ps1', 'install-backup.ps1')
+$rootFiles = @('README.md', 'AGENTS.md', 'anchor.toml', '.gitignore', 'CHANGELOG.md', 'Dockerfile',
+    '.dockerignore', 'ruff.toml', 'requirements-api.txt', 'requirements-telegram.txt',
+    'requirements-runtime.lock', 'requirements-dev.txt', 'serve.pyw', 'install-monitor.ps1',
+    'install-backup.ps1')
 $trees = @('src', 'tests', 'docs', 'anchor', 'scripts', '.github/workflows',
     'web/app', 'web/public')
 $webFiles = @('web/package.json', 'web/package-lock.json', 'web/nuxt.config.ts', 'web/tsconfig.json')
