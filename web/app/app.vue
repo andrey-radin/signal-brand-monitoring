@@ -486,25 +486,21 @@ async function saveTriage(m: Mention) {
     triaging.value = triaging.value.filter(item => item !== pendingKey)
   }
 }
-async function saveReply(m: Mention) {
-  const key = brand.value
-  const pendingKey = `${key}:reply:${m.url}`
-  if (triaging.value.includes(pendingKey)) return
-  triaging.value.push(pendingKey)
-  actionError.value = ''
-  try {
-    const result = await $fetch<{ reply: string; reply_at: string | null }>('/api/triage/reply', {
-      method: 'PUT', query: { brand: key }, body: { url: m.url, reply: m.reply },
-    })
-    m.reply = result.reply
-    m.reply_at = result.reply_at
-  } catch (error) {
-    if (brand.value !== key) return
-    const detail = (error as { data?: { detail?: unknown } }).data?.detail
-    actionError.value = typeof detail === 'string' ? detail : 'Не удалось сохранить ответ.'
-  } finally {
-    triaging.value = triaging.value.filter(item => item !== pendingKey)
+const replyLabels = { saving: 'Сохраняем…', saved: 'Сохранено', error: 'Не сохранено' }
+async function saveReplyText(url: string, reply: string, brandKey: string) {
+  const result = await $fetch<{ reply: string; reply_at: string | null }>('/api/triage/reply', {
+    method: 'PUT', query: { brand: brandKey }, body: { url, reply },
+  })
+  const mention = data.value?.mentions.find(item => item.url === url)
+  if (mention) {
+    mention.reply = result.reply
+    mention.reply_at = result.reply_at
   }
+}
+const { states: replyStates, queue: queueReply, flush: flushReply } = useReplyDrafts(saveReplyText)
+function replyLabel(url: string) {
+  const state = replyStates.value[url]
+  return state ? replyLabels[state] : ''
 }
 async function downloadReport(format: 'html' | 'json') {
   try {
@@ -760,10 +756,14 @@ onUnmounted(() => {
               <div><small>С фрагментом текста</small><b>{{ Math.round(stats.excerpt_coverage * 100) }}%</b></div>
             </div>
             <h3>По дням</h3>
-            <div class="day-chart" role="img" :aria-label="`Упоминания по дням за ${stats.days} дней`">
-              <div v-for="d in daily" :key="d.day" class="day" :title="`${d.day}: ${d.total}`"><i :style="{height: (100*d.total/dailyMax)+'%'}"/></div>
+            <div class="day-chart" aria-hidden="true">
+              <div v-for="d in daily" :key="d.day" class="day" :title="`${d.day}: ${d.total}`"><i :style="{height: d.total ? Math.max(2, 100*d.total/dailyMax)+'%' : '0'}"/></div>
             </div>
-            <p class="chart-caption">Максимум за день: {{ dailyMax }} · наведите на столбец, чтобы увидеть дату</p>
+            <p class="chart-caption">Максимум за день: {{ dailyMax }} · значения по дням доступны ниже</p>
+            <details class="chart-data">
+              <summary>Значения по дням</summary>
+              <ul><li v-for="d in daily" :key="d.day"><span>{{ d.day }}</span><b>{{ d.total }}</b></li></ul>
+            </details>
             <p v-if="!stats.total" class="notice">За выбранный период упоминаний нет.</p>
             <h3>По площадкам</h3>
             <ul class="bars"><li v-for="(n,p) in stats.by_platform" :key="p"><span>{{ labels[p as Platform] }}</span><i :style="{width: (100*n/Math.max(1,stats.total))+'%'}"/><b>{{ n }}</b></li></ul>
@@ -785,7 +785,8 @@ onUnmounted(() => {
             <ul class="bars match-locations"><li v-for="(n,kind) in stats.matched_in" :key="kind"><span>{{ matchLabels[kind as keyof typeof matchLabels] || 'Место совпадения не сохранено' }}</span><b>{{ n }}</b></li></ul>
           </template>
         </template>
-        <p v-else-if="!data" role="status">Загрузка…</p>
+        <p v-else-if="!data && !feedError" role="status">Загрузка…</p>
+        <div v-else-if="!data" class="bar bad"><span role="alert">{{ feedError }}</span><button class="link" @click="load">Повторить</button></div>
         <template v-else-if="view==='history'">
           <p v-if="!data.runs.length">Проверок пока нет</p>
           <article v-for="(r,index) in data.runs" :key="index">
@@ -830,7 +831,7 @@ onUnmounted(() => {
           </div>
           <p v-if="!data.total">{{ current.running ? 'Ищем публикации…' : showHidden ? 'По этим фильтрам скрытых нет.' : search || platform || source || domain || sentiment || triageStatus || triageTag ? 'По этим фильтрам ничего не найдено.' : 'Упоминаний пока нет. Посмотрите результаты проверок в истории.' }}<button v-if="search || platform || source || domain || sentiment || triageStatus || triageTag || showHidden" class="link" @click="reset">Сбросить фильтры</button></p>
           <article v-for="(m,index) in data.mentions" :key="m.url">
-            <div class="meta"><b>{{ m.source }}</b><span :class="'p-'+m.platform">{{ labels[m.platform] }}</span><span v-if="m.sentiment" :class="'s-'+m.sentiment">{{ sentimentLabels[m.sentiment] }}</span><button class="end hide" :aria-label="(m.hidden ? 'Вернуть' : 'Скрыть') + ' упоминание «' + m.title + '»'" :disabled="hiding === m.url" @click="toggleHidden(m, index)">{{ m.hidden ? 'Вернуть' : 'Скрыть' }}</button></div>
+            <div class="meta"><b>{{ m.source }}</b><span v-if="labels[m.platform] !== m.source" :class="'p-'+m.platform">{{ labels[m.platform] }}</span><span v-if="m.sentiment" :class="'s-'+m.sentiment">{{ sentimentLabels[m.sentiment] }}</span><button class="end hide" :aria-label="(m.hidden ? 'Вернуть' : 'Скрыть') + ' упоминание «' + m.title + '»'" :disabled="hiding === m.url" @click="toggleHidden(m, index)">{{ m.hidden ? 'Вернуть' : 'Скрыть' }}</button></div>
             <div class="mention-dates"><time v-if="m.published" :datetime="m.published">Опубликовано: {{ date(m.published) }}</time><span v-else>Дата публикации неизвестна</span><time :datetime="m.found_at.replace(' ', 'T') + 'Z'">Обнаружено: {{ date(m.found_at.replace(' ', 'T') + 'Z') }}</time></div>
             <a :href="m.url" target="_blank" rel="noopener noreferrer">{{ m.title }}<ArrowUpRight /></a>
             <p v-if="m.excerpt && m.matched_in" class="excerpt"><strong>{{ matchLabels[m.matched_in] }}</strong> · {{ m.excerpt }}</p>
@@ -841,9 +842,10 @@ onUnmounted(() => {
               <input v-model="m.triage_note" :disabled="triaging.includes(`${brand}:${m.url}`)" maxlength="1000" placeholder="Заметка" aria-label="Заметка к упоминанию" @change="saveTriage(m)">
             </div>
             <div class="bar reply">
-              <input v-model="m.reply" :disabled="triaging.includes(`${brand}:reply:${m.url}`)" maxlength="2000" placeholder="Черновик ответа" aria-label="Черновик ответа">
-              <button :disabled="triaging.includes(`${brand}:reply:${m.url}`)" @click="saveReply(m)">Сохранить ответ</button>
-              <small v-if="m.reply_at" class="end">Сохранён {{ date(m.reply_at) }}</small>
+              <input v-model="m.reply" :disabled="triaging.includes(`${brand}:reply:${m.url}`)" maxlength="2000" placeholder="Черновик ответа" aria-label="Черновик ответа" @input="queueReply(m.url, m.reply, brand)">
+              <button :disabled="triaging.includes(`${brand}:reply:${m.url}`)" @click="flushReply(m.url, m.reply, brand)">Сохранить ответ</button>
+              <small v-if="replyStates[m.url]" class="end">{{ replyLabel(m.url) }}</small>
+              <small v-else-if="m.reply_at" class="end">Сохранён {{ date(m.reply_at) }}</small>
             </div>
           </article>
           <div v-if="data.total > 30" class="bar pages">

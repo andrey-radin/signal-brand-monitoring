@@ -311,5 +311,10 @@
       <text>Search public Google Maps places by brand through a browser session or offline fixture, extract name, rating, address, category, phone, native place id, canonical place URL and provenance, match brand variants and exclusions, deduplicate by place URL, bound places and scrolling, report consent, captcha, blocked or empty pages explicitly, support an offline fixture and use a ready Google Maps profile. Reviews beyond the public limited page are out of scope until a login or API is available.</text>
       <source>user-comment:2026-12-18 public reviews</source>
     </code>
+    <code id="REQ-DISC-066" type="req" status="accepted">
+      <title>Workspace UI resilience and accessibility</title>
+      <text>The workspace shows a retryable error instead of an endless loading state when the first feed load fails, paginates reviews beyond the first page, autosaves reply drafts with a pending state and warns before leaving with unsaved drafts, exposes day-chart values without hovering, avoids duplicate source and platform badges, and keeps touch controls at least 44 pixels tall on narrow screens.</text>
+      <source>user-comment:2026-12-18 UX audit fixes</source>
+    </code>
   </codes>
 </registry>

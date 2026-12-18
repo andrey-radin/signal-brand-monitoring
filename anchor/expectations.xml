@@ -248,4 +248,8 @@
     <statement>Google Maps place cards are saved once with name, rating, address, category, phone, native place id, canonical URL and provenance, duplicates, foreign hosts and excluded text are skipped, topics stay isolated, places and scrolling are bounded, consent, captcha, blocked and empty pages fail explicitly, an offline fixture works, a ready profile runs collection and the public fallback cleans up</statement>
     <evidence kind="log" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-066" requirement="REQ-DISC-066" kind="manual">
+    <statement>Browser checks at 375, 768 and 1440 pixels show a retryable feed error instead of endless loading, reviews loaded beyond 30 records, reply drafts saved automatically with a pending state and an unload guard, day-chart values readable without hover, no duplicate source/platform badge, and touch controls at least 44 pixels tall on narrow screens</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

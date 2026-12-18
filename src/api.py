@@ -35,6 +35,8 @@
 #              accepts="browser_profile_list, browser_profile_login, browser_profile_clear" proof="log" logs="browser.profile.changed">EXP-DISC-050 The local API lists browser profiles without cookie contents or paths, runs injected login, returns explicit failures and clears only with confirmation</invariant>
 #   <invariant id="INV-DISC-065" requirement="REQ-DISC-061" checks="EXP-DISC-061"
 #              accepts="reviews_list, Review, Reviews, ReplyInput, triage_reply" proof="log" logs="reviews.loaded">EXP-DISC-061 The reviews endpoint lists only review-like mentions of one topic with source, platform, author, rating, body, provenance, reply draft and triage, filters by platform and text, paginates deterministically and exposes no other topic</invariant>
+#   <invariant id="INV-DISC-070" requirement="REQ-DISC-066" checks="EXP-DISC-066"
+#              accepts="workspace, reviews_list, triage_reply" proof="manual">EXP-DISC-066 The workspace shows a retryable first-load error, paginates reviews, autosaves reply drafts with an unload guard, exposes day-chart values, avoids duplicate source/platform badges and keeps 44px touch controls on narrow screens</invariant>
 # </anchor7>
 """Локальное рабочее место мониторинга."""
 
