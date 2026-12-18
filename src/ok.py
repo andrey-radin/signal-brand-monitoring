@@ -202,8 +202,21 @@ def _saved_handles(db: sqlite3.Connection, key: str) -> list[str]:
         'SELECT source FROM social_sources WHERE brand=? AND platform=? ORDER BY rowid', (key, 'ok'))]
 
 
+def _saved_sites(db: sqlite3.Connection, key: str) -> list[str]:
+    """Домены бренда из карточек компаний, если таблица карточек уже есть."""
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cards'").fetchone():
+        return []
+    sites = []
+    for (website,) in db.execute('SELECT DISTINCT website FROM cards WHERE brand=?', (key,)):
+        text = str(website or '').strip()
+        host = urlsplit(text).hostname if text else None
+        if host and host not in sites:
+            sites.append(host)
+    return sites
+
+
 def _handles(db: sqlite3.Connection, key: str, queries: list[str],
-             groups: list[str] | None) -> list[str]:
+             groups: list[str] | None, sites: list[str] | None = None) -> list[str]:
     """Собрать до трёх групп: явные, с сайта бренда, сохранённые и похожие на ник."""
     db.execute('''CREATE TABLE IF NOT EXISTS social_sources (
         brand TEXT, platform TEXT, source TEXT, PRIMARY KEY(brand, platform, source))''')
@@ -211,7 +224,8 @@ def _handles(db: sqlite3.Connection, key: str, queries: list[str],
     if explicit:
         unique = list(dict.fromkeys(explicit))[:3]
     else:
-        candidates = [*_site_handles(queries), *_saved_handles(db, key)]
+        domains = [*queries, *(sites or []), *_saved_sites(db, key)]
+        candidates = [*_site_handles(domains), *_saved_handles(db, key)]
         candidates += [q for q in queries
                        if re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{2,63}', q)]
         unique = list(dict.fromkeys(_handle(value) for value in candidates))[:3]
@@ -270,8 +284,8 @@ def _live_pages(handles: list[str], scrolls: int) -> tuple[list[dict], str]:
 
 def discover_ok(db: sqlite3.Connection, brand: str, fixture: dict | None = None,
                 *, queries: list[str] | None = None, exclusions: tuple[str, ...] = (),
-                groups: list[str] | None = None, scrolls: int = 1,
-                topic: str | None = None) -> tuple[int, int]:
+                groups: list[str] | None = None, sites: list[str] | None = None,
+                scrolls: int = 1, topic: str | None = None) -> tuple[int, int]:
     """Сохранить совпавшие посты групп OK; вернуть (sources, mentions)."""
     key, _ = _query(brand, topic)
     patterns = [_query(term)[1] for term in (queries or [brand])]
@@ -294,7 +308,7 @@ def discover_ok(db: sqlite3.Connection, brand: str, fixture: dict | None = None,
         provenance = {'platform': 'ok', 'access': 'public_web', 'fixture': True}
     else:
         from playwright.sync_api import Error as PlaywrightError
-        handles = _handles(db, key, queries or [brand], groups)
+        handles = _handles(db, key, queries or [brand], groups, sites)
         try:
             pages, method = _live_pages(handles, scrolls)
         except ValueError:
@@ -337,6 +351,7 @@ def _main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('brand')
     parser.add_argument('--group', action='append', default=[], help='Группа OK или ссылка ok.ru')
+    parser.add_argument('--site', action='append', default=[], help='Сайт бренда для поиска ссылки на OK')
     parser.add_argument('--alias', action='append', default=[])
     parser.add_argument('--exclude', action='append', default=[])
     parser.add_argument('--fixture', type=Path, help='JSON-фикстура вместо браузера')
@@ -351,7 +366,8 @@ def _main() -> None:
         with closing(sqlite3.connect(args.db)) as db:
             sources, mentions = discover_ok(
                 db, args.brand, fixture, queries=queries,
-                exclusions=tuple(args.exclude), groups=args.group, scrolls=args.scrolls)
+                exclusions=tuple(args.exclude), groups=args.group, sites=args.site,
+                scrolls=args.scrolls)
         print(f'ok.completed new_sources={sources} new_mentions={mentions}')
     except (ValueError, sqlite3.Error) as error:
         parser.exit(1, f'{error}\n')

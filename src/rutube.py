@@ -37,6 +37,9 @@ def _get_json(url: str) -> dict:
         with urlopen(request, timeout=20) as response:
             raw = response.read(4_000_000)
     except HTTPError as exc:
+        if exc.code == 404:
+            # Пустая выдача поиска/комментариев: не ошибка доступа.
+            return {'results': [], 'next': None}
         blocked = ' — Rutube ограничил доступ' if exc.code in (403, 429) else ''
         raise ValueError(f'Rutube HTTP {exc.code}{blocked}') from None
     except OSError as exc:

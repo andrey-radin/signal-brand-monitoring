@@ -11,7 +11,7 @@ from src.schedule import _init
 
 class ReportsTest(unittest.TestCase):
     def setUp(self):
-        from anchor7.runtime import attach
+        from tests.support import attach
         attach(logging.getLogger('reports'), expectation='EXP-DISC-044', anchor='src/reports.py#build_report')
         self.db = sqlite3.connect(':memory:')
         self.addCleanup(self.db.close)

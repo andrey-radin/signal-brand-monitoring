@@ -2,7 +2,7 @@ import logging
 import sqlite3
 import unittest
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.cards import (COLUMNS, delete_card, detect_duplicates, export_cards,
                        import_cards, init_cards, list_cards, save_card)
 

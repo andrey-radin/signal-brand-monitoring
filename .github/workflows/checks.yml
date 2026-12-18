@@ -1,0 +1,41 @@
+name: Windows checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Create project environment
+        run: python -m venv .venv
+      - name: Install runtime and development dependencies
+        run: .\.venv\Scripts\python.exe -m pip install -r requirements-runtime.lock -r requirements-dev.txt
+      - name: Install web dependencies from lock
+        run: npm.cmd --prefix web ci
+      - name: Typecheck web
+        run: npm.cmd --prefix web run check
+      - name: Build web
+        run: npm.cmd --prefix web run build
+      - name: Lint Python
+        run: .\.venv\Scripts\ruff.exe check src tests scripts serve.pyw
+      - name: Regression
+        run: .\.venv\Scripts\python.exe -m unittest discover -s tests

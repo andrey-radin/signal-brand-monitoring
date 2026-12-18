@@ -6,7 +6,7 @@ from contextlib import closing
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
-from anchor7.testing import evidence
+from tests.support import evidence
 from src.monitor import monitor
 
 

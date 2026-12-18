@@ -1,9 +1,9 @@
-import logging
+﻿import logging
 import tempfile
 import unittest
 from pathlib import Path
 
-from anchor7.runtime import EvidenceHandler, attach
+from tests.support import EvidenceHandler, attach
 from src.browser_profiles import (clear_profile, enroll_profile, profile_directory,
                                   profile_root, profile_status, record_profile_check,
                                   run_with_profile)

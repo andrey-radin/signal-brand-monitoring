@@ -7,8 +7,8 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.parse import quote
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.dzen import _collect_live_page, discover_dzen
 from src.monitor import monitor
 from src.records import get_record

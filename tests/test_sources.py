@@ -1,7 +1,7 @@
 import logging
 import unittest
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.sources import configured_package, default_package, get_source, packages, sources
 
 

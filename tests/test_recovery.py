@@ -9,8 +9,8 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.discovery import _fetch, _publisher_bytes, direct_news
 from src.monitor import monitor
 

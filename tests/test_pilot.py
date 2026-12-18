@@ -5,8 +5,8 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.pilot import pilot_report
 
 

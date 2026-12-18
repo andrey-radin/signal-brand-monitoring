@@ -4,8 +4,8 @@ import sqlite3
 import unittest
 from unittest.mock import patch
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.media import ARCHIVE, search_media
 
 

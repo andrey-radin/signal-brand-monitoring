@@ -2,7 +2,7 @@ import logging
 import sqlite3
 import unittest
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.sentiment import analyze, analyze_many, annotate
 
 

@@ -13,7 +13,7 @@ class TriageTest(unittest.TestCase):
     URL_OTHER = 'https://example.org/news/other'
 
     def setUp(self):
-        from anchor7.runtime import attach
+        from tests.support import attach
         import logging
         attach(logging.getLogger('triage'), expectation='EXP-DISC-045', anchor='src/triage.py#set_triage')
         self.db = sqlite3.connect(':memory:')
@@ -187,7 +187,7 @@ class TriageTest(unittest.TestCase):
                 self.assertEqual(self.mention_row('орбита', self.URL1)[3], 'Первая')
 
     def test_reply_draft_round_trip_clear_and_keeps_triage(self):
-        from anchor7.runtime import attach
+        from tests.support import attach
         attach(logging.getLogger('replies'), expectation='EXP-DISC-060',
                anchor='src/triage.py#set_reply')
         self.add_mention(self.URL1)

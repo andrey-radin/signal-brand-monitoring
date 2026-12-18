@@ -4,8 +4,8 @@ import sqlite3
 import unittest
 from unittest.mock import patch
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.reviews import collect_maps
 
 SEARCH = 'https://yandex.ru/maps/?text=Qegg'

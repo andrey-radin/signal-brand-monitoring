@@ -150,6 +150,8 @@ def _connection() -> sqlite3.Connection:
     db = sqlite3.connect(DATABASE, timeout=15)
     db.row_factory = sqlite3.Row
     db.create_function('normalize', 1, _normalize)
+    db.execute('PRAGMA journal_mode=WAL')
+    db.execute('PRAGMA foreign_keys=ON')
     return db
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.monitor import monitor
 from src.records import get_record
 from src.rutube import discover_rutube
@@ -106,6 +106,12 @@ class RutubeTest(unittest.TestCase):
                 discover_rutube(self.db, 'Orbit', None)
         self.assertIn('429', str(caught.exception))
         self.assertIn('ограничил', str(caught.exception))
+
+    def test_live_404_is_an_empty_result(self):
+        error = HTTPError('https://rutube.ru/api/search/video/', 404, 'Not Found', {}, None)
+        with patch('src.rutube.urlopen', side_effect=error):
+            self.assertEqual(discover_rutube(self.db, 'Orbit', None), (0, 0))
+        self.assertEqual(self.db.execute('SELECT count(*) FROM mentions').fetchone()[0], 0)
 
     def test_monitor_fixture_routes_rutube(self):
         added, errors = monitor(self.db, 'Orbit', ['Orbit'], ['rutube'], fixtures=FIXTURE.parent)

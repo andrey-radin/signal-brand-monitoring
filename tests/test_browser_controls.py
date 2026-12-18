@@ -1,4 +1,4 @@
-import io
+﻿import io
 import logging
 import os
 import tempfile
@@ -7,7 +7,7 @@ from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
-from anchor7.runtime import EvidenceHandler, attach
+from tests.support import EvidenceHandler, attach
 from fastapi.testclient import TestClient
 
 from src.api import app

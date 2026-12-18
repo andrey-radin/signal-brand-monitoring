@@ -6,8 +6,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.discovery import _publisher_bytes, _sitemap_entries, direct_news, discover
 from src.monitor import CONNECTORS, monitor, _variants
 

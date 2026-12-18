@@ -6,8 +6,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.monitor import monitor
 from src.ok import _handles, discover_ok
 from src.records import get_record
@@ -185,6 +185,17 @@ class OkTest(unittest.TestCase):
                              ['Orbit.Official'])
         self.assertEqual(_handles(self.db, 'orbit', ['orbit.example'], []),
                          ['orbit', 'Orbit.Official'])
+
+    def test_handles_come_from_brand_domain_in_cards(self):
+        self.db.execute('''CREATE TABLE cards (id INTEGER PRIMARY KEY, brand TEXT, name TEXT,
+            address TEXT, phone TEXT, website TEXT, platform TEXT, platform_id TEXT,
+            status TEXT, rating REAL, reviews INTEGER, checked INTEGER, note TEXT)''')
+        self.db.execute("INSERT INTO cards(brand, name, website) VALUES ('orbit','Orbit', 'https://orbit.ru/')")
+        self.db.commit()
+        page = b'<a href="https://ok.ru/orbit-official">Orbit</a>'
+        with patch('src.ok._publisher_bytes', return_value=page) as read:
+            self.assertEqual(_handles(self.db, 'orbit', ['Orbit Brand'], []), ['orbit-official'])
+        self.assertEqual(read.call_args.args[0], 'orbit.ru')
 
     def test_monitor_fixture_route_and_platform_error(self):
         added, errors = monitor(self.db, 'Orbit', ['Orbit'], ['ok'], fixtures=FIXTURE.parent)

@@ -7,8 +7,8 @@ from urllib.error import HTTPError
 from pathlib import Path
 from unittest.mock import patch
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.youtube import discover_youtube
 
 

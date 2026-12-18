@@ -200,6 +200,8 @@ def _main() -> None:
     args = parser.parse_args()
     try:
         with closing(sqlite3.connect(args.db, timeout=15)) as db:
+            db.execute('PRAGMA journal_mode=WAL')
+            db.execute('PRAGMA foreign_keys=ON')
             _init(db)
             if args.action == 'save':
                 _save(db, args.brand, args.alias, args.exclude, args.minutes, args.platform or list(CONNECTORS))

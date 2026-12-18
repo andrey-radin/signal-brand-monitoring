@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.records import save_record
 from src.reports import list_exports, remove_export, run_exports, save_export
 from src.schedule import _init, _save

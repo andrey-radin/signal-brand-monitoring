@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.avito import discover_avito
 
 FIXTURE = Path(__file__).with_name('avito.html').read_text(encoding='utf-8')

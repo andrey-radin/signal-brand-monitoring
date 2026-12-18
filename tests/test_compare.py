@@ -7,7 +7,7 @@ from src.discovery import _normalize
 
 class CompareTest(unittest.TestCase):
     def setUp(self):
-        from anchor7.runtime import attach
+        from tests.support import attach
         import logging
         attach(logging.getLogger('compare'), expectation='EXP-DISC-042', anchor='src/compare.py#compare_topics')
         self.db = sqlite3.connect(':memory:')

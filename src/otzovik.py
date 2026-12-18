@@ -141,22 +141,26 @@ def _open(context, url: str):
     return page
 
 
-def _collect(context, query: str, max_products: int, max_reviews: int) -> list[dict]:
+def _collect(context, queries: list[str], max_products: int, max_reviews: int) -> list[dict]:
     from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
-    page = _open(context, SEARCH + quote(query, safe=''))
-    try:
-        page.wait_for_selector('a[href^="/reviews/"]', timeout=8000)
-    except PlaywrightTimeoutError:
-        pass
-    page.wait_for_timeout(300)
-    search = page.evaluate(_EXTRACT_SEARCH)
-    if not isinstance(search, dict):
-        raise ValueError('Неверный ответ поиска Отзовика')
-    if search.get('captcha'):
-        raise ValueError('Отзовик запросил капчу')
-    if search.get('blocked'):
-        raise ValueError('Отзовик ограничил доступ')
-    products = [row for row in search.get('products') or [] if isinstance(row, dict)][:max_products]
+    products = []
+    for query in queries[:3]:
+        page = _open(context, SEARCH + quote(query, safe=''))
+        try:
+            page.wait_for_selector('a[href^="/reviews/"]', timeout=8000)
+        except PlaywrightTimeoutError:
+            pass
+        page.wait_for_timeout(300)
+        search = page.evaluate(_EXTRACT_SEARCH)
+        if not isinstance(search, dict):
+            raise ValueError('Неверный ответ поиска Отзовика')
+        if search.get('captcha'):
+            raise ValueError('Отзовик запросил капчу')
+        if search.get('blocked'):
+            raise ValueError('Отзовик ограничил доступ')
+        products = [row for row in search.get('products') or [] if isinstance(row, dict)][:max_products]
+        if products:
+            break
     if not products:
         raise ValueError('Отзовик не вернул товары для бренда')
     items = []
@@ -185,16 +189,17 @@ def _collect(context, query: str, max_products: int, max_reviews: int) -> list[d
     return items
 
 
-def _live(query: str, max_products: int, max_reviews: int) -> tuple[list[dict], str]:
+def _live(queries: list[str], max_products: int,
+          max_reviews: int) -> tuple[list[dict], str]:
     status = profile_status('otzovik')
     if status['state'] == 'ready':
         items = run_with_profile(
-            'otzovik', lambda context: _collect(context, query, max_products, max_reviews))
+            'otzovik', lambda context: _collect(context, queries, max_products, max_reviews))
         return items, 'browser_profile'
     with tempfile.TemporaryDirectory(prefix='signal-otzovik-') as folder:
         context, cleanup = _playwright_start(Path(folder), True)
         try:
-            items = _collect(context, query, max_products, max_reviews)
+            items = _collect(context, queries, max_products, max_reviews)
         finally:
             cleanup()
     return items, 'public_web'
@@ -220,7 +225,7 @@ def discover_otzovik(db: sqlite3.Connection, brand: str, fixture: dict | None = 
         from playwright.sync_api import Error as PlaywrightError
         query = (queries or [brand])[0]
         try:
-            raw, method = _live(query, max_products, max_reviews)
+            raw, method = _live(queries or [brand], max_products, max_reviews)
         except ValueError:
             raise
         except (PlaywrightError, OSError, RuntimeError) as exc:

@@ -4,7 +4,7 @@ import sqlite3
 import unittest
 from unittest.mock import patch
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.alerts import (delete_rule, deliver, evaluate, init_alerts, list_rules,
                         save_rule, telegram_transport)
 

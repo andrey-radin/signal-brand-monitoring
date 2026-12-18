@@ -6,8 +6,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
-from anchor7.runtime import attach
-from anchor7.testing import evidence
+from tests.support import attach
+from tests.support import evidence
 from src.monitor import monitor
 from src.otzovik import discover_otzovik
 from src.records import get_record
@@ -33,6 +33,8 @@ class FakePage:
 
     def evaluate(self, script):
         if 'products' in script:
+            if 'search_text=Empty' in self.url:
+                return {'title': 'Отзывы', 'products': [], 'blocked': False, 'captcha': False}
             return {'title': 'Отзывы', 'products': [
                 {'href': '/reviews/pizza_dodo_picca/', 'title': 'Пицца'}], 'blocked': False,
                 'captcha': False}
@@ -93,6 +95,17 @@ class OtzovikTest(unittest.TestCase):
                 patch('src.otzovik._playwright_start', return_value=(context, cleanup)):
             self.assertEqual(discover_otzovik(self.db, 'Orbit', None), (1, 1))
         cleanup.assert_called_once()
+
+    def test_live_tries_query_variants_until_products_found(self):
+        page = FakePage(self.fixture)
+        context = SimpleNamespace(pages=[page])
+        with patch('src.otzovik.profile_status', return_value={'state': 'ready'}), \
+                patch('src.otzovik.run_with_profile',
+                      side_effect=lambda platform, action: action(context)):
+            self.assertEqual(discover_otzovik(
+                self.db, 'Orbit', None, queries=['Empty', 'Orbit'], max_reviews=1), (1, 1))
+        self.assertTrue(any('search_text=Empty' in url for url in page.goto_urls))
+        self.assertTrue(any('search_text=Orbit' in url for url in page.goto_urls))
 
     def test_blocked_and_empty_results_fail_explicitly(self):
         blocked = FakePage(self.fixture)

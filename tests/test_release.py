@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-from anchor7.testing import evidence
+from tests.support import evidence
 from scripts.verify_release import verify_release
 
 

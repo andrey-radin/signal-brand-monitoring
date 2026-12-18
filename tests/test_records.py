@@ -2,7 +2,7 @@ import logging
 import sqlite3
 import unittest
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.discovery import _schema
 from src.records import (RECORD_COLUMNS, get_record, init_records, record_kinds,
                          save_record, source_methods)

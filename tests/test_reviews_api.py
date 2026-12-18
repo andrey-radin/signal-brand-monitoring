@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from anchor7.runtime import attach
+from tests.support import attach
 from src.api import app
 from src.records import save_record
 
