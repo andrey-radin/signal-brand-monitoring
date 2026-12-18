@@ -321,5 +321,10 @@
       <text>The workspace preserves the Reviews section through browser back and forward, resets the active saved view after manual filter or project changes, requires confirmation before overwriting or deleting a saved view, refreshes Cards, Alerts and Connections from the global refresh action, uses a consistent reviews filter grid and Russian plural forms for counts.</text>
       <source>user-comment:2026-12-18 UX audit P2</source>
     </code>
+    <code id="REQ-DISC-068" type="req" status="accepted">
+      <title>Workspace UI feedback and filter consistency</title>
+      <text>The workspace captures the project and filters before a CSV export starts, pauses the undo toast timer while it is hovered or focused, keeps existing Cards and Alerts rows with a retry action after a load error, exposes every coverage filter in the Sources select, gives the collection switch a stable state-based label and scrolls to the top after switching projects.</text>
+      <source>user-comment:2026-12-18 UX audit P2</source>
+    </code>
   </codes>
 </registry>

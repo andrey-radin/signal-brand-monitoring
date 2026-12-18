@@ -2,7 +2,7 @@
 import { Search, ArrowUpRight } from '@lucide/vue'
 
 const outcomes = {
-  scanned: 'С публикациями', empty: 'Проверено 0', missing: 'Лента не найдена',
+  scanned: 'С публикациями', empty: 'Нет публикаций', missing: 'Лента не найдена',
   error: 'С ошибками', waiting: 'Без проверок', paused: 'На паузе',
 }
 type Publisher = {
@@ -120,7 +120,7 @@ watch(() => props.version, load, { immediate: true })
     <div class="filters">
       <label><Search/><input v-model="query" type="search" aria-label="Найти издание" placeholder="Название или домен"></label>
       <select v-model="filter" aria-label="Фильтр источников">
-        <option value="all">Все СМИ</option><option value="manual">Добавлены вручную</option><option value="matches">С упоминаниями</option>
+        <option value="all">Все СМИ</option><option value="manual">Добавлены вручную</option><option value="matches">С упоминаниями</option><option v-for="entry in coverage" :key="entry.key" :value="entry.key">{{ entry.label }} ({{ entry.count }})</option>
       </select>
       <select v-model="order" aria-label="Сортировка источников">
         <option value="mentions">Больше упоминаний</option><option value="checked">Недавно проверены</option><option value="name">По названию</option>
@@ -142,7 +142,7 @@ watch(() => props.version, load, { immediate: true })
         </div>
         <div><small class="mobile">Проверено</small>{{ row.scanned ?? '—' }}</div>
         <div><small class="mobile">Упоминания</small><button v-if="row.mentions" class="link" :aria-label="`Упоминания ${row.domain} — ${row.mentions}`" @click="$emit('open', row.domain)">{{ row.mentions }} <ArrowUpRight/></button><span v-else>0</span></div>
-        <button class="control" role="switch" :aria-label="`${row.paused ? 'Пауза' : 'Вкл.'} — сбор ${row.domain}`" :aria-checked="!row.paused" :disabled="!!pending" @click="toggle(row)">
+        <button class="control" role="switch" :aria-label="`Сбор с ${row.domain}`" :aria-checked="!row.paused" :disabled="!!pending" @click="toggle(row)">
           <span class="toggle" aria-hidden="true"/>{{ row.paused ? 'Пауза' : 'Вкл.' }}
         </button>
         <details v-if="row.error" class="issue bad"><summary>Технические подробности ошибки</summary>{{ row.method && methods[row.method] }} · {{ row.error }}</details>

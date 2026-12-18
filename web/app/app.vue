@@ -328,8 +328,7 @@ async function toggleHidden(m: Mention, index: number) {
   if (!done || brand.value !== key || generation !== topicGeneration) return
   if (!hide) { undo.value = null; return }
   undo.value = { brand: key, url: m.url, title: m.title }
-  clearTimeout(undoTimer)
-  undoTimer = setTimeout(() => undo.value = null, 8000)
+  startUndoTimer(8000)
   await nextTick()
   const buttons = document.querySelectorAll<HTMLButtonElement>('.content article .hide')
   ;(buttons[index] || buttons[index - 1] || document.querySelector<HTMLButtonElement>('.sections button[aria-pressed=true]'))?.focus()
@@ -341,17 +340,38 @@ async function undoHide() {
   undo.value = null
   await setHidden(item.url, false, item.brand)
 }
+let undoRemaining = 8000
+let undoStarted = 0
+function startUndoTimer(milliseconds: number) {
+  clearTimeout(undoTimer)
+  undoRemaining = milliseconds
+  undoStarted = Date.now()
+  undoTimer = setTimeout(() => undo.value = null, milliseconds)
+}
+function pauseUndo() {
+  if (!undo.value) return
+  clearTimeout(undoTimer)
+  undoRemaining = Math.max(0, undoRemaining - (Date.now() - undoStarted))
+}
+function resumeUndo() {
+  if (undo.value) startUndoTimer(undoRemaining)
+}
 async function exportCsv() {
   if (!brand.value || exporting.value) return
   exporting.value = true
   actionError.value = ''
+  const key = brand.value
+  const name = current.value?.name || key
+  const filters = { platform: platform.value, source: source.value, q: search.value,
+    domain: domain.value, hidden: showHidden.value, sentiment: sentiment.value,
+    status: triageStatus.value, tag: triageTag.value }
   try {
     const rows: Mention[] = []
     for (let offset = 0; ; offset += 100) {
       const result = await $fetch<Workspace>('/api/workspace', { query: {
-        brand: brand.value, platform: platform.value || undefined, source: source.value,
-        q: search.value, domain: domain.value, offset, limit: 100, hidden: showHidden.value,
-        sentiment: sentiment.value || undefined, status: triageStatus.value || undefined, tag: triageTag.value || undefined,
+        brand: key, platform: filters.platform || undefined, source: filters.source,
+        q: filters.q, domain: filters.domain, offset, limit: 100, hidden: filters.hidden,
+        sentiment: filters.sentiment || undefined, status: filters.status || undefined, tag: filters.tag || undefined,
       } })
       rows.push(...result.mentions)
       if (rows.length >= result.total || !result.mentions.length) break
@@ -361,7 +381,7 @@ async function exportCsv() {
     const csv = '\ufeff' + [columns.join(';'), ...rows.map(row => columns.map(key => cell(row[key])).join(';'))].join('\r\n')
     const link = document.createElement('a')
     link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
-    link.download = `signal-${(current.value?.name || brand.value).replace(/[\\/:*?"<>|\s]+/g, '_')}-${new Date().toISOString().slice(0, 10)}.csv`
+    link.download = `signal-${name.replace(/[\\/:*?"<>|\s]+/g, '_')}-${new Date().toISOString().slice(0, 10)}.csv`
     link.click()
     URL.revokeObjectURL(link.href)
   } catch {
@@ -381,6 +401,7 @@ function select(key: string) {
   reset()
   error.value = feedError.value = collectError.value = scheduleError.value = ''
   markShown()
+  window.scrollTo({ top: 0 })
   void load()
 }
 let statsRequest = 0
@@ -890,7 +911,7 @@ onUnmounted(() => {
       <button class="primary submit" :disabled="saving || !form.name || !form.platforms.length">{{ saving ? 'Сохраняем…' : editing ? 'Сохранить настройки' : 'Создать и запустить' }}</button>
     </form>
   </dialog>
-  <div v-if="undo" class="toast">
+  <div v-if="undo" class="toast" @mouseenter="pauseUndo" @mouseleave="resumeUndo" @focusin="pauseUndo" @focusout="resumeUndo">
     <span role="status">Упоминание скрыто</span>
     <button class="link" @click="undoHide">Вернуть</button>
     <button class="outline" aria-label="Закрыть сообщение" @click="undo = null"><X /></button>

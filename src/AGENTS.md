@@ -9,7 +9,7 @@ the block, then run `anchor7 maps --write` using the project interpreter and wor
 | Module | File | Layer | Invariants | Summary |
 | --- | --- | --- | --- | --- |
 | `alerts` | `src/alerts.py` | domain | `INV-DISC-038` | Store topic alert rules and deliver matching events from an outbox. |
-| `api` | `src/api.py` | api | `INV-DISC-008`, `INV-DISC-010`, `INV-DISC-015`, `INV-DISC-016`, `INV-DISC-017`, `INV-DISC-021`, `INV-DISC-025`, `INV-DISC-026`, `INV-DISC-029`, `INV-DISC-039`, `INV-DISC-040`, `INV-DISC-041`, `INV-DISC-045`, `INV-DISC-046`, `INV-DISC-047`, `INV-DISC-053`, `INV-DISC-065`, `INV-DISC-070`, `INV-DISC-071` | Serve topics, publisher controls, linked mentions and run outcomes. |
+| `api` | `src/api.py` | api | `INV-DISC-008`, `INV-DISC-010`, `INV-DISC-015`, `INV-DISC-016`, `INV-DISC-017`, `INV-DISC-021`, `INV-DISC-025`, `INV-DISC-026`, `INV-DISC-029`, `INV-DISC-039`, `INV-DISC-040`, `INV-DISC-041`, `INV-DISC-045`, `INV-DISC-046`, `INV-DISC-047`, `INV-DISC-053`, `INV-DISC-065`, `INV-DISC-070`, `INV-DISC-071`, `INV-DISC-072` | Serve topics, publisher controls, linked mentions and run outcomes. |
 | `avito` | `src/avito.py` | domain | `INV-DISC-037` | Read public Avito listings for a brand without bypassing protection. |
 | `browser_profiles` | `src/browser_profiles.py` | data | `INV-DISC-052`, `INV-DISC-054` | Store dedicated browser profiles and run read-only collection only after explicit login. |
 | `cards` | `src/cards.py` | data | `INV-DISC-035` | Store company cards and detect duplicate locations per topic. |

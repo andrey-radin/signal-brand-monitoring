@@ -144,9 +144,9 @@ async function importCsv(event: Event) {
       <label><Search/><input v-model="query" type="search" aria-label="Найти карточку" placeholder="Название, адрес, телефон"></label>
       <select v-model="status" aria-label="Статус карточки"><option value="">Все статусы</option><option value="active">Активные</option><option value="paused">На паузе</option><option value="duplicate">Дубли</option></select>
     </div>
-    <p v-if="readError" role="alert" class="bad">{{ readError }}</p>
+    <div v-if="readError" class="bar bad"><span role="alert">{{ readError }}</span><button class="link" @click="load">Повторить</button></div>
     <p v-else-if="!loaded" role="status">Загружаем карточки…</p>
-    <template v-else>
+    <template v-if="loaded">
       <div class="bar summary"><span role="status">{{ rows.length }} {{ plural(rows.length, 'карточка', 'карточки', 'карточек') }}</span></div>
       <p v-if="!rows.length">Карточек нет. Добавьте филиал, магазин или площадку.</p>
       <article v-for="card in rows" :key="card.id" class="card-row">

@@ -39,6 +39,8 @@
 #              accepts="workspace, reviews_list, triage_reply" proof="manual">EXP-DISC-066 The workspace shows a retryable first-load error, paginates reviews, autosaves reply drafts with an unload guard, exposes day-chart values, avoids duplicate source/platform badges and keeps 44px touch controls on narrow screens</invariant>
 #   <invariant id="INV-DISC-071" requirement="REQ-DISC-067" checks="EXP-DISC-067"
 #              accepts="workspace" proof="manual">EXP-DISC-067 Back and forward keep the Reviews view, saved views reset on manual filter changes and require confirmation to overwrite or delete, the global refresh reloads Cards, Alerts and Connections, the reviews filter grid is consistent and counts use Russian plurals</invariant>
+#   <invariant id="INV-DISC-072" requirement="REQ-DISC-068" checks="EXP-DISC-068"
+#              accepts="workspace" proof="manual">EXP-DISC-068 A CSV export keeps the captured project and filters, the undo toast pauses while hovered or focused, Cards and Alerts keep a retry action after errors, the Sources select exposes all coverage keys, the collection switch has a stable label and switching projects scrolls to the top</invariant>
 # </anchor7>
 """Локальное рабочее место мониторинга."""
 

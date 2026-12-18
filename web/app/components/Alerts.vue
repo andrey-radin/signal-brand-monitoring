@@ -99,9 +99,9 @@ async function deliver() {
       <button class="primary" :disabled="pending || !form.destination">{{ pending ? 'Сохраняем…' : editing ? 'Сохранить правило' : 'Добавить правило' }}</button>
     </form>
     <p v-if="message" role="status">{{ message }}</p>
-    <p v-if="readError" role="alert" class="bad">{{ readError }}</p>
+    <div v-if="readError" class="bar bad"><span role="alert">{{ readError }}</span><button class="link" @click="load">Повторить</button></div>
     <p v-else-if="!loaded" role="status">Загружаем правила…</p>
-    <template v-else>
+    <template v-if="loaded">
       <div class="bar summary"><span role="status">{{ rules.length }} {{ plural(rules.length, 'правило', 'правила', 'правил') }}</span></div>
       <p v-if="!rules.length">Правил нет. Добавьте оповещение о новых или негативных упоминаниях.</p>
       <article v-for="rule in rules" :key="rule.id" class="rule-row">

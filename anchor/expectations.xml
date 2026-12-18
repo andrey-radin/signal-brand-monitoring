@@ -256,4 +256,8 @@
     <statement>Browser checks show back and forward restore the Reviews and Mentions sections, a manual filter change clears the active saved view, overwriting and deleting a saved view require confirmation, the global refresh requests Cards, Alerts and Connections again, the reviews filter grid has no phantom icon padding and counts use correct Russian plural forms</statement>
     <evidence kind="manual" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-068" requirement="REQ-DISC-068" kind="manual">
+    <statement>Browser checks show a CSV export keeps the project and filters captured at its start, the undo toast stays while hovered and disappears afterwards, Cards and Alerts keep a retry action after a failed load, the Sources select exposes every coverage key and matches a clicked tile, the collection switch has a stable name, and switching projects scrolls to the top</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
 </expectations>
