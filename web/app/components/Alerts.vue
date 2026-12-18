@@ -14,6 +14,8 @@ const delivering = ref(false)
 const formOpen = ref(false)
 const editing = ref<Rule | null>(null)
 const form = ref(blank())
+const draft = useFormDraft(form)
+const draftRestored = ref(false)
 const kinds: Record<Kind, string> = {
   new_mention: 'Новое упоминание', keyword: 'Ключевое слово',
   negative: 'Негативное упоминание', run_error: 'Ошибка сбора',
@@ -32,11 +34,15 @@ async function load() {
 watch([() => props.brand, () => props.version], load, { immediate: true })
 function openNew() {
   editing.value = null
+  draft.stop()
   form.value = blank()
   formOpen.value = true
   message.value = ''
+  draftRestored.value = draft.restore(`signal.draft.alerts.${props.brand}`)
 }
 function openEdit(rule: Rule) {
+  draft.stop()
+  draftRestored.value = false
   editing.value = rule
   form.value = { kind: rule.kind, value: rule.value, channel: rule.channel, destination: rule.destination, enabled: rule.enabled }
   formOpen.value = true
@@ -50,6 +56,8 @@ async function save() {
     if (editing.value) await $fetch(`/api/alerts/${editing.value.id}`, { method: 'PUT', query: { brand: props.brand }, body: form.value })
     else await $fetch('/api/alerts', { method: 'POST', query: { brand: props.brand }, body: form.value })
     formOpen.value = false
+    draft.clear()
+    draftRestored.value = false
     message.value = 'Правило сохранено.'
     await load()
   } catch (error) {
@@ -90,8 +98,9 @@ async function deliver() {
         </button>
       </div>
     </div>
-    <p class="hint">Правила срабатывают при сборе темы. Доставка идёт в Telegram через бота сервера; получатель — chat id или @канал.</p>
+    <p class="hint">Правила срабатывают при сборе проекта. Доставка идёт в Telegram через бота сервера; получатель — chat id или @канал.</p>
     <form v-if="formOpen" class="alert-form" @submit.prevent="save">
+      <small v-if="draftRestored" class="hint">Восстановлен несохранённый черновик.</small>
       <label>Событие<select v-model="form.kind"><option v-for="(label, kind) in kinds" :key="kind" :value="kind">{{ label }}</option></select></label>
       <label>Ключевое слово или фраза<input v-model="form.value" maxlength="200" :required="form.kind === 'keyword'" :disabled="form.kind !== 'keyword'" placeholder="Например, доставка"></label>
       <label>Получатель<input v-model.trim="form.destination" required maxlength="200" placeholder="123456789 или @channel"></label>

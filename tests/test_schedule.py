@@ -9,10 +9,37 @@ from unittest.mock import patch
 
 from tests.support import attach
 from tests.support import evidence
-from src.schedule import _init, _save, run_due
+from src.schedule import _init, _run_topic, _save, request_cancel, run_due
 
 
 class ScheduleTest(unittest.TestCase):
+    def test_cancel_stops_remaining_platforms_and_next_run_clears_it(self):
+        attach(logging.getLogger('schedule.cancel'), expectation='EXP-DISC-069',
+               anchor='src/schedule.py#request_cancel')
+        with tempfile.TemporaryDirectory() as folder, patch('src.schedule.time') as clock:
+            clock.return_value = 1800000000
+            with closing(sqlite3.connect(Path(folder) / 'topics.db')) as db:
+                _init(db)
+                _save(db, 'Mars', [], [], 2, ['vk', 'news'])
+                calls = []
+
+                def cancelling(db, name, variants, platforms, fixtures=None, **kwargs):
+                    calls.append(platforms[0])
+                    request_cancel('Mars')
+                    return 0, {}
+
+                with patch('src.schedule.monitor', side_effect=cancelling):
+                    checked, total, failed = _run_topic(db, 'mars', manual=True)
+                self.assertEqual((calls, checked, total, failed), (['vk'], 1, 0, 0))
+                evidence.assert_ok('EXP-DISC-069', predicate=lambda r: r['proof']['event'] == 'collection.cancelled'
+                                   and r['proof']['brand'] == 'mars')
+                calls.clear()
+                with patch('src.schedule.monitor',
+                           side_effect=lambda db, name, variants, platforms, fixtures=None, **kwargs:
+                           (calls.append(platforms[0]), (0, {}))[1]):
+                    _run_topic(db, 'mars', manual=True)
+                self.assertEqual(sorted(calls), ['news', 'vk'])
+
     def test_restart_and_revisit(self):
         attach(logging.getLogger('schedule'), expectation='EXP-DISC-007', anchor='src/schedule.py#run_due')
         with tempfile.TemporaryDirectory() as folder, patch('src.schedule.time') as clock:

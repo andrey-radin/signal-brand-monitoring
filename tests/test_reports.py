@@ -143,10 +143,10 @@ class ReportsTest(unittest.TestCase):
             self.assertEqual(json.loads(json_path.read_text(encoding='utf-8'))['total'], 4)
 
     def test_unknown_topic_and_bad_format_raise(self):
-        with self.assertRaisesRegex(ValueError, 'Тема не найдена'):
+        with self.assertRaisesRegex(ValueError, 'Проект не найден'):
             build_report(self.db, 'Не существует', days=30)
         with tempfile.TemporaryDirectory() as folder:
-            with self.assertRaisesRegex(ValueError, 'Тема не найдена'):
+            with self.assertRaisesRegex(ValueError, 'Проект не найден'):
                 export_report(self.db, 'Не существует', 30, 'json', folder)
             with self.assertRaises(ValueError):
                 export_report(self.db, 'орбит', 30, 'xml', folder)

@@ -127,7 +127,7 @@ const date = (value: number | null) => value
         <label>Состояние входа<select v-model="stateFilter" aria-label="Состояние входа"><option value="all">Любое</option><option value="ready">Готов</option><option value="login">Нужен вход или ограничен</option><option value="missing">Не создан</option></select></label>
         <label>Категория<select v-model="categoryFilter" aria-label="Категория площадки"><option value="all">Все категории</option><option v-for="category in categories" :key="category" :value="category">{{ categoryLabels[category] || category }}</option></select></label>
       </div>
-      <p class="list-count" role="status">Показано {{ visibleRows.length }} из {{ rows.length }}. Подключённые коннекторы отмечены отдельно от плановых: вход в профиль сам по себе не включает сбор площадки в темах.</p>
+      <p class="list-count" role="status">Показано {{ visibleRows.length }} из {{ rows.length }}. Подключённые коннекторы отмечены отдельно от плановых: вход в профиль сам по себе не включает сбор площадки в проектах.</p>
       <p v-if="pending" class="notice" role="status">Открыто окно браузера для входа. Войдите в аккаунт и закройте окно браузера, чтобы профиль стал готов.</p>
       <p v-if="message" class="notice" role="status">{{ message }}</p>
       <p v-if="!visibleRows.length" class="notice">По этому запросу площадок нет. <button class="link" @click="query = ''; stateFilter = 'all'; categoryFilter = 'all'">Сбросить фильтры</button></p>

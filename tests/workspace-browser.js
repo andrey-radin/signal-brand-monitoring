@@ -43,10 +43,10 @@ async (page) => {
     await page.getByRole('region', { name: 'Сводка по всем проектам' }).waitFor();
     const topic = name => page.getByRole('combobox', { name: 'Проект', exact: true }).selectOption({ label: `${name} · 0` });
     await topic(alpha);
-    await page.getByRole('button', { name: 'Аналитика', exact: true }).click();
+    await page.getByRole('link', { name: 'Аналитика', exact: true }).click();
     await alphaReady;
     await topic(beta);
-    await page.getByRole('button', { name: 'Аналитика', exact: true }).click();
+    await page.getByRole('link', { name: 'Аналитика', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('.cards b')?.textContent === '222');
     const staleResponse = page.waitForResponse(response => {
       const url = new URL(response.url());
@@ -76,7 +76,7 @@ async (page) => {
       viewports.push(dimensions);
     }
     await page.setViewportSize({ width: 375, height: 812 });
-    await page.getByRole('button', { name: 'Упоминания', exact: true }).click();
+    await page.getByRole('link', { name: 'Упоминания', exact: true }).click();
     const chrome = await page.evaluate(() => ({
       skip: !!document.querySelector('a.skip'),
       tabs: Math.round(document.querySelector('.sections').getBoundingClientRect().height),
@@ -88,15 +88,15 @@ async (page) => {
     if (chrome.tabs > 60) throw new Error(`Tabs wrapped on mobile: ${chrome.tabs}px`);
     if (chrome.states_open) throw new Error('Platform states must start collapsed on mobile');
     if (chrome.document > chrome.viewport) throw new Error(`Document overflow in the mobile feed: ${JSON.stringify(chrome)}`);
-    await page.getByRole('button', { name: 'Настройки темы', exact: true }).click();
+    await page.getByRole('button', { name: 'Настройки проекта', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('dialog')?.contains(document.activeElement));
     const dialogFocus = await page.evaluate(() => document.activeElement?.tagName);
     await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: 'Аналитика', exact: true }).click();
+    await page.getByRole('link', { name: 'Аналитика', exact: true }).click();
     await page.selectOption('select[aria-label="Период аналитики"]', '7');
     await page.waitForFunction(() => document.querySelectorAll('.day-chart .day').length === 7);
     const analyticsDays = await page.evaluate(() => document.querySelectorAll('.day-chart .day').length);
-    await page.getByRole('button', { name: 'Упоминания', exact: true }).click();
+    await page.getByRole('link', { name: 'Упоминания', exact: true }).click();
     await page.getByRole('searchbox', { name: 'Поиск по тексту' }).fill('unique query');
     await page.getByRole('combobox', { name: 'Тональность', exact: true }).selectOption('negative');
     await page.getByRole('combobox', { name: 'Фильтр по статусу', exact: true }).selectOption('in_progress');
@@ -115,12 +115,12 @@ async (page) => {
       tag: document.querySelector('input[aria-label="Фильтр по тегу"]').value,
     }));
     if (restored.sentiment !== 'negative' || restored.status !== 'in_progress' || restored.tag !== 'важно') throw new Error(`URL lost filters: ${JSON.stringify(restored)}`);
-    await page.getByRole('button', { name: 'История', exact: true }).click();
+    await page.getByRole('link', { name: 'История', exact: true }).click();
     await page.goBack();
-    await page.waitForFunction(() => document.querySelector('.sections button[aria-pressed=true]')?.textContent.includes('Упоминания'));
+    await page.waitForFunction(() => document.querySelector('.sections a[aria-current=page]')?.textContent.includes('Упоминания'));
     await page.goForward();
-    await page.waitForFunction(() => document.querySelector('.sections button[aria-pressed=true]')?.textContent.includes('История'));
-    await page.getByRole('button', { name: 'Упоминания', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('.sections a[aria-current=page]')?.textContent.includes('История'));
+    await page.getByRole('link', { name: 'Упоминания', exact: true }).click();
     await page.getByRole('button', { name: 'Сбросить фильтры', exact: true }).first().click();
     await page.locator('.saved-section > summary').click();
     await page.getByRole('combobox', { name: 'Сохранённый вид', exact: true }).selectOption(`QA view ${stamp}`);
@@ -149,7 +149,7 @@ async (page) => {
     await page.waitForFunction(() => document.querySelectorAll('.content article').length === 1);
     const sectionWidths = [];
     for (const section of ['Сводка', 'Сравнение']) {
-      await page.getByRole('button', { name: section, exact: true }).click();
+      await page.getByRole('link', { name: section, exact: true }).click();
       await page.waitForFunction(() => document.querySelector('.contentwrap table'));
       for (const width of [375, 768, 1440]) {
         await page.setViewportSize({ width, height: 900 });
@@ -174,14 +174,14 @@ async (page) => {
     await page.locator('.choices input[value="project beta"]').check();
     await page.getByRole('button', { name: 'Применить группу', exact: true }).click();
     await page.waitForFunction(() => document.querySelectorAll('.table-scroll tbody tr').length === 2);
-    await page.getByRole('button', { name: 'Упоминания', exact: true }).click();
-    await page.getByRole('button', { name: 'Сравнение', exact: true }).click();
+    await page.getByRole('link', { name: 'Упоминания', exact: true }).click();
+    await page.getByRole('link', { name: 'Сравнение', exact: true }).click();
     await page.waitForFunction(() => document.querySelectorAll('.table-scroll tbody tr').length === 2);
     await page.reload();
     await page.waitForFunction(() => document.querySelectorAll('.table-scroll tbody tr').length === 2);
     const compared = await page.evaluate(() => new URLSearchParams(location.search).getAll('compare'));
     if (JSON.stringify(compared) !== JSON.stringify(['orbit', 'project beta'])) throw new Error(`Comparison selection lost: ${compared}`);
-    await page.getByRole('button', { name: 'Подключения', exact: true }).click();
+    await page.getByRole('link', { name: 'Подключения', exact: true }).click();
     await page.getByRole('region', { name: 'Подключения и браузерные профили' }).waitFor();
     const connectionsCount = await page.locator('.table-scroll tbody tr').count();
     if (connectionsCount < 40) throw new Error(`Connections list is too short: ${connectionsCount}`);

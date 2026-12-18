@@ -91,7 +91,7 @@ def save_rule(db: sqlite3.Connection, brand: str, data: dict) -> dict:
                                     WHERE id=? AND brand=?''',
                                  (kind, value, channel, destination, enabled, rule_id, key)).rowcount
             if not changed:
-                raise ValueError('Правило не найдено в этой теме')
+                raise ValueError('Правило не найдено в этом проекте')
     return _rule(db, rule_id)
 
 

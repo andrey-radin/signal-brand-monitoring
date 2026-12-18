@@ -81,11 +81,11 @@ class TriageTest(unittest.TestCase):
 
         with self.assertRaises(ValueError) as caught:
             set_triage(self.db, 'Другая', self.URL1, status='done')
-        self.assertEqual(str(caught.exception), 'Упоминание не найдено в теме')
+        self.assertEqual(str(caught.exception), 'Упоминание не найдено в проекте')
 
         with self.assertRaises(ValueError) as caught:
             set_triage(self.db, 'Орбита', 'https://example.org/unknown', status='done')
-        self.assertEqual(str(caught.exception), 'Упоминание не найдено в теме')
+        self.assertEqual(str(caught.exception), 'Упоминание не найдено в проекте')
 
         self.assertEqual(get_triage(self.db, 'орбита', [self.URL1]), {})
         # Чужая тема может триажить своё упоминание с тем же контрактом.

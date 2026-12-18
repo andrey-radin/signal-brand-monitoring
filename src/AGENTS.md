@@ -9,7 +9,7 @@ the block, then run `anchor7 maps --write` using the project interpreter and wor
 | Module | File | Layer | Invariants | Summary |
 | --- | --- | --- | --- | --- |
 | `alerts` | `src/alerts.py` | domain | `INV-DISC-038` | Store topic alert rules and deliver matching events from an outbox. |
-| `api` | `src/api.py` | api | `INV-DISC-008`, `INV-DISC-010`, `INV-DISC-015`, `INV-DISC-016`, `INV-DISC-017`, `INV-DISC-021`, `INV-DISC-025`, `INV-DISC-026`, `INV-DISC-029`, `INV-DISC-039`, `INV-DISC-040`, `INV-DISC-041`, `INV-DISC-045`, `INV-DISC-046`, `INV-DISC-047`, `INV-DISC-053`, `INV-DISC-065`, `INV-DISC-070`, `INV-DISC-071`, `INV-DISC-072` | Serve topics, publisher controls, linked mentions and run outcomes. |
+| `api` | `src/api.py` | api | `INV-DISC-008`, `INV-DISC-010`, `INV-DISC-015`, `INV-DISC-016`, `INV-DISC-017`, `INV-DISC-021`, `INV-DISC-025`, `INV-DISC-026`, `INV-DISC-029`, `INV-DISC-039`, `INV-DISC-040`, `INV-DISC-041`, `INV-DISC-045`, `INV-DISC-046`, `INV-DISC-047`, `INV-DISC-053`, `INV-DISC-065`, `INV-DISC-070`, `INV-DISC-071`, `INV-DISC-072`, `INV-DISC-074` | Serve topics, publisher controls, linked mentions and run outcomes. |
 | `avito` | `src/avito.py` | domain | `INV-DISC-037` | Read public Avito listings for a brand without bypassing protection. |
 | `browser_profiles` | `src/browser_profiles.py` | data | `INV-DISC-052`, `INV-DISC-054` | Store dedicated browser profiles and run read-only collection only after explicit login. |
 | `cards` | `src/cards.py` | data | `INV-DISC-035` | Store company cards and detect duplicate locations per topic. |
@@ -30,7 +30,7 @@ the block, then run `anchor7 maps --write` using the project interpreter and wor
 | `reports` | `src/reports.py` | domain | `INV-DISC-043`, `INV-DISC-066` | Build standalone HTML and JSON reports for one topic and period. |
 | `reviews` | `src/reviews.py` | domain | `INV-DISC-024` | Read public Yandex Maps organization reviews for a brand. |
 | `rutube` | `src/rutube.py` | domain | `INV-DISC-056` | Collect public Rutube videos and comments by brand without login. |
-| `schedule` | `src/schedule.py` | domain | `INV-DISC-007`, `INV-DISC-009` | Persist topics and schedule discovery and source revisits. |
+| `schedule` | `src/schedule.py` | domain | `INV-DISC-007`, `INV-DISC-009`, `INV-DISC-073` | Persist topics and schedule discovery and source revisits. |
 | `sentiment` | `src/sentiment.py` | domain | `INV-DISC-034` | Score Russian mention text and extract product aspects. |
 | `social` | `src/social.py` | domain | `INV-DISC-020` | Read public social posts, video titles and rotating Dzen archive files. |
 | `sources` | `src/sources.py` | domain | `INV-DISC-050` | Describe monitored platforms, honest access modes and default source packages. |

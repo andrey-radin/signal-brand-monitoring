@@ -233,7 +233,7 @@ def publish_business_reply(db: sqlite3.Connection, brand: str, url: str, text: s
     init_records(db)
     record = get_record(db, key, url)
     if record is None:
-        raise ValueError('Упоминание не найдено в теме')
+        raise ValueError('Упоминание не найдено в проекте')
     if record.get('reply_at'):
         raise ValueError('Ответ уже отмечен как сохранённый; повторная публикация запрещена')
     if replier is None:

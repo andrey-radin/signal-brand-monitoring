@@ -71,7 +71,7 @@ async function addPublisher() {
     query.value = address.value = ''
     order.value = 'mentions'
     filter.value = 'manual'
-    message.value = `${item.domain} добавлен в тему «${props.brand}». ${item.paused ? 'Сбор на паузе.' : 'Публикации проверим при сборе темы.'}`
+    message.value = `${item.domain} добавлен в проект «${props.brand}». ${item.paused ? 'Сбор на паузе.' : 'Публикации проверим при сборе проекта.'}`
   } catch (error) {
     const detail = (error as { data?: { detail?: unknown } }).data?.detail
     problem.value = typeof detail === 'string' ? detail : 'Не удалось добавить источник. Проверьте адрес и повторите попытку.'
@@ -104,7 +104,7 @@ watch(() => props.version, load, { immediate: true })
       </button>
     </div>
     <form v-if="adding" id="add-publisher" @submit.prevent="addPublisher">
-      <label>Сайт или ссылка на RSS / Atom для темы «{{ brand }}»
+      <label>Сайт или ссылка на RSS / Atom для проекта «{{ brand }}»
         <input v-model="address" required maxlength="2048" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="example.ru или https://example.ru/rss" :disabled="!!pending" @input="problem=''">
       </label>
       <small>По домену поищем ленту, затем карту сайта. Для прямой ссылки проверим только указанную ленту.</small>
@@ -130,7 +130,7 @@ watch(() => props.version, load, { immediate: true })
     <p v-else-if="!loaded" role="status">Загружаем источники…</p>
     <template v-if="loaded">
       <div class="bar summary"><span role="status">Показано {{ visible.length }} из {{ rows.length }}</span><button v-if="filter !== 'all' || query" @click="filter='all'; query=''">Сбросить фильтры</button></div>
-      <small>Сводка по всей теме за последнюю прямую проверку каждого СМИ. «С публикациями» означает, что проверена хотя бы одна запись. Упоминания — за всё время.</small>
+      <small>Сводка по всему проекту за последнюю прямую проверку каждого СМИ. «С публикациями» означает, что проверена хотя бы одна запись. Упоминания — за всё время.</small>
       <p v-if="message" role="status">{{ message }}</p>
       <p v-if="!visible.length">Подходящих источников нет.</p>
       <div v-else class="grid titles"><span>Издание</span><span>Прямая проверка</span><span>Проверено</span><span>Упоминания</span><span>Сбор</span></div>

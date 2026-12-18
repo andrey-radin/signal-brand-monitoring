@@ -55,4 +55,5 @@
   <tool name="yandex.business" claims="REQ-DISC-063" implementation="yandex_business#publish_business_reply" rights="read,write" />
   <tool name="yell.reviews" claims="REQ-DISC-064" implementation="yell#discover_yell" rights="read,write" />
   <tool name="google.maps" claims="REQ-DISC-065" implementation="google_maps#discover_google_maps" rights="read,write" />
+  <tool name="schedule.cancel" claims="REQ-DISC-069" implementation="schedule#request_cancel" rights="read,write" />
 </tools>

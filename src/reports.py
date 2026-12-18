@@ -35,7 +35,7 @@ def _collect(db: sqlite3.Connection, brand: str, days: int = 30) -> dict:
     clamped = max(1, min(3650, int(days)))
     row = db.execute('SELECT name FROM topics WHERE brand=?', (key,)).fetchone()
     if row is None:
-        raise ValueError('Тема не найдена')
+        raise ValueError('Проект не найден')
     name = row[0]
     annotate(db, key, limit=-1)
     since = f'-{clamped} days'
@@ -297,7 +297,7 @@ def save_export(db: sqlite3.Connection, brand: str, days: int = 30, fmt: str = '
     if not folder:
         raise ValueError('Укажите каталог выгрузки')
     if db.execute('SELECT 1 FROM topics WHERE brand=?', (key,)).fetchone() is None:
-        raise ValueError('Тема не найдена')
+        raise ValueError('Проект не найден')
     init_exports(db)
     due = int(time()) if now is None else int(now)
     with db:

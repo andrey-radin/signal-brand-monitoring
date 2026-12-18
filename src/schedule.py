@@ -1,10 +1,12 @@
 # <anchor7 module="schedule" layer="domain" domain="discovery"
-#          classifiers="LAYER-DOMAIN, DOMAIN-DISCOVERY" tools="schedule.run, schedule.claim"
+#          classifiers="LAYER-DOMAIN, DOMAIN-DISCOVERY" tools="schedule.run, schedule.claim, schedule.cancel"
 #          summary="Persist topics and schedule discovery and source revisits.">
 #   <invariant id="INV-DISC-007" requirement="REQ-DISC-007" checks="EXP-DISC-007"
 #              accepts="run_due" proof="log" logs="schedule.completed">EXP-DISC-007 Scheduled topics survive restart, skip early checks, filter exclusions, revisit sources and record errors and distinct additions per platform</invariant>
 #   <invariant id="INV-DISC-009" requirement="REQ-DISC-009" checks="EXP-DISC-009"
 #              accepts="claim_topic" proof="log" logs="topic.claimed">EXP-DISC-009 A busy topic rejects manual collection and skips scheduled checks without duplicate runs while other topics remain available</invariant>
+#   <invariant id="INV-DISC-073" requirement="REQ-DISC-069" checks="EXP-DISC-069"
+#              accepts="request_cancel, cancel_requested" proof="log" logs="collection.cancelled">EXP-DISC-069 A cancel request stops the remaining platforms of that topic after the current platform finishes, logs the cancellation, keeps other topics untouched and is cleared by the next run</invariant>
 # </anchor7>
 """Регулярный мониторинг сохранённых тем."""
 
@@ -143,12 +145,28 @@ def _print(text: str) -> None:
         print(text.encode(encoding, 'replace').decode(encoding), flush=True)
 
 
+_CANCELLED: set[str] = set()
+
+
+def request_cancel(key: str) -> None:
+    """Попросить остановить текущий сбор темы после текущей площадки."""
+    _CANCELLED.add(_normalize(key))
+
+
+def cancel_requested(key: str) -> bool:
+    return key in _CANCELLED
+
+
 def _run_topic(db: sqlite3.Connection, key: str, fixtures: Path | None = None, *,
                manual: bool = False, embedded: bool = False) -> tuple[int, int, int]:
     """Вызывается под блокировкой темы. Ручной запуск игнорирует срок проверки."""
+    _CANCELLED.discard(key)
     jobs = db.execute('SELECT platform FROM jobs WHERE brand=? ORDER BY due, rowid', (key,)).fetchall()
     checked = total = failed = 0
     for (platform,) in jobs:
+        if cancel_requested(key):
+            logging.getLogger('schedule.cancel').info('collection.cancelled', extra={'brand': key})
+            break
         started = int(time())
         with db:
             db.execute('BEGIN IMMEDIATE')
@@ -256,7 +274,7 @@ def _main() -> None:
                 with db:
                     if not db.execute('UPDATE topics SET enabled=? WHERE brand=?',
                                       (args.action == 'resume', _normalize(args.brand))).rowcount:
-                        raise ValueError('Тема не найдена')
+                        raise ValueError('Проект не найден')
             else:
                 while True:
                     checked, total, failed = run_due(db, args.fixtures)

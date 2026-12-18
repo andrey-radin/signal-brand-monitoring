@@ -85,13 +85,13 @@ def _update(db: sqlite3.Connection, brand: str, card_id: int, data: dict) -> Non
     values = {key: data[key] for key in _EDITABLE if key in data}
     if not values:
         if not db.execute('SELECT 1 FROM cards WHERE id=? AND brand=?', (card_id, brand)).fetchone():
-            raise ValueError(f'Карточка {card_id} не найдена в теме {brand}')
+            raise ValueError(f'Карточка {card_id} не найдена в проекте {brand}')
         return
     assignments = ', '.join(f'{column}=?' for column in values)
     cursor = db.execute(f'UPDATE cards SET {assignments} WHERE id=? AND brand=?',
                         [*values.values(), card_id, brand])
     if not cursor.rowcount:
-        raise ValueError(f'Карточка {card_id} не найдена в теме {brand}')
+        raise ValueError(f'Карточка {card_id} не найдена в проекте {brand}')
 
 
 def _changed(action: str, rows: int, db: sqlite3.Connection, brand: str) -> None:

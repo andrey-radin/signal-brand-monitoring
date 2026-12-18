@@ -82,11 +82,11 @@ function shortDate(value: string | null) {
         <option v-for="(label, key) in labels" :key="key" :value="key">{{ label }}</option>
       </select>
       <input v-model.trim="query" maxlength="200" type="search" placeholder="Поиск по отзыву или автору" aria-label="Поиск отзывов">
-      <span class="end">{{ total }} {{ plural(total, 'отзыв', 'отзыва', 'отзывов') }}</span>
+      <span class="end">{{ formatNumber(total) }} {{ plural(total, 'отзыв', 'отзыва', 'отзывов') }}</span>
     </div>
     <p v-if="readError" role="alert" class="bad">{{ readError }} <button class="link" @click="load()">Повторить</button></p>
     <p v-else-if="loading && !rows.length" role="status">Загружаем отзывы…</p>
-    <p v-else-if="!total">Отзывов пока нет. Подключите площадку отзывов и запустите сбор темы.</p>
+    <p v-else-if="!total">Отзывов пока нет. Подключите площадку отзывов и запустите сбор проекта.</p>
     <article v-for="row in rows" :key="row.url">
       <div class="meta">
         <b>{{ row.source }}</b>

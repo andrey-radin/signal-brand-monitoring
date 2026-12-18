@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Activity, ArrowUpRight, BarChart3, Bell, Building2, ChevronLeft, ChevronRight, Download, History, Inbox, MessageSquare, Pencil, Plug, Plus, Radio, RefreshCw, Search, X } from '@lucide/vue'
+import { Activity, ArrowUpRight, BarChart3, Bell, Building2, ChevronLeft, ChevronRight, Download, History, Inbox, MessageSquare, Pencil, Plug, Plus, Radio, RefreshCw, Search, Square, X } from '@lucide/vue'
 
 const labels = { news: 'СМИ', youtube: 'YouTube', vk: 'ВКонтакте', telegram: 'Telegram', dzen: 'Дзен', yandex: 'Яндекс.Карты', '2gis': '2ГИС', avito: 'Avito', rutube: 'Rutube', ok: 'Одноклассники', pikabu: 'Пикабу', tenchat: 'TenChat', habr: 'Хабр', otzovik: 'Отзовик', irecommend: 'IRecommend', yell: 'Yell', google_maps: 'Google Maps' }
 type Platform = keyof typeof labels
@@ -25,6 +25,12 @@ const triageTag = ref('')
 const showHidden = ref(false)
 const hiding = ref('')
 const triaging = ref<string[]>([])
+const triageStates = ref<Record<string, 'saving' | 'saved' | 'error'>>({})
+const triageLabels = { saving: 'Сохраняем…', saved: 'Сохранено', error: 'Не сохранено' }
+function triageLabel(url: string) {
+  const state = triageStates.value[url]
+  return state ? triageLabels[state] : ''
+}
 const exporting = ref(false)
 const actionError = ref('')
 const feedError = ref('')
@@ -198,6 +204,10 @@ function deleteView() {
 watch([brand, view, platform, source, domain, search, sentiment, triageStatus, triageTag, showHidden], () => {
   if (!applyingView && activeView.value) activeView.value = ''
 })
+watch(view, async () => {
+  await nextTick()
+  document.querySelector('.sections a[aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+})
 const catalogVersion = ref(0)
 const workspaceVersion = ref(0)
 function showPublisher(host: string) {
@@ -234,6 +244,8 @@ const scheduleStatus = computed(() => {
 })
 const blank = () => ({ name: '', aliases: '', exclusions: '', platforms: ['news'] as Platform[], minutes: 60, enabled: true })
 const form = ref(blank())
+const topicDraft = useFormDraft(form)
+const topicDraftRestored = ref(false)
 const split = (s: string) => s.split(',').map(v => v.trim()).filter(Boolean)
 const date = (value: number | string) => {
   const d = new Date(typeof value === 'number' ? value * 1000 : value)
@@ -255,6 +267,19 @@ const now = ref(Date.now())
 const localStart = ref(0)
 let clock: ReturnType<typeof setInterval> | undefined
 const collecting = computed(() => !!current.value?.running || submitting.value)
+const cancelling = ref(false)
+async function cancelRun() {
+  if (!current.value?.running || cancelling.value) return
+  cancelling.value = true
+  collectError.value = ''
+  try {
+    await $fetch('/api/runs/cancel', { method: 'POST', query: { brand: brand.value } })
+  } catch (e: any) {
+    collectError.value = e?.data?.detail || 'Не удалось запросить остановку сбора.'
+  } finally {
+    cancelling.value = false
+  }
+}
 watch(() => current.value?.running, running => {
   clearInterval(clock)
   if (running) clock = setInterval(() => now.value = Date.now(), 1000)
@@ -331,7 +356,7 @@ async function toggleHidden(m: Mention, index: number) {
   startUndoTimer(8000)
   await nextTick()
   const buttons = document.querySelectorAll<HTMLButtonElement>('.content article .hide')
-  ;(buttons[index] || buttons[index - 1] || document.querySelector<HTMLButtonElement>('.sections button[aria-pressed=true]'))?.focus()
+  ;(buttons[index] || buttons[index - 1] || document.querySelector<HTMLElement>('.sections a[aria-current=page]'))?.focus()
 }
 async function undoHide() {
   const item = undo.value
@@ -390,6 +415,18 @@ async function exportCsv() {
     exporting.value = false
   }
 }
+function sectionHref(value: View) {
+  const params = new URLSearchParams(location.search)
+  if (brand.value) params.set('topic', brand.value)
+  else params.delete('topic')
+  params.set('view', value)
+  return `${location.pathname}?${params}`
+}
+function openSection(value: View) {
+  if (value !== 'overview' && value !== 'connections' && !current.value) return
+  if (value === 'analytics') { openAnalytics(); return }
+  view.value = value
+}
 function select(key: string) {
   topicGeneration++
   brand.value = key
@@ -429,7 +466,7 @@ async function loadStats() {
     }
   } catch {
     if (id === statsRequest && brand.value === key && view.value === 'analytics') {
-      statsError.value = stats.value ? 'Не удалось обновить аналитику. Показаны предыдущие данные этой темы.' : 'Не удалось загрузить аналитику.'
+      statsError.value = stats.value ? 'Не удалось обновить аналитику. Показаны предыдущие данные этого проекта.' : 'Не удалось загрузить аналитику.'
     }
   } finally {
     if (id === statsRequest && brand.value === key) {
@@ -504,7 +541,7 @@ async function saveTriage(m: Mention) {
   const pendingKey = `${key}:${m.url}`
   if (triaging.value.includes(pendingKey)) return
   triaging.value.push(pendingKey)
-  actionError.value = ''
+  triageStates.value[m.url] = 'saving'
   try {
     const result = await $fetch<{ status: string; tags: string[]; note: string }>('/api/triage', {
       method: 'PUT', query: { brand: key },
@@ -513,11 +550,11 @@ async function saveTriage(m: Mention) {
     m.triage_status = result.status
     m.triage_tags = result.tags
     m.triage_note = result.note
+    triageStates.value[m.url] = 'saved'
     if (brand.value === key && (triageStatus.value || triageTag.value)) await load()
   } catch (error) {
+    triageStates.value[m.url] = 'error'
     if (brand.value !== key) return
-    const detail = (error as { data?: { detail?: unknown } }).data?.detail
-    actionError.value = typeof detail === 'string' ? detail : 'Не удалось сохранить статус упоминания.'
     await load()
   } finally {
     triaging.value = triaging.value.filter(item => item !== pendingKey)
@@ -566,7 +603,7 @@ async function schedule(automatic: boolean) {
     if (brand.value === updated.brand) intervalMinutes.value = updated.minutes
     markShown()
   } catch (e: any) {
-    scheduleError.value = e?.data?.detail || `Не удалось сохранить расписание для темы «${topic.name}». Проверьте соединение и интервал.`
+    scheduleError.value = e?.data?.detail || `Не удалось сохранить расписание для проекта «${topic.name}». Проверьте соединение и интервал.`
   } finally { updating.value = false }
 }
 async function resumeTopic() {
@@ -580,7 +617,7 @@ async function resumeTopic() {
     topics.value = topics.value.map(t => t.brand === updated.brand ? updated : t)
     markShown()
   } catch (e: any) {
-    collectError.value = e?.data?.detail || 'Не удалось возобновить тему. Повторите попытку.'
+    collectError.value = e?.data?.detail || 'Не удалось возобновить проект. Повторите попытку.'
   } finally { updating.value = false }
 }
 async function collect() {
@@ -592,7 +629,7 @@ async function collect() {
     await refresh()
   } catch (e: any) {
     localStart.value = 0
-    collectError.value = e?.data?.detail || 'Не удалось запустить сбор. Проверьте состояние темы.'
+    collectError.value = e?.data?.detail || 'Не удалось запустить сбор. Проверьте состояние проекта.'
   } finally { submitting.value = false }
 }
 async function create() {
@@ -611,6 +648,8 @@ async function create() {
       topics.value = [topic, ...topics.value.filter(t => t.brand !== topic.brand)]
       select(topic.brand)
       dialog.value?.close()
+      topicDraft.clear()
+      topicDraftRestored.value = false
       form.value = blank()
       await collect()
     }
@@ -618,18 +657,22 @@ async function create() {
     const detail = e?.data?.detail
     formError.value = typeof detail === 'string' ? detail
       : e?.status === 422 ? 'Проверьте поля: нужна хотя бы одна площадка и интервал от 1 до 10080 минут.'
-      : 'Не удалось сохранить тему. Проверьте соединение и повторите попытку.'
+      : 'Не удалось сохранить проект. Проверьте соединение и повторите попытку.'
   } finally { saving.value = false }
 }
 function openNew() {
   editing.value = false
   formError.value = ''
+  topicDraft.stop()
   form.value = blank()
   dialog.value?.showModal()
+  topicDraftRestored.value = topicDraft.restore('signal.draft.topic.new')
 }
 function openEdit() {
   const topic = current.value
   if (!topic) return
+  topicDraft.stop()
+  topicDraftRestored.value = false
   editing.value = true
   formError.value = ''
   form.value = { name: topic.name, aliases: topic.aliases.join(', '), exclusions: topic.exclusions.join(', '),
@@ -692,22 +735,22 @@ onUnmounted(() => {
           <select id="project-select" v-model="brand" aria-label="Проект" @change="select(brand)">
             <option v-for="t in topics" :key="t.brand" :value="t.brand">{{ t.name }} · {{ t.total }}</option>
           </select>
-          <button class="primary new-topic" aria-label="Новая тема" title="Новая тема" @click="openNew"><Plus /></button>
+          <button class="primary new-topic" aria-label="Новый проект" title="Новый проект" @click="openNew"><Plus /></button>
         </div>
       </div>
       <nav class="sections" aria-label="Разделы">
-        <button :aria-pressed="view==='overview'" @click="view='overview'"><Activity />Сводка</button>
+        <a :href="sectionHref('overview')" :aria-current="view==='overview' ? 'page' : undefined" @click.prevent="openSection('overview')"><Activity />Сводка</a>
         <span class="nav-group">Проект</span>
-        <button :disabled="!current" :aria-pressed="view==='feed'" @click="view='feed'"><Inbox />Упоминания</button>
-        <button :disabled="!current" :aria-pressed="view==='reviews'" @click="view='reviews'"><MessageSquare />Отзывы</button>
-        <button :disabled="!current" :aria-pressed="view==='analytics'" @click="openAnalytics()"><Activity />Аналитика</button>
-        <button :disabled="!current" :aria-pressed="view==='compare'" @click="view='compare'"><BarChart3 />Сравнение</button>
-        <button v-if="current?.platforms.includes('news')" :aria-pressed="view==='publishers'" @click="view='publishers'"><Radio />Источники</button>
-        <button :disabled="!current" :aria-pressed="view==='history'" @click="view='history'"><History />История</button>
+        <a :href="sectionHref('feed')" :aria-disabled="!current" :aria-current="view==='feed' ? 'page' : undefined" @click.prevent="openSection('feed')"><Inbox />Упоминания</a>
+        <a :href="sectionHref('reviews')" :aria-disabled="!current" :aria-current="view==='reviews' ? 'page' : undefined" @click.prevent="openSection('reviews')"><MessageSquare />Отзывы</a>
+        <a :href="sectionHref('analytics')" :aria-disabled="!current" :aria-current="view==='analytics' ? 'page' : undefined" @click.prevent="openSection('analytics')"><Activity />Аналитика</a>
+        <a :href="sectionHref('compare')" :aria-disabled="!current" :aria-current="view==='compare' ? 'page' : undefined" @click.prevent="openSection('compare')"><BarChart3 />Сравнение</a>
+        <a v-if="current?.platforms.includes('news')" :href="sectionHref('publishers')" :aria-current="view==='publishers' ? 'page' : undefined" @click.prevent="openSection('publishers')"><Radio />Источники</a>
+        <a :href="sectionHref('history')" :aria-disabled="!current" :aria-current="view==='history' ? 'page' : undefined" @click.prevent="openSection('history')"><History />История</a>
         <span class="nav-group">Данные</span>
-        <button :disabled="!current" :aria-pressed="view==='cards'" @click="view='cards'"><Building2 />Карточки</button>
-        <button :disabled="!current" :aria-pressed="view==='alerts'" @click="view='alerts'"><Bell />Оповещения</button>
-        <button :aria-pressed="view==='connections'" @click="view='connections'"><Plug />Подключения</button>
+        <a :href="sectionHref('cards')" :aria-disabled="!current" :aria-current="view==='cards' ? 'page' : undefined" @click.prevent="openSection('cards')"><Building2 />Карточки</a>
+        <a :href="sectionHref('alerts')" :aria-disabled="!current" :aria-current="view==='alerts' ? 'page' : undefined" @click.prevent="openSection('alerts')"><Bell />Оповещения</a>
+        <a :href="sectionHref('connections')" :aria-current="view==='connections' ? 'page' : undefined" @click.prevent="openSection('connections')"><Plug />Подключения</a>
       </nav>
       <details v-if="current" class="states" :open="wide">
         <summary>Последняя проверка площадок</summary>
@@ -726,20 +769,21 @@ onUnmounted(() => {
           <label v-if="['overview','compare','analytics'].includes(view)" class="period top-period">Период<select v-model.number="statsDays" aria-label="Период"><option :value="7">7 дней</option><option :value="30">30 дней</option><option :value="90">90 дней</option></select></label>
           <button v-if="current && view==='feed'" class="outline" :disabled="exporting" aria-label="Экспорт ленты в CSV" title="Экспорт ленты в CSV" @click="exportCsv"><Download :class="{spin:exporting}" /><span class="hide-sm">CSV</span></button>
           <button class="outline" aria-label="Обновить данные" title="Обновить данные" @click="error=''; feedError=''; collectError=''; scheduleError=''; reloadWorkspace()"><RefreshCw :class="{spin:feedLoading}" /></button>
-          <button v-if="current && !['overview','connections'].includes(view)" class="outline" aria-label="Настройки темы" title="Настройки темы" @click="openEdit"><Pencil /></button>
+          <button v-if="current && !['overview','connections'].includes(view)" class="outline" aria-label="Настройки проекта" title="Настройки проекта" @click="openEdit"><Pencil /></button>
           <button v-if="current && !['overview','connections'].includes(view)" class="primary" :disabled="current.running || submitting || updating" @click="current.enabled ? collect() : resumeTopic()">
-            <RefreshCw :class="{spin:collecting}" />{{ collecting ? 'Идёт сбор…' : !current.enabled ? 'Возобновить тему' : 'Запустить сбор' }}
+            <RefreshCw :class="{spin:collecting}" />{{ collecting ? 'Идёт сбор…' : !current.enabled ? 'Возобновить проект' : 'Запустить сбор' }}
           </button>
+          <button v-if="current?.running" class="outline" :disabled="cancelling" @click="cancelRun"><Square />{{ cancelling ? 'Останавливаем…' : 'Остановить сбор' }}</button>
         </div>
       </header>
       <main id="content" class="contentwrap" tabindex="-1">
         <div v-if="error" class="alert"><span role="alert">{{ error }}</span> <button @click="error = ''; reloadWorkspace()">Обновить</button></div>
-        <p v-if="!ready">Загружаем темы…</p>
+        <p v-if="!ready">Загружаем проекты…</p>
         <section v-else-if="!topics.length && !error" class="welcome">
           <div class="signal"><Radio /></div>
           <h1>Что будем отслеживать?</h1>
           <p>Укажите название бренда. Система найдёт публикации и соберёт их в одной ленте.</p>
-          <button class="primary" @click="openNew"><Plus />Создать первую тему</button>
+          <button class="primary" @click="openNew"><Plus />Создать первый проект</button>
         </section>
         <Overview v-else-if="view==='overview'" :days="statsDays" :version="workspaceVersion" @open="select" />
         <Compare v-else-if="view==='compare' && current" :days="statsDays" :topics="topics" :brand="brand" :version="workspaceVersion" :selected="comparison" @selection="setComparison" @open="select" />
@@ -785,11 +829,11 @@ onUnmounted(() => {
                 <button class="outline" @click="downloadReport('json')"><Download />Отчёт JSON</button>
               </div>
             </div>
-            <h2 class="sr-only">Аналитика темы</h2>
+            <h2 class="sr-only">Аналитика проекта</h2>
             <div class="cards">
-              <div><small>Обнаружено за {{ stats.days }} дней</small><b>{{ stats.total }}</b></div>
-              <div><small>Скрыто</small><b>{{ stats.hidden }}</b></div>
-              <div><small>Повторов по заголовку</small><b>{{ stats.repeats }}</b></div>
+              <div><small>Обнаружено за {{ stats.days }} дней</small><b>{{ formatNumber(stats.total) }}</b></div>
+              <div><small>Скрыто</small><b>{{ formatNumber(stats.hidden) }}</b></div>
+              <div><small>Повторов по заголовку</small><b>{{ formatNumber(stats.repeats) }}</b></div>
               <div><small>С фрагментом текста</small><b>{{ Math.round(stats.excerpt_coverage * 100) }}%</b></div>
             </div>
             <h3>По дням</h3>
@@ -877,6 +921,7 @@ onUnmounted(() => {
               <select v-model="m.triage_status" :disabled="triaging.includes(`${brand}:${m.url}`)" aria-label="Статус упоминания" @change="saveTriage(m)"><option value="new">Новое</option><option value="in_progress">В работе</option><option value="done">Готово</option><option value="ignored">Игнорировано</option></select>
               <input :value="m.triage_tags.join(', ')" :disabled="triaging.includes(`${brand}:${m.url}`)" placeholder="Теги через запятую" aria-label="Теги упоминания" @change="m.triage_tags = split(($event.currentTarget as HTMLInputElement).value); saveTriage(m)">
               <input v-model="m.triage_note" :disabled="triaging.includes(`${brand}:${m.url}`)" maxlength="1000" placeholder="Заметка" aria-label="Заметка к упоминанию" @change="saveTriage(m)">
+              <small v-if="triageStates[m.url]" class="end">{{ triageLabel(m.url) }}</small>
             </div>
             <div class="bar reply">
               <input v-model="m.reply" :disabled="triaging.includes(`${brand}:reply:${m.url}`)" maxlength="2000" placeholder="Черновик ответа" aria-label="Черновик ответа" @input="queueReply(m.url, m.reply, brand)">
@@ -897,16 +942,17 @@ onUnmounted(() => {
   </div>
   <dialog ref="dialog" aria-labelledby="topic-title">
     <form @submit.prevent="create">
-      <div class="bar"><h1 id="topic-title">{{ editing ? 'Настройки темы' : 'Новая тема' }}</h1><button type="button" class="end" aria-label="Закрыть" @click="dialog?.close()"><X/></button></div>
+      <div class="bar"><h1 id="topic-title">{{ editing ? 'Настройки проекта' : 'Новый проект' }}</h1><button type="button" class="end" aria-label="Закрыть" @click="dialog?.close()"><X/></button></div>
       <label>Название бренда<input v-model.trim="form.name" :disabled="editing" autofocus required maxlength="120" placeholder="Например, Додо Пицца"></label>
+      <small v-if="topicDraftRestored" class="hint">Восстановлен несохранённый черновик.</small>
       <small v-if="editing">Название бренда изменить нельзя.</small>
       <label>Другие названия<input v-model="form.aliases" placeholder="Через запятую"></label>
       <label>Исключить слова и фразы<input v-model="form.exclusions" placeholder="Например, вакансия, резюме"></label>
       <fieldset><legend>Площадки</legend><label v-for="(label,p) in labels" :key="p"><input v-model="form.platforms" type="checkbox" :value="p">{{ label }}</label></fieldset>
       <small>СМИ — поиск по названию бренда. VK, Telegram и YouTube — открытые страницы с ограничениями или отдельно настроенный API. Дзен — архив; Яндекс.Карты и 2ГИС — публичные отзывы (2ГИС требует ключ); Avito — публичные объявления только при явном разрешении. Полнота сбора зависит от доступности источников.</small>
       <label>Интервал планировщика, мин<input v-model.number="form.minutes" required type="number" min="1" max="10080"></label>
-      <label v-if="editing" class="check"><input v-model="form.enabled" type="checkbox">Собирать тему (без галочки тема на паузе)</label>
-      <small v-else>Первый сбор начнётся сразу. Автосбор можно включить в теме.</small>
+      <label v-if="editing" class="check"><input v-model="form.enabled" type="checkbox">Собирать проект (без галочки проект на паузе)</label>
+      <small v-else>Первый сбор начнётся сразу. Автосбор можно включить в проекте.</small>
       <div v-if="formError" role="alert" class="bad">{{ formError }}</div>
       <button class="primary submit" :disabled="saving || !form.name || !form.platforms.length">{{ saving ? 'Сохраняем…' : editing ? 'Сохранить настройки' : 'Создать и запустить' }}</button>
     </form>

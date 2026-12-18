@@ -41,6 +41,8 @@
 #              accepts="workspace" proof="manual">EXP-DISC-067 Back and forward keep the Reviews view, saved views reset on manual filter changes and require confirmation to overwrite or delete, the global refresh reloads Cards, Alerts and Connections, the reviews filter grid is consistent and counts use Russian plurals</invariant>
 #   <invariant id="INV-DISC-072" requirement="REQ-DISC-068" checks="EXP-DISC-068"
 #              accepts="workspace" proof="manual">EXP-DISC-068 A CSV export keeps the captured project and filters, the undo toast pauses while hovered or focused, Cards and Alerts keep a retry action after errors, the Sources select exposes all coverage keys, the collection switch has a stable label and switching projects scrolls to the top</invariant>
+#   <invariant id="INV-DISC-074" requirement="REQ-DISC-070" checks="EXP-DISC-070"
+#              accepts="workspace" proof="manual">EXP-DISC-070 The interface calls a workspace a project, uses shared Russian number and plural formatting, restores and clears new-form drafts, shows inline triage state, and renders section navigation as links with aria-current and mobile scroll-to-active</invariant>
 # </anchor7>
 """Локальное рабочее место мониторинга."""
 
@@ -67,7 +69,7 @@ from src.compare import compare_topics
 from src.discovery import PUBLISHERS, _normalize, _paused, publisher_address, validate_publisher
 from src.records import init_records
 from src.reports import build_report, export_report, render_html, render_json
-from src.schedule import _init, _run_topic, _running, _save, claim_topic, run_due
+from src.schedule import _init, _run_topic, _running, _save, claim_topic, request_cancel, run_due
 from src.sources import get_source
 from src.sentiment import annotate
 
@@ -254,7 +256,7 @@ def edit_topic(brand: Term, settings: TopicEdit) -> Topic:
         with db:
             db.execute('BEGIN IMMEDIATE')
             if not db.execute('SELECT 1 FROM topics WHERE brand=?', (key,)).fetchone():
-                raise HTTPException(404, 'Тема не найдена')
+                raise HTTPException(404, 'Проект не найден')
             db.execute('UPDATE topics SET aliases=?, exclusions=?, minutes=?, enabled=? WHERE brand=?',
                        (json.dumps(settings.aliases, ensure_ascii=False),
                         json.dumps([_normalize(term) for term in settings.exclusions], ensure_ascii=False),
@@ -274,7 +276,7 @@ def edit_topic(brand: Term, settings: TopicEdit) -> Topic:
 def _require_topic(db: sqlite3.Connection, key: str) -> bool:
     row = db.execute('SELECT enabled FROM topics WHERE brand=?', (key,)).fetchone()
     if not row:
-        raise HTTPException(404, 'Тема не найдена')
+        raise HTTPException(404, 'Проект не найден')
     return bool(row[0])
 
 
@@ -315,6 +317,15 @@ def _start(brand: Term, tasks: BackgroundTasks) -> dict[str, str]:
             raise HTTPException(409, 'Проверка уже запущена')
     tasks.add_task(_collect, key, lock)
     return {'brand': key}
+
+
+@app.post('/api/runs/cancel')
+def _cancel(brand: Term) -> dict:
+    key = _normalize(brand)
+    with closing(_connection()) as db:
+        _require_topic(db, key)
+    request_cancel(key)
+    return {'brand': key, 'cancel_requested': True}
 
 
 @app.get('/api/workspace')
@@ -786,8 +797,8 @@ def add_publisher(brand: Term, source: NewPublisher) -> Publisher:
     with closing(_connection()) as db, db:
         _require_topic(db, key)
         if not db.execute("SELECT 1 FROM jobs WHERE brand=? AND platform='news'", (key,)).fetchone():
-            raise HTTPException(422, 'В этой теме отключены СМИ.')
-        duplicate = 'Этот домен уже добавлен в тему.'
+            raise HTTPException(422, 'В этом проекте отключены СМИ.')
+        duplicate = 'Этот домен уже добавлен в проект.'
         if db.execute('SELECT 1 FROM manual_publishers WHERE brand=? AND domain=?', (key, domain)).fetchone():
             raise HTTPException(409, duplicate)
         try:

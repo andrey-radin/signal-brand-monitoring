@@ -133,9 +133,9 @@ const platforms = (row: TopicRow) => Object.entries(row.by_platform).map(([key, 
             <tbody>
               <tr v-for="row in data.topics" :key="row.brand" :class="{ mine: row.brand === brand }">
                 <td><b>{{ row.name }}</b> <span v-if="row.brand === brand" class="you">Текущий</span></td>
-                <td>{{ Math.round(row.share * 100) }}%</td><td>{{ row.total }}</td>
+                <td>{{ Math.round(row.share * 100) }}%</td><td>{{ formatNumber(row.total) }}</td>
                 <td>{{ platforms(row) || '—' }}</td>
-                <td><span class="s-positive">Позитив {{ row.sentiment.positive }}</span> · <span class="s-neutral">Нейтр. {{ row.sentiment.neutral }}</span> · <span class="s-negative">Негатив {{ row.sentiment.negative }}</span></td>
+                <td><span class="s-positive">Позитив {{ formatNumber(row.sentiment.positive) }}</span> · <span class="s-neutral">Нейтр. {{ formatNumber(row.sentiment.neutral) }}</span> · <span class="s-negative">Негатив {{ formatNumber(row.sentiment.negative) }}</span></td>
                 <td><button class="link open" :aria-label="'Открыть проект ' + row.name" @click="$emit('open', row.brand)">Открыть <ArrowUpRight /></button></td>
               </tr>
             </tbody>

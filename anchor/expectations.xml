@@ -260,4 +260,12 @@
     <statement>Browser checks show a CSV export keeps the project and filters captured at its start, the undo toast stays while hovered and disappears afterwards, Cards and Alerts keep a retry action after a failed load, the Sources select exposes every coverage key and matches a clicked tile, the collection switch has a stable name, and switching projects scrolls to the top</statement>
     <evidence kind="manual" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-069" requirement="REQ-DISC-069" kind="proved">
+    <statement>A cancel request stops the remaining platforms of that topic after the current platform finishes, logs the cancellation with the topic, keeps the completed platform result, leaves other topics untouched and is cleared by the next run</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-070" requirement="REQ-DISC-070" kind="manual">
+    <statement>Browser checks show project terminology in the interface, localized counters with correct plurals, restored drafts for new topic, card and alert forms that clear after save, inline triage save state, and section navigation as links with aria-current, working history and a visible active item on mobile</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

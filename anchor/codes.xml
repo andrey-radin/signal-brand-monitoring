@@ -326,5 +326,15 @@
       <text>The workspace captures the project and filters before a CSV export starts, pauses the undo toast timer while it is hovered or focused, keeps existing Cards and Alerts rows with a retry action after a load error, exposes every coverage filter in the Sources select, gives the collection switch a stable state-based label and scrolls to the top after switching projects.</text>
       <source>user-comment:2026-12-18 UX audit P2</source>
     </code>
+    <code id="REQ-DISC-069" type="req" status="accepted">
+      <title>Cancel a running collection</title>
+      <text>A cancel request for a running topic stops its remaining platforms after the current platform finishes, records the cancellation, leaves other topics untouched, is exposed through the local API and the workspace, and is cleared by the next run.</text>
+      <source>user-comment:2026-12-18 UX audit P2</source>
+    </code>
+    <code id="REQ-DISC-070" type="req" status="accepted">
+      <title>Workspace terminology, formats and draft recovery</title>
+      <text>The interface consistently calls a brand workspace a project, formats counters with shared Russian number and plural helpers, restores unsaved new-topic, card and alert forms after closing and clears them after a successful save, shows triage save state next to the edited mention, and renders section navigation as deep-linkable links with aria-current that scroll the active item into view on mobile.</text>
+      <source>user-comment:2026-12-18 UX audit P2</source>
+    </code>
   </codes>
 </registry>

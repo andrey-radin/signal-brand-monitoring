@@ -21,6 +21,8 @@ const pending = ref(false)
 const formOpen = ref(false)
 const editing = ref<Card | null>(null)
 const form = ref(blank())
+const draft = useFormDraft(form)
+const draftRestored = ref(false)
 
 function blank() {
   return { name: '', address: '', phone: '', website: '', platform: '', platform_id: '',
@@ -43,11 +45,15 @@ async function load() {
 watch([() => props.brand, () => props.version, query, status], load, { immediate: true })
 function openNew() {
   editing.value = null
+  draft.stop()
   form.value = blank()
   formOpen.value = true
   message.value = ''
+  draftRestored.value = draft.restore(`signal.draft.cards.${props.brand}`)
 }
 function openEdit(card: Card) {
+  draft.stop()
+  draftRestored.value = false
   editing.value = card
   form.value = { name: card.name, address: card.address, phone: card.phone, website: card.website,
     platform: card.platform, platform_id: card.platform_id, status: card.status,
@@ -65,6 +71,8 @@ async function save() {
     if (editing.value) await $fetch(`/api/cards/${editing.value.id}`, { method: 'PUT', query: { brand: props.brand }, body })
     else await $fetch('/api/cards', { method: 'POST', query: { brand: props.brand }, body })
     formOpen.value = false
+    draft.clear()
+    draftRestored.value = false
     message.value = editing.value ? 'Карточка сохранена.' : 'Карточка добавлена.'
     await load()
   } catch (error) {
@@ -123,6 +131,7 @@ async function importCsv(event: Event) {
       </div>
     </div>
     <form v-if="formOpen" class="card-form" @submit.prevent="save">
+      <small v-if="draftRestored" class="hint">Восстановлен несохранённый черновик.</small>
       <label>Название<input v-model.trim="form.name" required maxlength="120" placeholder="ООО «Сигнал»"></label>
       <label>Адрес<input v-model="form.address" maxlength="300" placeholder="Город, улица, дом"></label>
       <label>Телефон<input v-model="form.phone" maxlength="40" inputmode="tel"></label>

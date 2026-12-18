@@ -85,7 +85,7 @@ def set_triage(db: sqlite3.Connection, brand: str, url: str, status: str = 'new'
         raise ValueError(f'Недопустимый статус триажа: {status!r}')
     init_triage(db)
     if not db.execute('SELECT 1 FROM mentions WHERE brand=? AND url=?', (brand, url)).fetchone():
-        raise ValueError('Упоминание не найдено в теме')
+        raise ValueError('Упоминание не найдено в проекте')
     existing = db.execute(
         'SELECT tags, note FROM mention_triage WHERE brand=? AND url=?', (brand, url)).fetchone()
     final_tags = (_normalize_tags(tags) if tags is not None
@@ -169,7 +169,7 @@ def set_reply(db: sqlite3.Connection, brand: str, url: str, reply: str) -> dict:
     init_triage(db)
     init_records(db)
     if not db.execute('SELECT 1 FROM mentions WHERE brand=? AND url=?', (brand, url)).fetchone():
-        raise ValueError('Упоминание не найдено в теме')
+        raise ValueError('Упоминание не найдено в проекте')
     stamp = _stamp() if text else None
     with db:
         db.execute('UPDATE mentions SET reply_text=?, reply_at=? WHERE brand=? AND url=?',
