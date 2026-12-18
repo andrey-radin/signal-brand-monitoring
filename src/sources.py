@@ -87,9 +87,9 @@ _SOURCES = {
     },
     'google_maps': {
         'name': 'Google Maps', 'category': 'local', 'packages': ['core', 'reviews'],
-        'access': ['api', 'browser_profile'], 'status': 'planned',
-        'kinds': ['review'], 'capabilities': ['search', 'rating', 'replies'],
-        'login_url': 'https://www.google.com/maps', 'note': 'Places API отдаёт до пяти отзывов; полный сбор — через профиль или одобренный API.',
+        'access': ['public_web', 'browser_profile', 'api'], 'status': 'connected',
+        'kinds': ['listing'], 'capabilities': ['search', 'rating'],
+        'login_url': 'https://www.google.com/maps', 'note': 'Публичные карточки организаций через браузер; отзывы требуют входа или API.',
     },
     'avito': {
         'name': 'Avito', 'category': 'reviews', 'packages': ['core', 'reviews', 'commerce'],

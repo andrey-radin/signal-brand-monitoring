@@ -11,7 +11,7 @@ type TopicRef = { brand: string; name: string }
 
 const props = defineProps<{ days: number; topics: TopicRef[]; brand: string; version?: number; selected?: string[] }>()
 const emit = defineEmits<{ open: [brand: string]; selection: [brands: string[]] }>()
-const labels = { news: 'СМИ', youtube: 'YouTube', vk: 'ВКонтакте', telegram: 'Telegram', dzen: 'Дзен', yandex: 'Яндекс.Карты', '2gis': '2ГИС', avito: 'Avito', rutube: 'Rutube', ok: 'Одноклассники', pikabu: 'Пикабу', tenchat: 'TenChat', habr: 'Хабр', otzovik: 'Отзовик', irecommend: 'IRecommend', yell: 'Yell' } as Record<string, string>
+const labels = { news: 'СМИ', youtube: 'YouTube', vk: 'ВКонтакте', telegram: 'Telegram', dzen: 'Дзен', yandex: 'Яндекс.Карты', '2gis': '2ГИС', avito: 'Avito', rutube: 'Rutube', ok: 'Одноклассники', pikabu: 'Пикабу', tenchat: 'TenChat', habr: 'Хабр', otzovik: 'Отзовик', irecommend: 'IRecommend', yell: 'Yell', google_maps: 'Google Maps' } as Record<string, string>
 const colors = ['#1d7a4f', '#2563eb', '#dc2626', '#db2777', '#0284c7', '#16a34a', '#9333ea', '#ea580c']
 const data = ref<CompareData>()
 const loading = ref(true)

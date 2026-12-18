@@ -306,5 +306,10 @@
       <text>Search public Yell companies by brand in a configurable city and read their reviews through a browser session or offline fixture, extract company, author, rating, date, title, body, native id, canonical company URL and provenance, match brand variants and exclusions, deduplicate by review identity, bound companies and reviews, report blocked or empty pages explicitly and use a ready Yell profile when available.</text>
       <source>user-comment:2026-12-18 public reviews</source>
     </code>
+    <code id="REQ-DISC-065" type="req" status="accepted">
+      <title>Google Maps place card collection</title>
+      <text>Search public Google Maps places by brand through a browser session or offline fixture, extract name, rating, address, category, phone, native place id, canonical place URL and provenance, match brand variants and exclusions, deduplicate by place URL, bound places and scrolling, report consent, captcha, blocked or empty pages explicitly, support an offline fixture and use a ready Google Maps profile. Reviews beyond the public limited page are out of scope until a login or API is available.</text>
+      <source>user-comment:2026-12-18 public reviews</source>
+    </code>
   </codes>
 </registry>

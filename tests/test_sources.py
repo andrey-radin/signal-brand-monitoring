@@ -31,7 +31,7 @@ class SourcesTest(unittest.TestCase):
         self.assertEqual(connected, {'news', 'vk', 'telegram', 'youtube', 'dzen', 'ok',
                                      'yandex', '2gis', 'avito', 'rutube', 'pikabu',
                                      'tenchat', 'habr', 'otzovik', 'irecommend',
-                                     'yandex_business', 'yell'})
+                                     'yandex_business', 'yell', 'google_maps'})
 
     def test_packages_cover_catalog_and_core_is_social_plus_reviews(self):
         catalog = {row['key'] for row in sources()}
@@ -57,7 +57,7 @@ class SourcesTest(unittest.TestCase):
         statuses = {row['key']: row['status'] for row in sources()}
         self.assertTrue(configured)
         self.assertTrue(all(statuses[key] == 'connected' for key in configured))
-        for planned in ('max', 'google_maps'):
+        for planned in ('max',):
             self.assertNotIn(planned, configured)
         self.assertIn('rutube', configured)
         self.assertIn('ok', configured)

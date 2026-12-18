@@ -244,4 +244,8 @@
     <statement>Yell reviews are saved once with company, author, rating, date, title, body, native id, canonical company URL and provenance, excluded text and unrelated companies are skipped, replay adds zero, topics stay isolated, companies and scrolling are bounded, blocked, captcha and empty pages fail explicitly, an offline fixture works, a ready profile runs collection and the public fallback cleans up</statement>
     <evidence kind="log" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-065" requirement="REQ-DISC-065" kind="proved">
+    <statement>Google Maps place cards are saved once with name, rating, address, category, phone, native place id, canonical URL and provenance, duplicates, foreign hosts and excluded text are skipped, topics stay isolated, places and scrolling are bounded, consent, captcha, blocked and empty pages fail explicitly, an offline fixture works, a ready profile runs collection and the public fallback cleans up</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

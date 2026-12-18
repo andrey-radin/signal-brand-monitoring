@@ -98,6 +98,8 @@ def _canonical_url(value: object) -> str:
 def _product(value: object) -> str:
     text = str(value or '').strip()
     parsed = urlsplit(text)
+    if parsed.netloc and parsed.netloc not in ('irecommend.ru', 'www.irecommend.ru'):
+        return ''
     path = parsed.path if parsed.path else text
     canonical = f'https://irecommend.ru{path.rstrip("/")}'
     return canonical if _URL.fullmatch(canonical) else ''

@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "href": "https://www.google.com/maps/place/Orbit+%D0%9F%D0%B8%D1%86%D1%86%D0%B0/data=!4m7!3m6!1s0x1:0x2!8m2!3d55!4d37!16s%2Fg%2F11abc!19sChIJabc",
+      "title": "Orbit Пицца",
+      "text": "Orbit Пицца\n4,5\nПиццерия · Доставка еды\nОзёрная ул., 18\nОткрыто · Закроется в 23:00\n8 (800) 302-00-60"
+    },
+    {
+      "href": "https://www.google.com/maps/place/Orbit+%D0%9F%D0%B8%D1%86%D1%86%D0%B0/data=!4m7!3m6!1s0x3:0x4!8m2!3d55!4d37!16s%2Fg%2F11def!19sChIJdef",
+      "title": "Orbit Пицца",
+      "text": "Orbit Пицца\n4,6\nПиццерия\nЗападная ул., 181"
+    },
+    {
+      "href": "https://www.google.com/maps/place/Foreign/data=!4m7!3m6!1s0x5:0x6!8m2!3d55!4d37!16s%2Fg%2F11ghi!19sChIJghi",
+      "title": "Другой бренд",
+      "text": "Другой бренд\n4,0\nМагазин\nУлица, 1"
+    },
+    {
+      "href": "https://foreign.example/maps/place/x",
+      "title": "Orbit чужой",
+      "text": "Чужой домен"
+    }
+  ]
+}

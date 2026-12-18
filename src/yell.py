@@ -88,6 +88,8 @@ def _company(value: object) -> str:
     if text.startswith('/'):
         text = BASE + text
     parsed = urlsplit(text)
+    if parsed.netloc and parsed.netloc not in ('www.yell.ru', 'yell.ru'):
+        return ''
     canonical = f'https://www.yell.ru{parsed.path.rstrip("/")}/'
     return canonical if _COMPANY.fullmatch(canonical) else ''
 

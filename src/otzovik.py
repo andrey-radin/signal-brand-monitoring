@@ -95,6 +95,8 @@ def _canonical_url(value: object) -> str:
 def _product(value: object) -> str:
     text = str(value or '').strip()
     parsed = urlsplit(text)
+    if parsed.netloc and parsed.netloc != 'otzovik.com':
+        return ''
     path = parsed.path if parsed.path else text
     canonical = f'https://otzovik.com{path.rstrip("/")}/'
     return canonical if _PRODUCT.fullmatch(canonical) else ''

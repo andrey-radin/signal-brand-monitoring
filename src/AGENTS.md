@@ -16,6 +16,7 @@ the block, then run `anchor7 maps --write` using the project interpreter and wor
 | `compare` | `src/compare.py` | domain | `INV-DISC-042` | Compare topics by period totals, share of voice and sentiment. |
 | `discovery` | `src/discovery.py` | domain | `INV-DISC-001`, `INV-DISC-004`, `INV-DISC-011`, `INV-DISC-012`, `INV-DISC-013`, `INV-DISC-018`, `INV-DISC-019` | Check manual and discovered publishers for headline, RSS, sitemap and article matches. |
 | `dzen` | `src/dzen.py` | domain | `INV-DISC-057` | Search public Dzen articles and videos through a browser session or offline fixture. |
+| `google_maps` | `src/google_maps.py` | domain | `INV-DISC-069` | Collect public Google Maps place cards for a brand through a browser session or offline fixture. |
 | `habr` | `src/habr.py` | domain | `INV-DISC-061` | Collect public Habr search results from the RSS feed. |
 | `irecommend` | `src/irecommend.py` | domain | `INV-DISC-063` | Collect public IRecommend review teasers for a brand through a browser session or offline fixture. |
 | `maintenance` | `src/maintenance.py` | domain | `INV-DISC-027` | Create checked SQLite backups and restore into a new database file. |

@@ -139,6 +139,7 @@ article { border-top:1px solid var(--line); padding:19px 0; overflow-wrap:anywhe
 .meta .p-otzovik { background:#fdf1ea; color:#8a3f12 }
 .meta .p-irecommend { background:#eef7ea; color:#2f6b1e }
 .meta .p-yell { background:#fff0f0; color:#8a2b2b }
+.meta .p-google_maps { background:#eef3fe; color:#24509a }
 .meta .s-positive { background:#e4f4e9; color:#1d6b3a }
 .meta .s-neutral { background:#eef1f2; color:#4a5b60 }
 .meta .s-negative { background:#fbe9e6; color:#8f2f22 }
