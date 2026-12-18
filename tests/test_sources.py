@@ -31,7 +31,7 @@ class SourcesTest(unittest.TestCase):
         self.assertEqual(connected, {'news', 'vk', 'telegram', 'youtube', 'dzen', 'ok',
                                      'yandex', '2gis', 'avito', 'rutube', 'pikabu',
                                      'tenchat', 'habr', 'otzovik', 'irecommend',
-                                     'yandex_business'})
+                                     'yandex_business', 'yell'})
 
     def test_packages_cover_catalog_and_core_is_social_plus_reviews(self):
         catalog = {row['key'] for row in sources()}

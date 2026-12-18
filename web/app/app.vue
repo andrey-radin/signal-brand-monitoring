@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Activity, ArrowUpRight, BarChart3, Bell, Building2, ChevronLeft, ChevronRight, Download, History, Inbox, MessageSquare, Pencil, Plug, Plus, Radio, RefreshCw, Search, X } from '@lucide/vue'
 
-const labels = { news: 'СМИ', youtube: 'YouTube', vk: 'ВКонтакте', telegram: 'Telegram', dzen: 'Дзен', yandex: 'Яндекс.Карты', '2gis': '2ГИС', avito: 'Avito', rutube: 'Rutube', ok: 'Одноклассники', pikabu: 'Пикабу', tenchat: 'TenChat', habr: 'Хабр', otzovik: 'Отзовик', irecommend: 'IRecommend' }
+const labels = { news: 'СМИ', youtube: 'YouTube', vk: 'ВКонтакте', telegram: 'Telegram', dzen: 'Дзен', yandex: 'Яндекс.Карты', '2gis': '2ГИС', avito: 'Avito', rutube: 'Rutube', ok: 'Одноклассники', pikabu: 'Пикабу', tenchat: 'TenChat', habr: 'Хабр', otzovik: 'Отзовик', irecommend: 'IRecommend', yell: 'Yell' }
 type Platform = keyof typeof labels
 type Topic = { brand: string; name: string; aliases: string[]; exclusions: string[]; enabled: boolean; minutes: number; platforms: Platform[]; running: boolean; total: number; automatic: boolean; next_due: number | null; scheduler_ok: boolean }
 type Run = { platform: Platform; started: number; finished: number | null; added: number | null; error: string | null }

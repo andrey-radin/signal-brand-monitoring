@@ -301,5 +301,10 @@
       <text>Read the Yandex Business review inbox through a ready browser profile and store reviews with author, date, rating, body, native id, canonical URL and provenance. Publish a reply only with explicit confirmation, a ready profile and an existing mention, mark it once with a timestamp and published provenance, refuse repeats and invalid input, and report unavailable or failed publication explicitly.</text>
       <source>user-comment:2026-12-18 coverage and response loop</source>
     </code>
+    <code id="REQ-DISC-064" type="req" status="accepted">
+      <title>Yell company review collection</title>
+      <text>Search public Yell companies by brand in a configurable city and read their reviews through a browser session or offline fixture, extract company, author, rating, date, title, body, native id, canonical company URL and provenance, match brand variants and exclusions, deduplicate by review identity, bound companies and reviews, report blocked or empty pages explicitly and use a ready Yell profile when available.</text>
+      <source>user-comment:2026-12-18 public reviews</source>
+    </code>
   </codes>
 </registry>

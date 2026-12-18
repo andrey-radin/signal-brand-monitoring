@@ -40,5 +40,6 @@ the block, then run `anchor7 maps --write` using the project interpreter and wor
 | `vk` | `src/vk.py` | domain | `INV-DISC-003` | Discover public VK communities and store brand matches from their walls. |
 | `vkauth` | `src/vkauth.py` | domain | `INV-DISC-023` | Authorize VK ID locally and refresh short-lived user tokens. |
 | `yandex_business` | `src/yandex_business.py` | domain | `INV-DISC-067` | Read the Yandex Business review inbox and publish replies through a ready browser profile. |
+| `yell` | `src/yell.py` | domain | `INV-DISC-068` | Collect public Yell company reviews for a brand through a browser session or offline fixture. |
 | `youtube` | `src/youtube.py` | domain | `INV-DISC-002` | Discover channels and match public video metadata and comments by brand. |
 <!-- ANCHOR7-GENERATED:END -->

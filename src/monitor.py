@@ -28,6 +28,7 @@ from src.tenchat import discover_tenchat
 from src.habr import discover_habr
 from src.otzovik import discover_otzovik
 from src.irecommend import discover_irecommend
+from src.yell import discover_yell
 from src.reviews import collect_maps
 from src.rutube import discover_rutube
 from src.telegram import discover_telegram
@@ -37,7 +38,7 @@ from src.youtube import discover_youtube
 
 CONNECTORS = {'news': discover, 'youtube': discover_youtube, 'vk': discover_vk,
               'telegram': discover_telegram}
-PLATFORMS = (*CONNECTORS, 'dzen', 'yandex', '2gis', 'avito', 'rutube', 'ok', 'pikabu', 'tenchat', 'habr', 'otzovik', 'irecommend')
+PLATFORMS = (*CONNECTORS, 'dzen', 'yandex', '2gis', 'avito', 'rutube', 'ok', 'pikabu', 'tenchat', 'habr', 'otzovik', 'irecommend', 'yell')
 LATIN = str.maketrans(dict(zip('абвгдежзийклмнопрстуфхцчшщъыьэюя',
     'a b v g d e zh z i y k l m n o p r s t u f kh ts ch sh shch - y - e yu ya'.split(), strict=True)))
 LATIN.update({ord('ъ'): '', ord('ь'): ''})
@@ -117,6 +118,9 @@ def monitor(db: sqlite3.Connection, brand: str, queries: list[str], platforms: l
             elif platform == 'irecommend':
                 data = _fixture(fixtures, platform) if fixtures else None
                 discover_irecommend(db, brand, data, queries=queries, exclusions=exclusions)
+            elif platform == 'yell':
+                data = _fixture(fixtures, platform) if fixtures else None
+                discover_yell(db, brand, data, queries=queries, exclusions=exclusions)
             elif platform == 'avito':
                 html = _fixture(fixtures, platform) if fixtures else None
                 try:

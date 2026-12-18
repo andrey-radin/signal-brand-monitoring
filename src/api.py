@@ -65,7 +65,7 @@ from src.schedule import _init, _run_topic, _running, _save, claim_topic, run_du
 from src.sources import get_source
 from src.sentiment import annotate
 
-Platform = Literal['news', 'youtube', 'vk', 'telegram', 'dzen', 'yandex', '2gis', 'avito', 'rutube', 'ok', 'pikabu', 'tenchat', 'habr', 'otzovik', 'irecommend']
+Platform = Literal['news', 'youtube', 'vk', 'telegram', 'dzen', 'yandex', '2gis', 'avito', 'rutube', 'ok', 'pikabu', 'tenchat', 'habr', 'otzovik', 'irecommend', 'yell']
 Term = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 DATABASE = os.getenv('DISCOVERY_DB', 'discovery.sqlite3')
 _worker = Lock()

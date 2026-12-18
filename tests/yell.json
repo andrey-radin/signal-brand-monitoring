@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "company": "/moscow/com/orbit-pizza_123/reviews/",
+      "company_name": "Orbit Пицца",
+      "text": "Анна\n5\n16 июля 2026 18:34\nOrbit отличная пицца\nПоказать полностью\nПолезно (0)\nОтветить\nПоделиться"
+    },
+    {
+      "company": "/moscow/com/orbit-pizza_123/reviews/",
+      "company_name": "Orbit Пицца",
+      "text": "Иван\n3\n13 мая 2026 20:22\nДоставка Orbit задержалась\nПолезно (0)\nОтветить"
+    },
+    {
+      "company": "/moscow/com/other-shop_456/reviews/",
+      "company_name": "Другой магазин",
+      "text": "Пётр\n4\n1 янв 2026\nБез совпадений\nОтветить"
+    },
+    {
+      "company": "https://foreign.example/com/x_1/reviews/",
+      "company_name": "Чужой",
+      "text": "Orbit на чужом сайте"
+    }
+  ]
+}

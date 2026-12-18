@@ -240,4 +240,8 @@
     <statement>Business reviews are saved once with author, date, rating, body, native id, canonical Yandex URL and provenance, malformed entries are skipped, live collection requires a ready profile and runs through it, replies require confirmation, valid length and an existing mention, publish once through an injected replier or the profile, mark the record with a timestamp and published provenance, refuse repeats, and an unconfirmed publication leaves the record unchanged</statement>
     <evidence kind="log" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-064" requirement="REQ-DISC-064" kind="proved">
+    <statement>Yell reviews are saved once with company, author, rating, date, title, body, native id, canonical company URL and provenance, excluded text and unrelated companies are skipped, replay adds zero, topics stay isolated, companies and scrolling are bounded, blocked, captcha and empty pages fail explicitly, an offline fixture works, a ready profile runs collection and the public fallback cleans up</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

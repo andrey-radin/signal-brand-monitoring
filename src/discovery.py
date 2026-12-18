@@ -205,7 +205,8 @@ def history(db: sqlite3.Connection, brand: str, platform: str) -> list[tuple]:
                'avito': "domain LIKE 'avito:%'", 'rutube': "domain LIKE 'rutube:%'",
                'ok': "domain LIKE 'ok:%'", 'pikabu': "domain LIKE 'pikabu:%'",
                'tenchat': "domain LIKE 'tenchat:%'", 'habr': "domain LIKE 'habr:%'",
-               'otzovik': "domain LIKE 'otzovik:%'", 'irecommend': "domain LIKE 'irecommend:%'"}
+               'otzovik': "domain LIKE 'otzovik:%'", 'irecommend': "domain LIKE 'irecommend:%'",
+               'yell': "domain LIKE 'yell:%'"}
     rows = db.execute(f'''WITH catalog AS (
             SELECT brand, domain FROM candidates WHERE brand=?
             UNION SELECT brand, domain FROM mentions WHERE brand=?

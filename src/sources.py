@@ -123,9 +123,9 @@ _SOURCES = {
     },
     'yell': {
         'name': 'Yell', 'category': 'local', 'packages': ['core', 'reviews'],
-        'access': ['public_web', 'browser_profile'], 'status': 'planned',
-        'kinds': ['review'], 'capabilities': ['search', 'rating', 'replies'],
-        'login_url': 'https://www.yell.ru/', 'note': 'Локальные отзывы Москвы и Санкт-Петербурга; нужен коннектор.',
+        'access': ['public_web', 'browser_profile'], 'status': 'connected',
+        'kinds': ['review'], 'capabilities': ['search', 'rating'],
+        'login_url': 'https://www.yell.ru/', 'note': 'Публичный поиск компаний и отзывов через браузер; город задаётся YELL_CITY.',
     },
     'yandex_uslugi': {
         'name': 'Яндекс Услуги', 'category': 'local', 'packages': ['reviews'],

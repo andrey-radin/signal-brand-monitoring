@@ -1,681 +1,707 @@
 <?xml version='1.0' encoding='utf-8'?>
-<review version="1" role="review" reviewer="agent:implementer-self-review" run="8e5ee00b6e3dd6703c79557804cb727a0973857f7cc089e66df370f026555703" candidate_id="0922fd411482b52d07016beabdcdbc9944305ff6482a800d925eddeae868a7c2">
+<review version="1" role="review" reviewer="agent:implementer-self-review" run="83657ee5bdcad3243ecd22dd212dd633071c8ecc70d2b159dff04d74ae5d3f64" candidate_id="7d0af73f1d43980d5c8ae7c9d8d5d459e6ab38cb38be28b61436b2a2dfc28571">
   <verdict target="EXP-DISC-001" decision="pass" reason="The fixture yields two links from one publisher and rejects a publisher-only match. Replay adds zero rows. Smoke confirms the same domain through the CLI. Deduplication is scoped to the normalized brand and URL.">
-    <evidence_ref seq="26206" />
-    <evidence_ref seq="26207" />
-    <evidence_ref seq="26224" />
-    <evidence_ref seq="26254" />
-    <evidence_ref seq="26255" />
-    <evidence_ref seq="26256" />
-    <evidence_ref seq="26257" />
-    <evidence_ref seq="26261" />
-    <evidence_ref seq="26265" />
-    <evidence_ref seq="26268" />
-    <evidence_ref seq="26271" />
-    <evidence_ref seq="26275" />
-    <evidence_ref seq="26276" />
-    <evidence_ref seq="26279" />
-    <evidence_ref seq="26280" />
-    <evidence_ref seq="26281" />
-    <evidence_ref seq="26284" />
-    <evidence_ref seq="26285" />
-    <evidence_ref seq="26286" />
-    <evidence_ref seq="26291" />
-    <evidence_ref seq="26300" />
-    <evidence_ref seq="26301" />
-    <evidence_ref seq="26303" />
-    <evidence_ref seq="26304" />
-    <evidence_ref seq="26306" />
-    <evidence_ref seq="26307" />
-    <evidence_ref seq="26309" />
-    <evidence_ref seq="26311" />
-    <evidence_ref seq="26314" />
-    <evidence_ref seq="26316" />
-    <evidence_ref seq="26368" />
-    <evidence_ref seq="26387" />
-    <evidence_ref seq="26448" />
-    <evidence_ref seq="26449" />
-    <evidence_ref seq="26455" />
-    <evidence_ref seq="26456" />
-    <evidence_ref seq="26457" />
-    <evidence_ref seq="26458" />
-    <evidence_ref seq="26463" />
-    <evidence_ref seq="26464" />
-    <evidence_ref seq="26465" />
-    <evidence_ref seq="26466" />
-    <evidence_ref seq="26471" />
-    <evidence_ref seq="26472" />
-    <evidence_ref seq="26473" />
-    <evidence_ref seq="26474" />
+    <evidence_ref seq="26804" />
+    <evidence_ref seq="26805" />
+    <evidence_ref seq="26822" />
+    <evidence_ref seq="26852" />
+    <evidence_ref seq="26853" />
+    <evidence_ref seq="26854" />
+    <evidence_ref seq="26855" />
+    <evidence_ref seq="26859" />
+    <evidence_ref seq="26863" />
+    <evidence_ref seq="26866" />
+    <evidence_ref seq="26869" />
+    <evidence_ref seq="26873" />
+    <evidence_ref seq="26874" />
+    <evidence_ref seq="26877" />
+    <evidence_ref seq="26878" />
+    <evidence_ref seq="26879" />
+    <evidence_ref seq="26882" />
+    <evidence_ref seq="26883" />
+    <evidence_ref seq="26884" />
+    <evidence_ref seq="26889" />
+    <evidence_ref seq="26898" />
+    <evidence_ref seq="26899" />
+    <evidence_ref seq="26901" />
+    <evidence_ref seq="26902" />
+    <evidence_ref seq="26904" />
+    <evidence_ref seq="26905" />
+    <evidence_ref seq="26907" />
+    <evidence_ref seq="26909" />
+    <evidence_ref seq="26912" />
+    <evidence_ref seq="26914" />
+    <evidence_ref seq="26966" />
+    <evidence_ref seq="26985" />
+    <evidence_ref seq="27046" />
+    <evidence_ref seq="27047" />
+    <evidence_ref seq="27053" />
+    <evidence_ref seq="27054" />
+    <evidence_ref seq="27055" />
+    <evidence_ref seq="27056" />
+    <evidence_ref seq="27061" />
+    <evidence_ref seq="27062" />
+    <evidence_ref seq="27063" />
+    <evidence_ref seq="27064" />
+    <evidence_ref seq="27069" />
+    <evidence_ref seq="27070" />
+    <evidence_ref seq="27071" />
+    <evidence_ref seq="27072" />
   </verdict>
   <verdict target="EXP-DISC-002" decision="pass" reason="Offline replay adds zero after two matches. CLI finds the second-page comment despite disabled comments on the first video. Tests exercise HTTP quota errors and partial persistence. Live coverage remains unverified.">
-    <evidence_ref seq="26610" />
-    <evidence_ref seq="26611" />
+    <evidence_ref seq="27232" />
+    <evidence_ref seq="27233" />
   </verdict>
   <verdict target="EXP-DISC-003" decision="pass" reason="VK fixture produced two public candidates, one wall post and one matching comment with a reply URL, with no additions on replay. Non-matching comments were ignored. Group access failure preserved the post and comment. Live access needs a token.">
-    <evidence_ref seq="26583" />
-    <evidence_ref seq="26584" />
+    <evidence_ref seq="27181" />
+    <evidence_ref seq="27182" />
   </verdict>
   <verdict target="EXP-DISC-004" decision="pass" reason="The mixed SQLite test asserted an empty result for a second brand and exact domain sets in all four platform histories.">
-    <evidence_ref seq="26144" />
-    <evidence_ref seq="26145" />
-    <evidence_ref seq="26146" />
-    <evidence_ref seq="26147" />
-    <evidence_ref seq="26148" />
+    <evidence_ref seq="26742" />
+    <evidence_ref seq="26743" />
+    <evidence_ref seq="26744" />
+    <evidence_ref seq="26745" />
+    <evidence_ref seq="26746" />
   </verdict>
   <verdict target="EXP-DISC-005" decision="pass" reason="The request omits paid Stars. Only one public post survived the fixture filters. Renaming its channel updated the URL with zero additions. Live access pending.">
-    <evidence_ref seq="26530" />
-    <evidence_ref seq="26531" />
+    <evidence_ref seq="27128" />
+    <evidence_ref seq="27129" />
   </verdict>
   <verdict target="EXP-DISC-006" decision="pass" reason="Offline quota failure left four matches, recovery added two and replay added zero. All six URLs and four candidates were keyed to one topic. CLI smoke confirmed six matches via alias.">
-    <evidence_ref seq="26302" />
-    <evidence_ref seq="26305" />
-    <evidence_ref seq="26308" />
-    <evidence_ref seq="26310" />
-    <evidence_ref seq="26312" />
-    <evidence_ref seq="26315" />
-    <evidence_ref seq="26317" />
-    <evidence_ref seq="26321" />
-    <evidence_ref seq="26327" />
-    <evidence_ref seq="26328" />
-    <evidence_ref seq="26336" />
-    <evidence_ref seq="26337" />
-    <evidence_ref seq="26345" />
-    <evidence_ref seq="26346" />
-    <evidence_ref seq="26361" />
-    <evidence_ref seq="26365" />
-    <evidence_ref seq="26369" />
-    <evidence_ref seq="26380" />
-    <evidence_ref seq="26384" />
-    <evidence_ref seq="26388" />
-    <evidence_ref seq="26392" />
-    <evidence_ref seq="26444" />
-    <evidence_ref seq="26447" />
-    <evidence_ref seq="26450" />
-    <evidence_ref seq="26454" />
-    <evidence_ref seq="26459" />
-    <evidence_ref seq="26462" />
-    <evidence_ref seq="26467" />
-    <evidence_ref seq="26470" />
-    <evidence_ref seq="26475" />
-    <evidence_ref seq="26506" />
-    <evidence_ref seq="26508" />
-    <evidence_ref seq="26510" />
-    <evidence_ref seq="26513" />
-    <evidence_ref seq="26515" />
-    <evidence_ref seq="26517" />
-    <evidence_ref seq="26520" />
-    <evidence_ref seq="26522" />
-    <evidence_ref seq="26547" />
-    <evidence_ref seq="26548" />
+    <evidence_ref seq="26900" />
+    <evidence_ref seq="26903" />
+    <evidence_ref seq="26906" />
+    <evidence_ref seq="26908" />
+    <evidence_ref seq="26910" />
+    <evidence_ref seq="26913" />
+    <evidence_ref seq="26915" />
+    <evidence_ref seq="26919" />
+    <evidence_ref seq="26925" />
+    <evidence_ref seq="26926" />
+    <evidence_ref seq="26934" />
+    <evidence_ref seq="26935" />
+    <evidence_ref seq="26943" />
+    <evidence_ref seq="26944" />
+    <evidence_ref seq="26959" />
+    <evidence_ref seq="26963" />
+    <evidence_ref seq="26967" />
+    <evidence_ref seq="26978" />
+    <evidence_ref seq="26982" />
+    <evidence_ref seq="26986" />
+    <evidence_ref seq="26990" />
+    <evidence_ref seq="27042" />
+    <evidence_ref seq="27045" />
+    <evidence_ref seq="27048" />
+    <evidence_ref seq="27052" />
+    <evidence_ref seq="27057" />
+    <evidence_ref seq="27060" />
+    <evidence_ref seq="27065" />
+    <evidence_ref seq="27068" />
+    <evidence_ref seq="27073" />
+    <evidence_ref seq="27104" />
+    <evidence_ref seq="27106" />
+    <evidence_ref seq="27108" />
+    <evidence_ref seq="27111" />
+    <evidence_ref seq="27113" />
+    <evidence_ref seq="27115" />
+    <evidence_ref seq="27118" />
+    <evidence_ref seq="27120" />
+    <evidence_ref seq="27145" />
+    <evidence_ref seq="27146" />
+    <evidence_ref seq="27217" />
+    <evidence_ref seq="27218" />
   </verdict>
   <verdict target="EXP-DISC-007" decision="pass" reason="After reopening SQLite an early check ran no jobs. The news exclusion left one URL despite a VK failure. Recovery and a wall-only post added one each, then the cursor rotated with zero duplicates. CLI smoke ran in separate processes.">
-    <evidence_ref seq="26451" />
-    <evidence_ref seq="26452" />
-    <evidence_ref seq="26460" />
-    <evidence_ref seq="26468" />
-    <evidence_ref seq="26476" />
+    <evidence_ref seq="27049" />
+    <evidence_ref seq="27050" />
+    <evidence_ref seq="27058" />
+    <evidence_ref seq="27066" />
+    <evidence_ref seq="27074" />
   </verdict>
   <verdict target="EXP-DISC-008" decision="pass" reason="Two API checks produced three links and four run records for one topic. Source and platform filters worked. Searching for a normalized excerpt-only term returned exactly one link with the original text and body label. Smoke read back an empty topic.">
-    <evidence_ref seq="26136" />
-    <evidence_ref seq="26137" />
-    <evidence_ref seq="26138" />
-    <evidence_ref seq="26139" />
-    <evidence_ref seq="26140" />
+    <evidence_ref seq="26734" />
+    <evidence_ref seq="26735" />
+    <evidence_ref seq="26736" />
+    <evidence_ref seq="26737" />
+    <evidence_ref seq="26738" />
   </verdict>
   <verdict target="EXP-DISC-009" decision="pass" reason="The API rejected concurrent collection with 409. Fresh record 12917 shows acquired=false between successful claims. The scheduler skipped the busy topic and collected Other. The latest claim succeeded.">
-    <evidence_ref seq="26131" />
-    <evidence_ref seq="26132" />
-    <evidence_ref seq="26133" />
-    <evidence_ref seq="26134" />
-    <evidence_ref seq="26135" />
-    <evidence_ref seq="26143" />
-    <evidence_ref seq="26446" />
-    <evidence_ref seq="26453" />
-    <evidence_ref seq="26461" />
-    <evidence_ref seq="26469" />
+    <evidence_ref seq="26729" />
+    <evidence_ref seq="26730" />
+    <evidence_ref seq="26731" />
+    <evidence_ref seq="26732" />
+    <evidence_ref seq="26733" />
+    <evidence_ref seq="26741" />
+    <evidence_ref seq="27044" />
+    <evidence_ref seq="27051" />
+    <evidence_ref seq="27059" />
+    <evidence_ref seq="27067" />
   </verdict>
   <verdict target="EXP-DISC-010" decision="pass" reason="Changing 60 to 2 minutes moved the first deadline to 1120. At 1119 no work ran. Restart at 1120 added two links for Orbit only and advanced the deadline to 1240. Disabling cleared the deadline, skipped the overdue check and allowed manual replay.">
-    <evidence_ref seq="26101" />
-    <evidence_ref seq="26102" />
-    <evidence_ref seq="26103" />
-    <evidence_ref seq="26129" />
-    <evidence_ref seq="26130" />
+    <evidence_ref seq="26699" />
+    <evidence_ref seq="26700" />
+    <evidence_ref seq="26701" />
+    <evidence_ref seq="26727" />
+    <evidence_ref seq="26728" />
   </verdict>
   <verdict target="EXP-DISC-011" decision="pass" reason="Namespaced feed yielded two exact Yandex body excerpts with zero page reads. Related links were excluded, interview content survived and replay added zero. The page window still shares pages at 1799 seconds and refreshes at 1800. Regional and article matches survived a feed failure and a page timeout.">
-    <evidence_ref seq="26251" />
-    <evidence_ref seq="26252" />
-    <evidence_ref seq="26253" />
-    <evidence_ref seq="26260" />
-    <evidence_ref seq="26264" />
-    <evidence_ref seq="26267" />
-    <evidence_ref seq="26270" />
-    <evidence_ref seq="26274" />
-    <evidence_ref seq="26278" />
-    <evidence_ref seq="26283" />
-    <evidence_ref seq="26288" />
-    <evidence_ref seq="26290" />
-    <evidence_ref seq="26294" />
-    <evidence_ref seq="26297" />
-    <evidence_ref seq="26299" />
-    <evidence_ref seq="26320" />
-    <evidence_ref seq="26359" />
-    <evidence_ref seq="26363" />
-    <evidence_ref seq="26367" />
-    <evidence_ref seq="26372" />
-    <evidence_ref seq="26375" />
-    <evidence_ref seq="26378" />
-    <evidence_ref seq="26382" />
-    <evidence_ref seq="26386" />
-    <evidence_ref seq="26390" />
+    <evidence_ref seq="26849" />
+    <evidence_ref seq="26850" />
+    <evidence_ref seq="26851" />
+    <evidence_ref seq="26858" />
+    <evidence_ref seq="26862" />
+    <evidence_ref seq="26865" />
+    <evidence_ref seq="26868" />
+    <evidence_ref seq="26872" />
+    <evidence_ref seq="26876" />
+    <evidence_ref seq="26881" />
+    <evidence_ref seq="26886" />
+    <evidence_ref seq="26888" />
+    <evidence_ref seq="26892" />
+    <evidence_ref seq="26895" />
+    <evidence_ref seq="26897" />
+    <evidence_ref seq="26918" />
+    <evidence_ref seq="26957" />
+    <evidence_ref seq="26961" />
+    <evidence_ref seq="26965" />
+    <evidence_ref seq="26970" />
+    <evidence_ref seq="26973" />
+    <evidence_ref seq="26976" />
+    <evidence_ref seq="26980" />
+    <evidence_ref seq="26984" />
+    <evidence_ref seq="26988" />
   </verdict>
   <verdict target="EXP-DISC-012" decision="pass" reason="A broken candidate did not prevent discovery. Three same-host items gave a direct replacement, a body hit and one exclusion. Reopened SQLite reused the feed. A timeout preserved its address and the cooldown blocked premature requests. Control and foreign links were absent from requests and a private address opened no socket.">
-    <evidence_ref seq="26259" />
-    <evidence_ref seq="26263" />
-    <evidence_ref seq="26266" />
-    <evidence_ref seq="26269" />
-    <evidence_ref seq="26273" />
-    <evidence_ref seq="26277" />
-    <evidence_ref seq="26282" />
-    <evidence_ref seq="26287" />
-    <evidence_ref seq="26289" />
-    <evidence_ref seq="26292" />
-    <evidence_ref seq="26295" />
-    <evidence_ref seq="26298" />
-    <evidence_ref seq="26319" />
-    <evidence_ref seq="26358" />
-    <evidence_ref seq="26362" />
-    <evidence_ref seq="26366" />
-    <evidence_ref seq="26371" />
-    <evidence_ref seq="26374" />
-    <evidence_ref seq="26377" />
-    <evidence_ref seq="26381" />
-    <evidence_ref seq="26385" />
-    <evidence_ref seq="26389" />
+    <evidence_ref seq="26857" />
+    <evidence_ref seq="26861" />
+    <evidence_ref seq="26864" />
+    <evidence_ref seq="26867" />
+    <evidence_ref seq="26871" />
+    <evidence_ref seq="26875" />
+    <evidence_ref seq="26880" />
+    <evidence_ref seq="26885" />
+    <evidence_ref seq="26887" />
+    <evidence_ref seq="26890" />
+    <evidence_ref seq="26893" />
+    <evidence_ref seq="26896" />
+    <evidence_ref seq="26917" />
+    <evidence_ref seq="26956" />
+    <evidence_ref seq="26960" />
+    <evidence_ref seq="26964" />
+    <evidence_ref seq="26969" />
+    <evidence_ref seq="26972" />
+    <evidence_ref seq="26975" />
+    <evidence_ref seq="26979" />
+    <evidence_ref seq="26983" />
+    <evidence_ref seq="26987" />
   </verdict>
   <verdict target="EXP-DISC-013" decision="pass" reason="The nested news index skipped a root cycle and malformed XML. Five links and three page reads yielded a dated headline and undated alias once, then zero additions. A separate request trace stops at four maps and skips the third level.">
-    <evidence_ref seq="26293" />
-    <evidence_ref seq="26296" />
+    <evidence_ref seq="26891" />
+    <evidence_ref seq="26894" />
   </verdict>
   <verdict target="EXP-DISC-014" decision="pass" reason="Dzen kept the dated alias and rejected a foreign URL and an exclusion. Replay added zero and a truncated archive failed.">
-    <evidence_ref seq="26248" />
-    <evidence_ref seq="26249" />
-    <evidence_ref seq="26250" />
+    <evidence_ref seq="26846" />
+    <evidence_ref seq="26847" />
+    <evidence_ref seq="26848" />
   </verdict>
   <verdict target="EXP-DISC-015" decision="pass" reason="Two direct records yielded one saved mention and the other publisher timed out. Pausing blocked the direct request and Google match but allowed the second topic. Resuming grew the original archive from one to three. Browser controls opened the correct domain feed.">
-    <evidence_ref seq="26124" />
-    <evidence_ref seq="26126" />
-    <evidence_ref seq="26128" />
+    <evidence_ref seq="26722" />
+    <evidence_ref seq="26724" />
+    <evidence_ref seq="26726" />
   </verdict>
   <verdict target="EXP-DISC-016" decision="pass" reason="Three validated additions start at zero. The reopened collector saves two stories while a feed is paused, then the third after resume. The other topic makes no requests. Invalid inputs leave the catalog empty and a repeated domain returns 409.">
-    <evidence_ref seq="26117" />
-    <evidence_ref seq="26118" />
-    <evidence_ref seq="26119" />
+    <evidence_ref seq="26715" />
+    <evidence_ref seq="26716" />
+    <evidence_ref seq="26717" />
   </verdict>
   <verdict target="EXP-DISC-017" decision="pass" reason="Each of six domains has one distinct outcome with no saved matches. Pause overrides two scanned items and resume restores the successful status. The same six domains are waiting in the other topic. A subsequent direct feed test reports one failure and one scan.">
-    <evidence_ref seq="26104" />
-    <evidence_ref seq="26105" />
-    <evidence_ref seq="26116" />
-    <evidence_ref seq="26120" />
-    <evidence_ref seq="26121" />
-    <evidence_ref seq="26122" />
-    <evidence_ref seq="26123" />
-    <evidence_ref seq="26125" />
-    <evidence_ref seq="26127" />
+    <evidence_ref seq="26702" />
+    <evidence_ref seq="26703" />
+    <evidence_ref seq="26714" />
+    <evidence_ref seq="26718" />
+    <evidence_ref seq="26719" />
+    <evidence_ref seq="26720" />
+    <evidence_ref seq="26721" />
+    <evidence_ref seq="26723" />
+    <evidence_ref seq="26725" />
   </verdict>
   <verdict target="EXP-DISC-018" decision="pass" reason="A 429 persisted a retry deadline of 2200. After reopening SQLite, the second topic saved a direct RSS match while skipping Google at 2199. Search resumed at 2200. Offline tests also verified recovery after a timeout, a same-host redirect and rejection of loops and foreign hosts. The Windows task started the local API with the original Qegg deadline.">
-    <evidence_ref seq="26360" />
-    <evidence_ref seq="26364" />
-    <evidence_ref seq="26379" />
-    <evidence_ref seq="26383" />
-    <evidence_ref seq="26391" />
+    <evidence_ref seq="26958" />
+    <evidence_ref seq="26962" />
+    <evidence_ref seq="26977" />
+    <evidence_ref seq="26981" />
+    <evidence_ref seq="26989" />
   </verdict>
   <verdict target="EXP-DISC-019" decision="pass" reason="Declared and ordinary links won in priority order. The second common address yielded one local Atom entry with a dated body match. Reopening used the saved URL once without duplicates. Six invalid candidates led to sitemap validation while an explicit invalid URL stopped immediately.">
-    <evidence_ref seq="26222" />
-    <evidence_ref seq="26223" />
-    <evidence_ref seq="26225" />
-    <evidence_ref seq="26226" />
-    <evidence_ref seq="26258" />
-    <evidence_ref seq="26262" />
-    <evidence_ref seq="26272" />
+    <evidence_ref seq="26820" />
+    <evidence_ref seq="26821" />
+    <evidence_ref seq="26823" />
+    <evidence_ref seq="26824" />
+    <evidence_ref seq="26856" />
+    <evidence_ref seq="26860" />
+    <evidence_ref seq="26870" />
   </verdict>
   <verdict target="EXP-DISC-020" decision="pass" reason="Each platform stored one direct URL for the alias and zero on replay. A foreign wall and an excluded message were absent. Unreadable YouTube failed explicitly and a partial VK failure retained the accessible post. Coverage is limited to public pages and archive samples.">
-    <evidence_ref seq="26505" />
-    <evidence_ref seq="26507" />
-    <evidence_ref seq="26509" />
-    <evidence_ref seq="26511" />
-    <evidence_ref seq="26512" />
-    <evidence_ref seq="26514" />
-    <evidence_ref seq="26516" />
-    <evidence_ref seq="26518" />
-    <evidence_ref seq="26519" />
-    <evidence_ref seq="26521" />
+    <evidence_ref seq="27103" />
+    <evidence_ref seq="27105" />
+    <evidence_ref seq="27107" />
+    <evidence_ref seq="27109" />
+    <evidence_ref seq="27110" />
+    <evidence_ref seq="27112" />
+    <evidence_ref seq="27114" />
+    <evidence_ref seq="27116" />
+    <evidence_ref seq="27117" />
+    <evidence_ref seq="27119" />
   </verdict>
   <verdict target="EXP-DISC-021" decision="pass" reason="The workspace reported one hidden mention and split the feed into visible and hidden views. Hiding one of two mentions left the default feed at one, the hidden view returned exactly that URL flagged hidden and the second topic kept its mention. A schemeless URL was rejected with 422. Restoring returned both and cleared the hidden count.">
-    <evidence_ref seq="26114" />
-    <evidence_ref seq="26115" />
+    <evidence_ref seq="26712" />
+    <evidence_ref seq="26713" />
   </verdict>
   <verdict target="EXP-DISC-023" decision="pass" reason="The local callback rejected a mismatched state without exchanging the code. A matching state exchanged once with the PKCE verifier and device id. Tokens were written outside the repository, and a valid access token avoided a request while an expired one refreshed and replaced the stored refresh token.">
-    <evidence_ref seq="26586" />
-    <evidence_ref seq="26587" />
+    <evidence_ref seq="27184" />
+    <evidence_ref seq="27185" />
   </verdict>
   <verdict target="EXP-DISC-024" decision="pass" reason="The brand search resolved the Qegg organization and ignored the unrelated one. Two reviews were saved once with unique links, the excluded review was skipped and replay added zero. A captcha page returned an explicit error. Live collection from the public page saved 15 reviews.">
-    <evidence_ref seq="26410" />
-    <evidence_ref seq="26412" />
-    <evidence_ref seq="26413" />
+    <evidence_ref seq="27008" />
+    <evidence_ref seq="27010" />
+    <evidence_ref seq="27011" />
   </verdict>
   <verdict target="EXP-DISC-025" decision="pass" reason="Reviewed analytics and the bounded-window regression: three recent mentions give two hidden, one repeat and excerpt coverage 2/3; old mentions, old runs and another topic are excluded from every field. A one-day empty window clears totals, groups, excerpts and health. The original cross-topic and invalid-window tests also pass.">
-    <evidence_ref seq="26097" />
-    <evidence_ref seq="26098" />
-    <evidence_ref seq="26099" />
-    <evidence_ref seq="26100" />
+    <evidence_ref seq="26695" />
+    <evidence_ref seq="26696" />
+    <evidence_ref seq="26697" />
+    <evidence_ref seq="26698" />
   </verdict>
   <verdict target="EXP-DISC-026" decision="pass" reason="The API test edits one topic from the workspace: an empty platform list is rejected and an unknown topic returns 404. The existing news job keeps its due and cursor, a removed platform stops collecting and a new one starts ready. The paused topic rejects manual runs and resumes them, the topic.updated log proves enabled=true, and the other topic keeps its platforms, interval and enabled state.">
-    <evidence_ref seq="26096" />
-    <evidence_ref seq="26141" />
-    <evidence_ref seq="26142" />
+    <evidence_ref seq="26694" />
+    <evidence_ref seq="26739" />
+    <evidence_ref seq="26740" />
   </verdict>
   <verdict target="EXP-DISC-027" decision="pass" reason="Reviewed maintenance.py and its regression tests: SQLite backup includes committed WAL rows and settings, reopens with integrity_check, restore exclusively creates a new file, and retention removes only validated owned snapshots. Missing, corrupt, existing and hardlink destinations are tested. No live database restore was performed.">
-    <evidence_ref seq="26240" />
-    <evidence_ref seq="26241" />
-    <evidence_ref seq="26242" />
-    <evidence_ref seq="26243" />
-    <evidence_ref seq="26244" />
-    <evidence_ref seq="26245" />
-    <evidence_ref seq="26246" />
-    <evidence_ref seq="26247" />
+    <evidence_ref seq="26838" />
+    <evidence_ref seq="26839" />
+    <evidence_ref seq="26840" />
+    <evidence_ref seq="26841" />
+    <evidence_ref seq="26842" />
+    <evidence_ref seq="26843" />
+    <evidence_ref seq="26844" />
+    <evidence_ref seq="26845" />
   </verdict>
   <verdict target="EXP-DISC-028" decision="pass" reason="Reviewed pilot_report and its fixture test: five in-window attempts yield four finished, two successful, one unfinished, one DNS and one 429; bytes remain unchanged. Empty windows have no rate and precision and coverage explicitly remain unmeasured.">
-    <evidence_ref seq="26349" />
-    <evidence_ref seq="26350" />
+    <evidence_ref seq="26947" />
+    <evidence_ref seq="26948" />
   </verdict>
   <verdict target="EXP-DISC-029" decision="pass" reason="Reviewed health and its API tests: initialized readable tables and scheduler readiness return ready; missing, uninitialized, corrupt databases and scheduler failure return 503 without creating a file or returning its path. This is local readiness, not a guarantee of external collector availability.">
-    <evidence_ref seq="26106" />
-    <evidence_ref seq="26107" />
-    <evidence_ref seq="26108" />
-    <evidence_ref seq="26109" />
-    <evidence_ref seq="26110" />
-    <evidence_ref seq="26111" />
-    <evidence_ref seq="26112" />
-    <evidence_ref seq="26113" />
+    <evidence_ref seq="26704" />
+    <evidence_ref seq="26705" />
+    <evidence_ref seq="26706" />
+    <evidence_ref seq="26707" />
+    <evidence_ref seq="26708" />
+    <evidence_ref seq="26709" />
+    <evidence_ref seq="26710" />
+    <evidence_ref seq="26711" />
   </verdict>
   <verdict target="EXP-DISC-030" decision="pass" reason="Fresh browser checks on the isolated fixture API show overview entry, project switcher and sidebar sections, a single 58px locally scrolling mobile section row and no document overflow at 375, 768 and 1440 across analytics, overview and comparison. Mobile first mention starts at 712px. Independent static review findings were fixed and verified; this acceptance is implementer review, not independent attestation. Analytics delayed response A does not replace B, explicit refresh updates B, dialog focus enters INPUT and seven-day analytics shows seven bars. Supplemental checks validate delayed hide topic switching and filtered CSV count; dates/platform behavior retains its prior review evidence in docs/design-review-20261216.md.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-031" decision="pass" reason="Reviewed release exclusions, manifest verification, empty review template and guarded initialization. The regression executes the actual packaging script on an isolated Git fixture and verifies ZIP membership, hashes, unchanged source review and overwrite refusal. Installation verification explicitly skips semantic review; full strict check still rejects missing verdicts with V12 and acceptance requires a fresh candidate review.">
-    <evidence_ref seq="26393" />
+    <evidence_ref seq="26991" />
   </verdict>
   <verdict target="EXP-DISC-032" decision="pass" reason="Reviewed the per-query exception boundary: only news catches expected network and response failures locally, so later aliases can save matches while errors remain in the returned platform result. Other connectors retain their exception behavior. Tests exercise DNS and invalid RSS before an alias match, replay with zero additions, and shared HTTP 429 cooldown with one fetch and retained direct-feed match. This does not demonstrate improved live DNS availability or the 95 percent target.">
-    <evidence_ref seq="26313" />
-    <evidence_ref seq="26318" />
+    <evidence_ref seq="26911" />
+    <evidence_ref seq="26916" />
   </verdict>
   <verdict target="EXP-DISC-033" decision="pass" reason="Fresh browser checks on the isolated fixture API show overview entry, project switcher and sidebar sections, a single 58px locally scrolling mobile section row and no document overflow at 375, 768 and 1440 across analytics, overview and comparison. Mobile first mention starts at 712px. Independent static review findings were fixed and verified; this acceptance is implementer review, not independent attestation. Analytics delayed response A does not replace B, explicit refresh updates B, dialog focus enters INPUT and seven-day analytics shows seven bars. Supplemental checks validate delayed hide topic switching and filtered CSV count; dates/platform behavior retains its prior review evidence in docs/design-review-20261216.md.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-034" decision="pass" reason="Reviewed src/sentiment.py and its 14 tests: lexicon scoring is bounded to -100..100, negation within three tokens flips the sign, intensifiers raise the absolute score, eight aspects are extracted, annotate() is bounded by limit, idempotent and topic-scoped, and the workspace API exposes the label, score and aspects in feed items with a sentiment filter. A negative filter on the isolated copy returned one mention with sentiment negative and score -6. Rule-based scoring is intentionally honest: it is not a measured precision or recall claim.">
-    <evidence_ref seq="26477" />
-    <evidence_ref seq="26478" />
-    <evidence_ref seq="26479" />
-    <evidence_ref seq="26480" />
-    <evidence_ref seq="26481" />
-    <evidence_ref seq="26482" />
-    <evidence_ref seq="26483" />
-    <evidence_ref seq="26484" />
-    <evidence_ref seq="26485" />
-    <evidence_ref seq="26486" />
-    <evidence_ref seq="26487" />
-    <evidence_ref seq="26488" />
-    <evidence_ref seq="26489" />
-    <evidence_ref seq="26490" />
-    <evidence_ref seq="26491" />
-    <evidence_ref seq="26492" />
-    <evidence_ref seq="26493" />
-    <evidence_ref seq="26494" />
-    <evidence_ref seq="26495" />
-    <evidence_ref seq="26496" />
-    <evidence_ref seq="26497" />
-    <evidence_ref seq="26498" />
-    <evidence_ref seq="26499" />
-    <evidence_ref seq="26500" />
-    <evidence_ref seq="26501" />
-    <evidence_ref seq="26502" />
-    <evidence_ref seq="26503" />
+    <evidence_ref seq="27075" />
+    <evidence_ref seq="27076" />
+    <evidence_ref seq="27077" />
+    <evidence_ref seq="27078" />
+    <evidence_ref seq="27079" />
+    <evidence_ref seq="27080" />
+    <evidence_ref seq="27081" />
+    <evidence_ref seq="27082" />
+    <evidence_ref seq="27083" />
+    <evidence_ref seq="27084" />
+    <evidence_ref seq="27085" />
+    <evidence_ref seq="27086" />
+    <evidence_ref seq="27087" />
+    <evidence_ref seq="27088" />
+    <evidence_ref seq="27089" />
+    <evidence_ref seq="27090" />
+    <evidence_ref seq="27091" />
+    <evidence_ref seq="27092" />
+    <evidence_ref seq="27093" />
+    <evidence_ref seq="27094" />
+    <evidence_ref seq="27095" />
+    <evidence_ref seq="27096" />
+    <evidence_ref seq="27097" />
+    <evidence_ref seq="27098" />
+    <evidence_ref seq="27099" />
+    <evidence_ref seq="27100" />
+    <evidence_ref seq="27101" />
   </verdict>
   <verdict target="EXP-DISC-035" decision="pass" reason="Reviewed src/cards.py, its 7 tests and the workspace API/UI: cards are created, edited, filtered and deleted only within their topic, duplicate pairs are detected by normalized phone or address, and CSV import/export round-trips. Endpoint checks on the isolated copy created, paused, listed, exported and deleted a card; the Cards panel added and removed a card through the UI. No live company data was changed.">
-    <evidence_ref seq="26174" />
-    <evidence_ref seq="26175" />
-    <evidence_ref seq="26176" />
-    <evidence_ref seq="26177" />
-    <evidence_ref seq="26178" />
-    <evidence_ref seq="26179" />
-    <evidence_ref seq="26180" />
-    <evidence_ref seq="26181" />
-    <evidence_ref seq="26182" />
-    <evidence_ref seq="26183" />
-    <evidence_ref seq="26184" />
-    <evidence_ref seq="26185" />
-    <evidence_ref seq="26186" />
-    <evidence_ref seq="26187" />
-    <evidence_ref seq="26188" />
-    <evidence_ref seq="26189" />
-    <evidence_ref seq="26190" />
-    <evidence_ref seq="26191" />
-    <evidence_ref seq="26192" />
-    <evidence_ref seq="26193" />
-    <evidence_ref seq="26194" />
+    <evidence_ref seq="26772" />
+    <evidence_ref seq="26773" />
+    <evidence_ref seq="26774" />
+    <evidence_ref seq="26775" />
+    <evidence_ref seq="26776" />
+    <evidence_ref seq="26777" />
+    <evidence_ref seq="26778" />
+    <evidence_ref seq="26779" />
+    <evidence_ref seq="26780" />
+    <evidence_ref seq="26781" />
+    <evidence_ref seq="26782" />
+    <evidence_ref seq="26783" />
+    <evidence_ref seq="26784" />
+    <evidence_ref seq="26785" />
+    <evidence_ref seq="26786" />
+    <evidence_ref seq="26787" />
+    <evidence_ref seq="26788" />
+    <evidence_ref seq="26789" />
+    <evidence_ref seq="26790" />
+    <evidence_ref seq="26791" />
+    <evidence_ref seq="26792" />
   </verdict>
   <verdict target="EXP-DISC-036" decision="pass" reason="Reviewed src/twogis.py, tests/twogis.json and 7 tests: a matching organization saves reviews once with dated unique links, replay adds zero, pagination is bounded, unrelated organizations and excluded terms are ignored, and a missing key or HTTP block fails explicitly without network access when no key is configured. monitor --fixtures tests --platform 2gis saved one review through the normal collection path. Live access was not exercised because no TWOGIS_KEY is configured.">
-    <evidence_ref seq="26570" />
-    <evidence_ref seq="26572" />
-    <evidence_ref seq="26573" />
-    <evidence_ref seq="26575" />
-    <evidence_ref seq="26577" />
-    <evidence_ref seq="26579" />
-    <evidence_ref seq="26581" />
+    <evidence_ref seq="27168" />
+    <evidence_ref seq="27170" />
+    <evidence_ref seq="27171" />
+    <evidence_ref seq="27173" />
+    <evidence_ref seq="27175" />
+    <evidence_ref seq="27177" />
+    <evidence_ref seq="27179" />
   </verdict>
   <verdict target="EXP-DISC-037" decision="pass" reason="Reviewed src/avito.py, tests/avito.html and 9 tests: fixture listings are saved once by URL, excluded terms are skipped, replay adds zero, topics stay isolated, and live mode requires both the live flag and AVITO_LIVE=1; captcha, 403 and 429 responses fail explicitly with no bypass. monitor --fixtures tests --platform avito saved three Orbit listings through the normal collection path. No live Avito request was made.">
-    <evidence_ref seq="26149" />
-    <evidence_ref seq="26150" />
-    <evidence_ref seq="26151" />
-    <evidence_ref seq="26152" />
-    <evidence_ref seq="26153" />
-    <evidence_ref seq="26154" />
-    <evidence_ref seq="26155" />
-    <evidence_ref seq="26156" />
-    <evidence_ref seq="26157" />
+    <evidence_ref seq="26747" />
+    <evidence_ref seq="26748" />
+    <evidence_ref seq="26749" />
+    <evidence_ref seq="26750" />
+    <evidence_ref seq="26751" />
+    <evidence_ref seq="26752" />
+    <evidence_ref seq="26753" />
+    <evidence_ref seq="26754" />
+    <evidence_ref seq="26755" />
   </verdict>
   <verdict target="EXP-DISC-038" decision="pass" reason="Reviewed src/alerts.py, its 12 tests and the workspace API/UI: rules are stored per topic, matching new-mention, keyword, negative and run-error events enter the outbox once, an injectable transport records sent or failed delivery with attempts and response, and disabled rules plus other topics send nothing. Endpoint checks on the isolated copy created, edited, listed and deleted a rule and ran delivery with zero pending; the Alerts panel added and removed a rule through the UI. No real Telegram message was sent.">
-    <evidence_ref seq="26059" />
-    <evidence_ref seq="26060" />
-    <evidence_ref seq="26061" />
-    <evidence_ref seq="26062" />
+    <evidence_ref seq="26657" />
+    <evidence_ref seq="26658" />
+    <evidence_ref seq="26659" />
+    <evidence_ref seq="26660" />
   </verdict>
   <verdict target="EXP-DISC-041" decision="pass" reason="API tests assert exact per-project and period totals, error and unfinished counts and attention order, including a backlog above 500 old records. Browser search narrows a portfolio above 100 projects without changing global KPI totals.">
-    <evidence_ref seq="26079" />
-    <evidence_ref seq="26080" />
+    <evidence_ref seq="26677" />
+    <evidence_ref seq="26678" />
   </verdict>
   <verdict target="EXP-DISC-042" decision="pass" reason="Tests assert bounded-period totals, platform and sentiment splits, duplicate normalization, empty and unknown selections and exact share denominators. Repeated topics preserve a comma-containing project even when its name segments are existing projects. Browser empty selection stays empty and an explicit two-project group survives navigation and reload.">
-    <evidence_ref seq="26063" />
-    <evidence_ref seq="26064" />
-    <evidence_ref seq="26065" />
-    <evidence_ref seq="26066" />
-    <evidence_ref seq="26067" />
-    <evidence_ref seq="26068" />
-    <evidence_ref seq="26069" />
-    <evidence_ref seq="26070" />
-    <evidence_ref seq="26071" />
-    <evidence_ref seq="26072" />
-    <evidence_ref seq="26073" />
-    <evidence_ref seq="26074" />
-    <evidence_ref seq="26075" />
-    <evidence_ref seq="26076" />
-    <evidence_ref seq="26077" />
-    <evidence_ref seq="26078" />
-    <evidence_ref seq="26195" />
-    <evidence_ref seq="26196" />
-    <evidence_ref seq="26197" />
-    <evidence_ref seq="26198" />
-    <evidence_ref seq="26199" />
-    <evidence_ref seq="26200" />
-    <evidence_ref seq="26201" />
-    <evidence_ref seq="26202" />
-    <evidence_ref seq="26203" />
-    <evidence_ref seq="26204" />
-    <evidence_ref seq="26205" />
+    <evidence_ref seq="26661" />
+    <evidence_ref seq="26662" />
+    <evidence_ref seq="26663" />
+    <evidence_ref seq="26664" />
+    <evidence_ref seq="26665" />
+    <evidence_ref seq="26666" />
+    <evidence_ref seq="26667" />
+    <evidence_ref seq="26668" />
+    <evidence_ref seq="26669" />
+    <evidence_ref seq="26670" />
+    <evidence_ref seq="26671" />
+    <evidence_ref seq="26672" />
+    <evidence_ref seq="26673" />
+    <evidence_ref seq="26674" />
+    <evidence_ref seq="26675" />
+    <evidence_ref seq="26676" />
+    <evidence_ref seq="26793" />
+    <evidence_ref seq="26794" />
+    <evidence_ref seq="26795" />
+    <evidence_ref seq="26796" />
+    <evidence_ref seq="26797" />
+    <evidence_ref seq="26798" />
+    <evidence_ref seq="26799" />
+    <evidence_ref seq="26800" />
+    <evidence_ref seq="26801" />
+    <evidence_ref seq="26802" />
+    <evidence_ref seq="26803" />
   </verdict>
   <verdict target="EXP-DISC-043" decision="pass" reason="Fresh browser checks restore search, sentiment, triage status and tag and period after reload; Back and Forward restore sections. A named local view applies and deletes successfully. Project group is preserved as repeated URL compare parameters. Source and domain serialization and watcher restoration were reviewed in app.vue.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-044" decision="pass" reason="Module and API tests verify topic and period isolation, all report sections, HTML escaping and JSON round trip, and refusal to overwrite an existing export. A greater-than-500 archive is fully annotated. Browser buttons download standalone HTML and valid JSON for orbit with expected filenames.">
-    <evidence_ref seq="26081" />
-    <evidence_ref seq="26082" />
-    <evidence_ref seq="26083" />
-    <evidence_ref seq="26084" />
-    <evidence_ref seq="26085" />
-    <evidence_ref seq="26086" />
-    <evidence_ref seq="26087" />
-    <evidence_ref seq="26088" />
-    <evidence_ref seq="26089" />
-    <evidence_ref seq="26090" />
-    <evidence_ref seq="26091" />
-    <evidence_ref seq="26092" />
-    <evidence_ref seq="26093" />
-    <evidence_ref seq="26094" />
-    <evidence_ref seq="26215" />
-    <evidence_ref seq="26217" />
-    <evidence_ref seq="26218" />
-    <evidence_ref seq="26220" />
-    <evidence_ref seq="26395" />
-    <evidence_ref seq="26396" />
-    <evidence_ref seq="26399" />
-    <evidence_ref seq="26400" />
-    <evidence_ref seq="26402" />
-    <evidence_ref seq="26404" />
-    <evidence_ref seq="26406" />
-    <evidence_ref seq="26407" />
+    <evidence_ref seq="26679" />
+    <evidence_ref seq="26680" />
+    <evidence_ref seq="26681" />
+    <evidence_ref seq="26682" />
+    <evidence_ref seq="26683" />
+    <evidence_ref seq="26684" />
+    <evidence_ref seq="26685" />
+    <evidence_ref seq="26686" />
+    <evidence_ref seq="26687" />
+    <evidence_ref seq="26688" />
+    <evidence_ref seq="26689" />
+    <evidence_ref seq="26690" />
+    <evidence_ref seq="26691" />
+    <evidence_ref seq="26692" />
+    <evidence_ref seq="26813" />
+    <evidence_ref seq="26815" />
+    <evidence_ref seq="26816" />
+    <evidence_ref seq="26818" />
+    <evidence_ref seq="26993" />
+    <evidence_ref seq="26994" />
+    <evidence_ref seq="26997" />
+    <evidence_ref seq="26998" />
+    <evidence_ref seq="27000" />
+    <evidence_ref seq="27002" />
+    <evidence_ref seq="27004" />
+    <evidence_ref seq="27005" />
   </verdict>
   <verdict target="EXP-DISC-045" decision="pass" reason="Module and API tests verify topic ownership even for shared URLs, reject foreign and unknown mentions, normalize and deduplicate tags and filter exact tags and states. Reading triage preserves rollback of an existing transaction. Browser status, tags and note survive reload and combined filters return the intended mention.">
-    <evidence_ref seq="26095" />
-    <evidence_ref seq="26552" />
-    <evidence_ref seq="26553" />
-    <evidence_ref seq="26554" />
-    <evidence_ref seq="26555" />
-    <evidence_ref seq="26556" />
-    <evidence_ref seq="26557" />
-    <evidence_ref seq="26558" />
-    <evidence_ref seq="26559" />
-    <evidence_ref seq="26560" />
-    <evidence_ref seq="26565" />
-    <evidence_ref seq="26566" />
-    <evidence_ref seq="26567" />
+    <evidence_ref seq="26693" />
+    <evidence_ref seq="27150" />
+    <evidence_ref seq="27151" />
+    <evidence_ref seq="27152" />
+    <evidence_ref seq="27153" />
+    <evidence_ref seq="27154" />
+    <evidence_ref seq="27155" />
+    <evidence_ref seq="27156" />
+    <evidence_ref seq="27157" />
+    <evidence_ref seq="27158" />
+    <evidence_ref seq="27163" />
+    <evidence_ref seq="27164" />
+    <evidence_ref seq="27165" />
   </verdict>
   <verdict target="EXP-DISC-046" decision="pass" reason="Fresh browser checks on the isolated fixture API show overview entry, project switcher and sidebar sections, a single 58px locally scrolling mobile section row and no document overflow at 375, 768 and 1440 across analytics, overview and comparison. Mobile first mention starts at 712px. Independent static review findings were fixed and verified; this acceptance is implementer review, not independent attestation.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-047" decision="pass" reason="Tests assert the source catalog contains Russian social, messenger, video, review, local and marketplace platforms with honest access modes and connected or planned status, every package member exists, core includes social plus review/local defaults, configured_package contains only connected connectors and logs sources.loaded, and unknown/traversal keys are rejected without mutating copies.">
-    <evidence_ref seq="26523" />
-    <evidence_ref seq="26524" />
-    <evidence_ref seq="26525" />
-    <evidence_ref seq="26526" />
-    <evidence_ref seq="26527" />
-    <evidence_ref seq="26528" />
+    <evidence_ref seq="27121" />
+    <evidence_ref seq="27122" />
+    <evidence_ref seq="27123" />
+    <evidence_ref seq="27124" />
+    <evidence_ref seq="27125" />
+    <evidence_ref seq="27126" />
   </verdict>
   <verdict target="EXP-DISC-048" decision="pass" reason="Tests assert idempotent migration preserves legacy rows with explicit defaults, enriched records round-trip author, native id, body, media, metrics, rating, reply, deletion and provenance, repeated saves update one row while preserving found_at, topics stay isolated, invalid kinds/methods/payloads write nothing, and save logs records.changed.">
-    <evidence_ref seq="26351" />
-    <evidence_ref seq="26352" />
-    <evidence_ref seq="26353" />
-    <evidence_ref seq="26354" />
-    <evidence_ref seq="26355" />
-    <evidence_ref seq="26356" />
-    <evidence_ref seq="26357" />
-    <evidence_ref seq="26370" />
-    <evidence_ref seq="26373" />
-    <evidence_ref seq="26376" />
-    <evidence_ref seq="26394" />
-    <evidence_ref seq="26397" />
-    <evidence_ref seq="26398" />
-    <evidence_ref seq="26401" />
-    <evidence_ref seq="26403" />
-    <evidence_ref seq="26405" />
-    <evidence_ref seq="26408" />
-    <evidence_ref seq="26409" />
-    <evidence_ref seq="26411" />
-    <evidence_ref seq="26414" />
-    <evidence_ref seq="26415" />
-    <evidence_ref seq="26416" />
-    <evidence_ref seq="26417" />
-    <evidence_ref seq="26418" />
-    <evidence_ref seq="26425" />
-    <evidence_ref seq="26426" />
-    <evidence_ref seq="26429" />
-    <evidence_ref seq="26430" />
-    <evidence_ref seq="26431" />
-    <evidence_ref seq="26433" />
-    <evidence_ref seq="26434" />
-    <evidence_ref seq="26435" />
-    <evidence_ref seq="26437" />
-    <evidence_ref seq="26438" />
-    <evidence_ref seq="26440" />
-    <evidence_ref seq="26441" />
-    <evidence_ref seq="26442" />
-    <evidence_ref seq="26445" />
-    <evidence_ref seq="26504" />
-    <evidence_ref seq="26529" />
-    <evidence_ref seq="26532" />
-    <evidence_ref seq="26533" />
-    <evidence_ref seq="26534" />
-    <evidence_ref seq="26537" />
-    <evidence_ref seq="26538" />
-    <evidence_ref seq="26539" />
-    <evidence_ref seq="26542" />
-    <evidence_ref seq="26543" />
-    <evidence_ref seq="26544" />
-    <evidence_ref seq="26545" />
-    <evidence_ref seq="26549" />
-    <evidence_ref seq="26550" />
-    <evidence_ref seq="26561" />
-    <evidence_ref seq="26564" />
-    <evidence_ref seq="26568" />
-    <evidence_ref seq="26569" />
-    <evidence_ref seq="26571" />
-    <evidence_ref seq="26574" />
-    <evidence_ref seq="26576" />
-    <evidence_ref seq="26578" />
-    <evidence_ref seq="26580" />
-    <evidence_ref seq="26582" />
-    <evidence_ref seq="26585" />
-    <evidence_ref seq="26588" />
-    <evidence_ref seq="26589" />
-    <evidence_ref seq="26590" />
-    <evidence_ref seq="26591" />
-    <evidence_ref seq="26594" />
-    <evidence_ref seq="26595" />
-    <evidence_ref seq="26596" />
-    <evidence_ref seq="26597" />
-    <evidence_ref seq="26600" />
-    <evidence_ref seq="26601" />
-    <evidence_ref seq="26602" />
-    <evidence_ref seq="26603" />
-    <evidence_ref seq="26605" />
-    <evidence_ref seq="26606" />
-    <evidence_ref seq="26607" />
-    <evidence_ref seq="26608" />
-    <evidence_ref seq="26609" />
+    <evidence_ref seq="26949" />
+    <evidence_ref seq="26950" />
+    <evidence_ref seq="26951" />
+    <evidence_ref seq="26952" />
+    <evidence_ref seq="26953" />
+    <evidence_ref seq="26954" />
+    <evidence_ref seq="26955" />
+    <evidence_ref seq="26968" />
+    <evidence_ref seq="26971" />
+    <evidence_ref seq="26974" />
+    <evidence_ref seq="26992" />
+    <evidence_ref seq="26995" />
+    <evidence_ref seq="26996" />
+    <evidence_ref seq="26999" />
+    <evidence_ref seq="27001" />
+    <evidence_ref seq="27003" />
+    <evidence_ref seq="27006" />
+    <evidence_ref seq="27007" />
+    <evidence_ref seq="27009" />
+    <evidence_ref seq="27012" />
+    <evidence_ref seq="27013" />
+    <evidence_ref seq="27014" />
+    <evidence_ref seq="27015" />
+    <evidence_ref seq="27016" />
+    <evidence_ref seq="27023" />
+    <evidence_ref seq="27024" />
+    <evidence_ref seq="27027" />
+    <evidence_ref seq="27028" />
+    <evidence_ref seq="27029" />
+    <evidence_ref seq="27031" />
+    <evidence_ref seq="27032" />
+    <evidence_ref seq="27033" />
+    <evidence_ref seq="27035" />
+    <evidence_ref seq="27036" />
+    <evidence_ref seq="27038" />
+    <evidence_ref seq="27039" />
+    <evidence_ref seq="27040" />
+    <evidence_ref seq="27043" />
+    <evidence_ref seq="27102" />
+    <evidence_ref seq="27127" />
+    <evidence_ref seq="27130" />
+    <evidence_ref seq="27131" />
+    <evidence_ref seq="27132" />
+    <evidence_ref seq="27135" />
+    <evidence_ref seq="27136" />
+    <evidence_ref seq="27137" />
+    <evidence_ref seq="27140" />
+    <evidence_ref seq="27141" />
+    <evidence_ref seq="27142" />
+    <evidence_ref seq="27143" />
+    <evidence_ref seq="27147" />
+    <evidence_ref seq="27148" />
+    <evidence_ref seq="27159" />
+    <evidence_ref seq="27162" />
+    <evidence_ref seq="27166" />
+    <evidence_ref seq="27167" />
+    <evidence_ref seq="27169" />
+    <evidence_ref seq="27172" />
+    <evidence_ref seq="27174" />
+    <evidence_ref seq="27176" />
+    <evidence_ref seq="27178" />
+    <evidence_ref seq="27180" />
+    <evidence_ref seq="27183" />
+    <evidence_ref seq="27186" />
+    <evidence_ref seq="27187" />
+    <evidence_ref seq="27188" />
+    <evidence_ref seq="27189" />
+    <evidence_ref seq="27192" />
+    <evidence_ref seq="27193" />
+    <evidence_ref seq="27194" />
+    <evidence_ref seq="27195" />
+    <evidence_ref seq="27198" />
+    <evidence_ref seq="27199" />
+    <evidence_ref seq="27200" />
+    <evidence_ref seq="27201" />
+    <evidence_ref seq="27203" />
+    <evidence_ref seq="27204" />
+    <evidence_ref seq="27205" />
+    <evidence_ref seq="27208" />
+    <evidence_ref seq="27209" />
+    <evidence_ref seq="27210" />
+    <evidence_ref seq="27213" />
+    <evidence_ref seq="27214" />
+    <evidence_ref seq="27215" />
+    <evidence_ref seq="27219" />
+    <evidence_ref seq="27220" />
+    <evidence_ref seq="27221" />
+    <evidence_ref seq="27223" />
+    <evidence_ref seq="27224" />
+    <evidence_ref seq="27225" />
+    <evidence_ref seq="27227" />
+    <evidence_ref seq="27228" />
+    <evidence_ref seq="27229" />
+    <evidence_ref seq="27230" />
+    <evidence_ref seq="27231" />
   </verdict>
   <verdict target="EXP-DISC-049" decision="pass" reason="Tests assert separate metadata-only profiles expose no cookie contents, enrollment marks ready only after injected opener success, failed login stays needs_login, missing/needs_login/expired/blocked states refuse launch, ready action runs through injected starter with cleanup on errors and records check, clearing requires confirmation, and unsafe keys are rejected.">
-    <evidence_ref seq="26165" />
-    <evidence_ref seq="26167" />
-    <evidence_ref seq="26169" />
-    <evidence_ref seq="26171" />
-    <evidence_ref seq="26173" />
+    <evidence_ref seq="26763" />
+    <evidence_ref seq="26765" />
+    <evidence_ref seq="26767" />
+    <evidence_ref seq="26769" />
+    <evidence_ref seq="26771" />
   </verdict>
   <verdict target="EXP-DISC-050" decision="pass" reason="CLI and API tests assert browser-capable platforms list without cookie contents or profile paths, connector and profile states stay separate, login through injected opener marks ready, unknown platforms and browser launch failures return explicit errors, and clearing requires confirmation while preserving the profile without it.">
-    <evidence_ref seq="26158" />
-    <evidence_ref seq="26159" />
-    <evidence_ref seq="26160" />
-    <evidence_ref seq="26161" />
-    <evidence_ref seq="26162" />
-    <evidence_ref seq="26163" />
-    <evidence_ref seq="26164" />
-    <evidence_ref seq="26166" />
-    <evidence_ref seq="26168" />
-    <evidence_ref seq="26170" />
-    <evidence_ref seq="26172" />
+    <evidence_ref seq="26756" />
+    <evidence_ref seq="26757" />
+    <evidence_ref seq="26758" />
+    <evidence_ref seq="26759" />
+    <evidence_ref seq="26760" />
+    <evidence_ref seq="26761" />
+    <evidence_ref seq="26762" />
+    <evidence_ref seq="26764" />
+    <evidence_ref seq="26766" />
+    <evidence_ref seq="26768" />
+    <evidence_ref seq="26770" />
   </verdict>
   <verdict target="EXP-DISC-051" decision="pass" reason="Browser check on the isolated API at 8001: Connections lists 46 platforms, search Rutube leaves one planned/missing row, category social leaves four rows, ready filter shows empty state, delayed mocked login shows waiting text then ready feedback, document width fits viewport at 375/768/1440 and the table scrolls locally with no page errors.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-052" decision="pass" reason="Tests assert Rutube fixture saves a matched video and comment with author, dates, views, likes, native id and public-web provenance, exclusions skip text, hidden and foreign content is ignored, replay adds zero, live pagination follows bounded next links, HTTP 429 fails explicitly, and monitor fixture routing works.">
-    <evidence_ref seq="26427" />
-    <evidence_ref seq="26428" />
-    <evidence_ref seq="26432" />
-    <evidence_ref seq="26436" />
-    <evidence_ref seq="26439" />
-    <evidence_ref seq="26443" />
+    <evidence_ref seq="27025" />
+    <evidence_ref seq="27026" />
+    <evidence_ref seq="27030" />
+    <evidence_ref seq="27034" />
+    <evidence_ref seq="27037" />
+    <evidence_ref seq="27041" />
   </verdict>
   <verdict target="EXP-DISC-053" decision="pass" reason="Reviewed src/dzen.py, its six tests and tests/dzen.json: fixture search saves a matching article and video once with title, author, relative publication date, canonical URL without query, native id, views/duration and fixture provenance; excluded text, foreign hosts and duplicates are skipped, topics stay isolated, scrolling is bounded to five steps, a ready dzen profile runs through run_with_profile with browser_profile provenance, the public fallback cleans up its temporary profile, and empty, captcha and invalid results fail explicitly. Monitor routes dzen fixtures and records platform errors. A live public Playwright search for ???? ????? saved three matching cards in 5.25 seconds without login.">
-    <evidence_ref seq="26208" />
-    <evidence_ref seq="26209" />
-    <evidence_ref seq="26210" />
-    <evidence_ref seq="26211" />
-    <evidence_ref seq="26212" />
-    <evidence_ref seq="26213" />
-    <evidence_ref seq="26214" />
+    <evidence_ref seq="26806" />
+    <evidence_ref seq="26807" />
+    <evidence_ref seq="26808" />
+    <evidence_ref seq="26809" />
+    <evidence_ref seq="26810" />
+    <evidence_ref seq="26811" />
+    <evidence_ref seq="26812" />
   </verdict>
   <verdict target="EXP-DISC-054" decision="pass" reason="Reviewed src/ok.py, its seven tests and tests/ok.json: public group wall blocks are parsed into posts with group author, date, text, likes/shares/views, native id, canonical topic URL and provenance; foreign group blocks and excluded text are skipped, replay adds zero, groups are capped at three and scrolling at five steps, handles are validated without path traversal, and missing groups, captcha and empty pages fail explicitly. A ready OK profile runs through run_with_profile with browser-profile provenance; otherwise a temporary public Chromium profile is cleaned up. Monitor routes OK fixtures and records platform errors. A live public run on ok.ru/dodopizza saved one matching post in 2.37 seconds without login.">
-    <evidence_ref seq="26322" />
-    <evidence_ref seq="26323" />
-    <evidence_ref seq="26324" />
-    <evidence_ref seq="26325" />
-    <evidence_ref seq="26326" />
-    <evidence_ref seq="26329" />
-    <evidence_ref seq="26330" />
+    <evidence_ref seq="26920" />
+    <evidence_ref seq="26921" />
+    <evidence_ref seq="26922" />
+    <evidence_ref seq="26923" />
+    <evidence_ref seq="26924" />
+    <evidence_ref seq="26927" />
+    <evidence_ref seq="26928" />
   </verdict>
   <verdict target="EXP-DISC-055" decision="pass" reason="Reviewed src/pikabu.py, its six tests and tests/pikabu.json: story cards are parsed into posts with title, author, date, rating, views, native id, canonical URL and provenance; foreign hosts and excluded text are skipped, replay adds zero, topics stay isolated, scrolling is bounded to five steps, blocked, captcha and empty pages fail explicitly, a ready Pikabu profile runs through run_with_profile with browser-profile provenance, the public fallback cleans up, and monitor routes the fixture and records platform errors. A live public search for ???? ????? saved 2 sources and 4 mentions in 5.08 seconds.">
-    <evidence_ref seq="26340" />
-    <evidence_ref seq="26341" />
-    <evidence_ref seq="26342" />
-    <evidence_ref seq="26343" />
-    <evidence_ref seq="26344" />
-    <evidence_ref seq="26347" />
-    <evidence_ref seq="26348" />
+    <evidence_ref seq="26938" />
+    <evidence_ref seq="26939" />
+    <evidence_ref seq="26940" />
+    <evidence_ref seq="26941" />
+    <evidence_ref seq="26942" />
+    <evidence_ref seq="26945" />
+    <evidence_ref seq="26946" />
   </verdict>
   <verdict target="EXP-DISC-056" decision="pass" reason="Reviewed src/tenchat.py, its six tests and tests/tenchat.json: publications are parsed into posts with title, author, date, native id, canonical URL and provenance; excluded text and duplicates are skipped, topics stay isolated, scrolling is bounded, and collection without a ready profile is refused with an explicit login error (verified live against the workspace). A ready profile path runs through run_with_profile, empty pages fail explicitly, and monitor routes the fixture and records platform errors. No live logged-in TenChat search was performed.">
-    <evidence_ref seq="26535" />
-    <evidence_ref seq="26536" />
-    <evidence_ref seq="26540" />
-    <evidence_ref seq="26541" />
-    <evidence_ref seq="26546" />
-    <evidence_ref seq="26551" />
+    <evidence_ref seq="27133" />
+    <evidence_ref seq="27134" />
+    <evidence_ref seq="27138" />
+    <evidence_ref seq="27139" />
+    <evidence_ref seq="27144" />
+    <evidence_ref seq="27149" />
   </verdict>
   <verdict target="EXP-DISC-057" decision="pass" reason="Reviewed src/habr.py, its five tests and tests/habr.xml: RSS search items are parsed into articles with title, author, ISO date, native id, canonical URL, HTML-cleaned excerpt and provenance; foreign hosts, non-article paths, excluded text and duplicates are skipped, replay adds zero, topics stay isolated, the live feed uses an encoded query, and blocked, invalid or empty feeds fail explicitly. Monitor routes the XML fixture and records platform errors. A live public RSS search for ???? ????? saved 5 matching articles in 0.66 seconds without login.">
-    <evidence_ref seq="26227" />
-    <evidence_ref seq="26228" />
-    <evidence_ref seq="26229" />
-    <evidence_ref seq="26230" />
-    <evidence_ref seq="26231" />
-    <evidence_ref seq="26232" />
+    <evidence_ref seq="26825" />
+    <evidence_ref seq="26826" />
+    <evidence_ref seq="26827" />
+    <evidence_ref seq="26828" />
+    <evidence_ref seq="26829" />
+    <evidence_ref seq="26830" />
   </verdict>
   <verdict target="EXP-DISC-058" decision="pass" reason="Reviewed src/otzovik.py, its five tests and tests/otzovik.json: product and review pages are parsed into reviews with product, author, rating, date, title, body, pros/cons, native id, canonical URL and provenance; foreign hosts and excluded text are skipped, replay adds zero, topics stay isolated, products and reviews are bounded, blocked and empty results fail explicitly, a ready profile runs collection through run_with_profile, the public fallback cleans up, and monitor routes the fixture and records platform errors. A live public run for ???? ????? saved 2 sources and 4 reviews in 6.05 seconds.">
-    <evidence_ref seq="26331" />
-    <evidence_ref seq="26332" />
-    <evidence_ref seq="26333" />
-    <evidence_ref seq="26334" />
-    <evidence_ref seq="26335" />
-    <evidence_ref seq="26338" />
-    <evidence_ref seq="26339" />
+    <evidence_ref seq="26929" />
+    <evidence_ref seq="26930" />
+    <evidence_ref seq="26931" />
+    <evidence_ref seq="26932" />
+    <evidence_ref seq="26933" />
+    <evidence_ref seq="26936" />
+    <evidence_ref seq="26937" />
   </verdict>
   <verdict target="EXP-DISC-059" decision="pass" reason="Reviewed src/irecommend.py, its five tests and tests/irecommend.json: review teasers are parsed with product, author, rating, date, title, body, native id, canonical URL and provenance; duplicates and excluded text are skipped, topics stay isolated, products and reviews are bounded, blocked and empty results fail explicitly, a ready profile runs collection through run_with_profile, the public fallback cleans up, and monitor routes the fixture and records platform errors. A live public run for ???? ????? saved 1 source and 2 teasers in 2.23 seconds.">
-    <evidence_ref seq="26233" />
-    <evidence_ref seq="26234" />
-    <evidence_ref seq="26235" />
-    <evidence_ref seq="26236" />
-    <evidence_ref seq="26237" />
-    <evidence_ref seq="26238" />
-    <evidence_ref seq="26239" />
+    <evidence_ref seq="26831" />
+    <evidence_ref seq="26832" />
+    <evidence_ref seq="26833" />
+    <evidence_ref seq="26834" />
+    <evidence_ref seq="26835" />
+    <evidence_ref seq="26836" />
+    <evidence_ref seq="26837" />
   </verdict>
   <verdict target="EXP-DISC-060" decision="pass" reason="Reviewed src/triage.py and its reply tests: a draft is saved on one mention of its topic with an ISO timestamp, reads back by URL, can be cleared to an empty draft without a timestamp, is limited to 2000 characters, rejects unknown mentions and mentions of another topic, and leaves triage status, tags and note unchanged. The local API exposes the same operation and returns 422 for foreign or unknown mentions.">
-    <evidence_ref seq="26562" />
-    <evidence_ref seq="26563" />
+    <evidence_ref seq="27160" />
+    <evidence_ref seq="27161" />
   </verdict>
   <verdict target="EXP-DISC-061" decision="pass" reason="Reviewed the reviews endpoint, Review models and tests: only review-like mentions of the requested topic are returned with source, platform, author, rating, body, provenance, reply draft and triage; platform and normalized text filters, deterministic pagination and topic isolation are asserted, another topic returns 404, and the reply endpoint rejects mentions outside the topic. Nuxt typecheck and build pass with the new Reviews section.">
-    <evidence_ref seq="26419" />
-    <evidence_ref seq="26420" />
-    <evidence_ref seq="26421" />
-    <evidence_ref seq="26422" />
-    <evidence_ref seq="26423" />
-    <evidence_ref seq="26424" />
+    <evidence_ref seq="27017" />
+    <evidence_ref seq="27018" />
+    <evidence_ref seq="27019" />
+    <evidence_ref seq="27020" />
+    <evidence_ref seq="27021" />
+    <evidence_ref seq="27022" />
   </verdict>
   <verdict target="EXP-DISC-062" decision="pass" reason="Reviewed export jobs in src/reports.py and src/schedule.py plus tests: jobs store period, format, directory and interval per topic, invalid settings and unknown topics are rejected, due jobs write a new non-overwritten report file and advance their deadline, early calls do nothing, failures are counted and rescheduled, and jobs can be listed and removed. The CLI exposes export-save/list/run/remove and the scheduler runs due exports.">
-    <evidence_ref seq="26216" />
-    <evidence_ref seq="26219" />
-    <evidence_ref seq="26221" />
+    <evidence_ref seq="26814" />
+    <evidence_ref seq="26817" />
+    <evidence_ref seq="26819" />
   </verdict>
   <verdict target="EXP-DISC-063" decision="pass" reason="Reviewed src/yandex_business.py, its four tests and tests/yandex_business.json: inbox entries are stored once with author, date, rating, body, native id, canonical Yandex URL and provenance; malformed and foreign URLs are skipped; live collection and publication require a ready yandex_business profile and run through run_with_profile; replies require confirm=True, a valid length and an existing mention, are published once through an injected replier, and only a confirmed result writes reply_text, reply_at and published provenance. Repeats and unconfirmed publications leave the record unchanged. No live Yandex Business login was available, so the browser selectors still need verification with the user profile.">
-    <evidence_ref seq="26592" />
-    <evidence_ref seq="26593" />
-    <evidence_ref seq="26598" />
-    <evidence_ref seq="26599" />
-    <evidence_ref seq="26604" />
+    <evidence_ref seq="27190" />
+    <evidence_ref seq="27191" />
+    <evidence_ref seq="27196" />
+    <evidence_ref seq="27197" />
+    <evidence_ref seq="27202" />
+  </verdict>
+  <verdict target="EXP-DISC-064" decision="pass" reason="Reviewed src/yell.py, its six tests and tests/yell.json: company search and review pages are parsed into reviews with company, author, rating, date, title, body, native id, canonical company URL and provenance; unrelated companies and excluded text are skipped, replay adds zero, topics stay isolated, companies and scrolling are bounded, blocked, captcha and empty pages fail explicitly, a ready Yell profile runs through run_with_profile and the public fallback cleans up. Monitor routes the fixture and records platform errors. A live public run for ???? ????? in Moscow saved 2 sources and 7 reviews with correct ratings in 5.64 seconds.">
+    <evidence_ref seq="27206" />
+    <evidence_ref seq="27207" />
+    <evidence_ref seq="27211" />
+    <evidence_ref seq="27212" />
+    <evidence_ref seq="27216" />
+    <evidence_ref seq="27222" />
+    <evidence_ref seq="27226" />
   </verdict>
 </review>
