@@ -296,5 +296,10 @@
       <text>Store regular report export jobs per topic with period, format, directory and interval, reject unknown topics and invalid settings, run only when due from the scheduler, write a new report file, advance the next deadline, count failures explicitly and allow listing and removing jobs.</text>
       <source>user-comment:2026-12-18 product leftovers</source>
     </code>
+    <code id="REQ-DISC-063" type="req" status="accepted">
+      <title>Yandex Business review inbox and replies</title>
+      <text>Read the Yandex Business review inbox through a ready browser profile and store reviews with author, date, rating, body, native id, canonical URL and provenance. Publish a reply only with explicit confirmation, a ready profile and an existing mention, mark it once with a timestamp and published provenance, refuse repeats and invalid input, and report unavailable or failed publication explicitly.</text>
+      <source>user-comment:2026-12-18 coverage and response loop</source>
+    </code>
   </codes>
 </registry>

@@ -135,9 +135,9 @@ _SOURCES = {
     },
     'yandex_business': {
         'name': 'Яндекс Бизнес', 'category': 'local', 'packages': ['reviews'],
-        'access': ['browser_profile'], 'status': 'planned',
+        'access': ['browser_profile'], 'status': 'connected',
         'kinds': ['review'], 'capabilities': ['rating', 'replies'],
-        'login_url': 'https://business.yandex.ru/sprav/', 'note': 'Ответы только из кабинета Яндекса; чтение через профиль владельца.',
+        'login_url': 'https://business.yandex.ru/sprav/', 'note': 'Inbox отзывов и публикация ответов через готовый браузерный профиль; без входа явная ошибка.',
     },
     'tbank': {
         'name': 'Т-Банк Отзывы', 'category': 'reviews', 'packages': ['reviews', 'vertical'],

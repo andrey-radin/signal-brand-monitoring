@@ -236,4 +236,8 @@
     <statement>Export jobs are stored per topic with period, format, directory and interval, invalid settings and unknown topics are rejected, due jobs write a new report file and advance their deadline, early calls do nothing, failures are counted and rescheduled, and jobs can be listed and removed</statement>
     <evidence kind="log" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-063" requirement="REQ-DISC-063" kind="proved">
+    <statement>Business reviews are saved once with author, date, rating, body, native id, canonical Yandex URL and provenance, malformed entries are skipped, live collection requires a ready profile and runs through it, replies require confirmation, valid length and an existing mention, publish once through an injected replier or the profile, mark the record with a timestamp and published provenance, refuse repeats, and an unconfirmed publication leaves the record unchanged</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

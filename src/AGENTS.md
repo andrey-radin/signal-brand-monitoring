@@ -39,5 +39,6 @@ the block, then run `anchor7 maps --write` using the project interpreter and wor
 | `twogis` | `src/twogis.py` | domain | `INV-DISC-036` | Read public 2GIS organization reviews for a brand. |
 | `vk` | `src/vk.py` | domain | `INV-DISC-003` | Discover public VK communities and store brand matches from their walls. |
 | `vkauth` | `src/vkauth.py` | domain | `INV-DISC-023` | Authorize VK ID locally and refresh short-lived user tokens. |
+| `yandex_business` | `src/yandex_business.py` | domain | `INV-DISC-067` | Read the Yandex Business review inbox and publish replies through a ready browser profile. |
 | `youtube` | `src/youtube.py` | domain | `INV-DISC-002` | Discover channels and match public video metadata and comments by brand. |
 <!-- ANCHOR7-GENERATED:END -->

@@ -52,4 +52,5 @@
   <tool name="triage.reply" claims="REQ-DISC-060" implementation="triage#set_reply" rights="read,write" />
   <tool name="workspace.reviews" claims="REQ-DISC-061" implementation="api#reviews_list" rights="read" />
   <tool name="reports.schedule" claims="REQ-DISC-062" implementation="reports#run_exports" rights="read,write" />
+  <tool name="yandex.business" claims="REQ-DISC-063" implementation="yandex_business#publish_business_reply" rights="read,write" />
 </tools>

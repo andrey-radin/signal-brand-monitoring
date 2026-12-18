@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "url": "https://yandex.ru/maps/org/dodo/123/reviews?reviewId=abc123",
+      "rating": "4",
+      "text": "Додо Пицца\nИван\n16 дек 2026\nВкусная пицца, быстрая доставка\nОтветить"
+    },
+    {
+      "url": "https://yandex.ru/maps/org/dodo/123/reviews?reviewId=def456",
+      "rating": "5",
+      "text": "Додо Пицца\nАнна\nвчера\nОтличный сервис\nОтветить"
+    },
+    {
+      "url": "https://foreign.example/not-a-review",
+      "rating": "3",
+      "text": "Чужой адрес без отзыва"
+    }
+  ]
+}
