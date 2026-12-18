@@ -38,6 +38,16 @@ function Assert-NoReparse([string]$Path) {
     }
 }
 
+function Get-Sha256([string]$Path) {
+    # .NET instead of Get-FileHash: the Utility module may be unavailable in
+    # a child Windows PowerShell process with an inherited PSModulePath.
+    $bytes = [IO.File]::ReadAllBytes($Path)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return ([BitConverter]::ToString($sha.ComputeHash($bytes))).Replace('-', '').ToLowerInvariant()
+    } finally { $sha.Dispose() }
+}
+
 # Reject output anywhere in input trees (also reject a parent of the project).
 foreach ($tree in $trees) {
     $inputPath = [IO.Path]::GetFullPath((Join-Path $root $tree))
@@ -121,7 +131,7 @@ try {
 
 # Fail rather than label a changing workspace as an atomic snapshot.
 foreach ($entry in $entries) {
-    if ((Get-FileHash -LiteralPath (Join-Path $root $entry.path) -Algorithm SHA256).Hash.ToLowerInvariant() -ne $entry.sha256) {
+    if ((Get-Sha256 (Join-Path $root $entry.path)) -ne $entry.sha256) {
         throw "Source changed during snapshot; discard incomplete release and retry: $($entry.path)"
     }
 }
@@ -139,7 +149,7 @@ $manifest = [ordered]@{
     source_sha256 = $sourceHash
     source_digest_format = 'SHA256 of UTF-8 sorted lines: file_sha256 + two spaces + relative_path + LF'
     source_policy = 'Current workspace bytes; includes staged/untracked allowlisted files; Git index-only versions are not used.'
-    archive = [ordered]@{ path = ($Name + '.zip'); sha256 = (Get-FileHash -LiteralPath $zipPath -Algorithm SHA256).Hash.ToLowerInvariant() }
+    archive = [ordered]@{ path = ($Name + '.zip'); sha256 = (Get-Sha256 $zipPath) }
     files = @($entries.ToArray())
 }
 $utf8 = [Text.UTF8Encoding]::new($false)
