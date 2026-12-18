@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "href": "/post/orbit-launch-1",
+      "title": "Orbit запуск",
+      "text": "Orbit запуск новой доставки\n2 часа назад\n@orbit\nПодробности о запуске Orbit."
+    },
+    {
+      "href": "/story/orbit-review-2",
+      "title": "Обзор Orbit",
+      "text": "Обзор Orbit\nвчера\n@reviewer\nКачество и скорость Orbit."
+    },
+    {
+      "href": "/post/foreign-3",
+      "title": "Другой бренд",
+      "text": "Другой бренд\n3 дня назад\nБез совпадений."
+    }
+  ]
+}

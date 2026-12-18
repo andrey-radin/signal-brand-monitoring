@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+.anchor7
+.playwright-mcp
+web/node_modules
+web/.nuxt
+web/.output
+web/dist
+*.sqlite3
+*.sqlite3-*
+anchor
+docs
+plans
+tests

@@ -1,0 +1,300 @@
+<?xml version='1.0' encoding='utf-8'?>
+<registry version="1">
+  <codes>
+    <code id="REQ-DISC-001" type="req" status="accepted">
+      <title>Discover publishers by brand</title>
+      <text>Find matching news and previously unknown publishers from a brand alone. Repeated searches must not duplicate stored matches.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-002" type="req" status="accepted">
+      <title>YouTube discovery</title>
+      <text>Find channels by brand, save matching videos and public top-level comments once, distinguish quota failures from empty results.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-003" type="req" status="accepted">
+      <title>VK discovery</title>
+      <text>Find public communities and matching wall posts by brand. Save matching comments under found posts with reply links. Keep candidate groups separate from matches, bound comment reads and report access failures.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-004" type="req" status="accepted">
+      <title>Shared catalog isolation</title>
+      <text>Keep source candidates linked to their brand and show only the requested platform in each CLI when using one SQLite catalog.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-005" type="req" status="accepted">
+      <title>Telegram public posts</title>
+      <text>Discover public broadcast channels by brand via free search without enabling Stars payments. Exclude private chats and deduplicate posts.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-006" type="req" status="accepted">
+      <title>Unified brand search</title>
+      <text>Generate brand variants and run selected connectors into one topic. Preserve matches on partial failure and report unavailable platforms.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-007" type="req" status="accepted">
+      <title>Recurring collection</title>
+      <text>Persist topics, aliases, exclusions, selected platforms and intervals. Run due checks, revisit known sources and retain platform outcomes after restart.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-008" type="req" status="accepted">
+      <title>Browser monitoring workspace</title>
+      <text>Create and select topics, collect a single topic and inspect linked mentions, searchable RSS excerpts and platform run outcomes through FastAPI and Nuxt.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-009" type="req" status="accepted">
+      <title>Coordinate manual and scheduled collection</title>
+      <text>Give one worker exclusive ownership of a topic across API and scheduler processes until collection ends.</text>
+      <source>ANCHOR7 handoff default 2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-010" type="req" status="accepted">
+      <title>Opt-in automatic collection</title>
+      <text>Control recurring checks per topic from the workspace, show the next check and refresh results without manual intervention.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-011" type="req" status="accepted">
+      <title>Direct publisher feeds</title>
+      <text>Search headlines, visible descriptions and article content from CNews, Sostav, Meatinfo, Vetandlife and Foodretail RSS. Support namespaced RSS and Yandex full text. Discard recommendation blocks while retaining subsequent editorial text. Share a bounded publisher page batch across topics in the same database for 30 minutes while refreshing RSS on each run. Preserve exclusions, direct links and a short excerpt for non-headline matches.</text>
+      <source>user-comment:2026-12-14</source>
+    </code>
+    <code id="REQ-DISC-012" type="req" status="accepted">
+      <title>Automatic discovery of publisher RSS</title>
+      <text>Find advertised RSS feeds on known news publishers, validate public HTTPS feeds, persist and revisit them automatically in bounded batches. Keep pilot controls independent and isolate unavailable candidates.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-013" type="req" status="accepted">
+      <title>Sitemap discovery for publishers without RSS</title>
+      <text>When RSS is unavailable, follow public same-host HTTPS sitemap indexes up to two levels below the root. Try at most four distinct maps including the root, stopping at the first usable URL set. Match editorial text or news headlines with topic filters, preserve publication dates and keep pilot controls independent.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-014" type="req" status="accepted">
+      <title>Independent Dzen archive</title>
+      <text>Search one Dzen archive file with topic filters in a separate database without a search API.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-015" type="req" status="accepted">
+      <title>News publisher controls and statistics</title>
+      <text>List publishers per topic with saved mentions, last direct check time, volume and errors. Allow pausing and resuming collection without losing history.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-016" type="req" status="accepted">
+      <title>Manual news publishers</title>
+      <text>Validate a public publisher domain or RSS URL before adding it once per news topic. Revisit RSS or sitemap even without mentions and respect pause.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-017" type="req" status="accepted">
+      <title>Publisher coverage by topic</title>
+      <text>Show mutually exclusive outcomes for the last direct check of each publisher. Distinguish unread sources, empty checks, failures and pauses from sources with measured publication coverage.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-018" type="req" status="accepted">
+      <title>Recover news collection after outages</title>
+      <text>Support local server recovery at Windows sign-in and after exit. Pace Google News and persist a shared pause on HTTP 429. Continue direct feeds, retry transient failures once, follow bounded same-host HTTPS redirects and avoid starving the discovery queue.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-019" type="req" status="accepted">
+      <title>Extended publisher feed discovery</title>
+      <text>Find RSS and Atom via declared links, ordinary feed links and bounded common paths for manual and automatic publishers. Preserve explicit addresses, same-host checks, sitemap fallback and reuse of validated feeds.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-020" type="req" status="accepted">
+      <title>Public social monitoring and Dzen archive</title>
+      <text>Collect public VK community posts, Telegram channel posts and YouTube titles without keys when API access is absent. Offer Dzen archive as a separate platform. Preserve API mode, topic filters, direct links, replay safety and explicit failures.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-021" type="req" status="accepted">
+      <title>Hide irrelevant mentions</title>
+      <text>Let the operator hide a false positive such as a same-named product from one topic feed and restore it later. Show the hidden count, keep the record, other topics and invalid input protected.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-023" type="req" status="accepted">
+      <title>Local VK ID authorization</title>
+      <text>Authorize once in a browser, keep the short-lived VK user token outside the repository and renew it from the refresh token automatically. Reject a callback with the wrong state and never reuse an expired access token.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-024" type="req" status="accepted">
+      <title>Yandex Maps reviews</title>
+      <text>Resolve a brand organization on public Yandex Maps pages and collect its reviews with text, date and a unique link. Ignore unrelated organizations, respect exclusions and report captcha instead of empty success.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-025" type="req" status="accepted">
+      <title>Brand analytics summary</title>
+      <text>Show one topic's own mention totals by platform and day, top sources, run health, match coverage, repeats and hidden count for a bounded period. Keep empty windows empty and never mix another topic.</text>
+      <source>user-comment:2026-12-15</source>
+    </code>
+    <code id="REQ-DISC-026" type="req" status="accepted">
+      <title>Edit topics from the workspace</title>
+      <text>Let the operator edit a topic's aliases, exclusions, all six supported platforms and interval and pause or resume it from the browser. Creation and editing accept all supported platforms. Keep existing platform state, stop removed platforms, reject an empty platform list and leave other topics untouched.</text>
+      <source>user-comment:2026-12-16</source>
+    </code>
+    <code id="REQ-DISC-027" type="req" status="accepted">
+      <title>Local backup and recovery</title>
+      <text>Create consistent checked SQLite backups without interrupting reads, retain a bounded history, and restore only to a new destination while protecting existing files. Provide an executable backup/restore rehearsal and daily local backup scheduling.</text>
+      <source>user-comment:2026-12-16</source>
+    </code>
+    <code id="REQ-DISC-028" type="req" status="accepted">
+      <title>Measured pilot reliability</title>
+      <text>Provide a read-only pilot report with attempts, finished and error-free runs by platform, observable DNS and HTTP 429 failures, unfinished checks and the 95 percent target. Do not infer search precision or coverage from run success or archive size.</text>
+      <source>user-comment:2026-12-16</source>
+    </code>
+    <code id="REQ-DISC-029" type="req" status="accepted">
+      <title>Local service health</title>
+      <text>Expose local service readiness without external requests or secret data. A missing or unreadable database, missing schema, or failed scheduler must return unavailable instead of healthy.</text>
+      <source>user-comment:2026-12-16</source>
+    </code>
+    <code id="REQ-DISC-030" type="req" status="accepted">
+      <title>Understandable analyst workspace</title>
+      <text>Use Brand Analytics as a reference for a clear analyst workspace while retaining the Signal identity. Never show analytics from a previously selected topic, refresh the active analysis, label detection periods and full publication dates honestly, keep tables within a mobile viewport and explain the limits of public collection.</text>
+      <source>user-comment:2026-12-16</source>
+    </code>
+    <code id="REQ-DISC-031" type="req" status="accepted">
+      <title>Portable source release verification</title>
+      <text>Package source releases without historical review verdicts, evidence logs or acceptance receipts. Supply an empty review template for an isolated installation, preserve the source workspace review, and verify the extracted release with fresh regression and smoke evidence before an automated check with zero warnings. Keep full strict check and semantic acceptance dependent on fresh review.</text>
+      <source>user-comment:2026-12-16 release rehearsal fix</source>
+    </code>
+    <code id="REQ-DISC-032" type="req" status="accepted">
+      <title>Preserve search variants after a news failure</title>
+      <text>Continue remaining news brand variants after a recoverable request or response failure. Persist successful matches, deduplicate replay, retain the original failure and obey the shared Google HTTP 429 pause without changing other platform behavior.</text>
+      <source>user-comment:2026-12-16 collection quality</source>
+    </code>
+    <code id="REQ-DISC-033" type="req" status="accepted">
+      <title>Content-first accessible analyst workspace</title>
+      <text>Keep the mention list visible above the fold on a 375×812 screen by collapsing secondary controls and keeping section tabs on one row. Never replace the open feed on a timer without an explicit refresh. Provide undo for hiding a mention, move focus into topic dialogs, expose a running state without color alone, and let analytics choose 7, 30 or 90 days with a by-day view and CSV export of the filtered feed. Keep document overflow absent at 375, 768 and 1440 pixels.</text>
+      <source>user-comment:2026-12-16 competitor-informed design review</source>
+    </code>
+    <code id="REQ-DISC-034" type="req" status="accepted">
+      <title>Sentiment and aspect analysis</title>
+      <text>Score Russian mention text for sentiment and product aspects without external AI services. Handle negation and intensifiers, keep the result bounded and deterministic, expose the aspects for filtering and analytics, and leave empty or non-textual input neutral.</text>
+      <source>user-comment:2026-12-16 market parity</source>
+    </code>
+    <code id="REQ-DISC-035" type="req" status="accepted">
+      <title>Company card registry</title>
+      <text>Manage a topic's company cards locally: name, address, phone, website, platform and platform identifier, status, rating, review count, last check and note. Detect duplicates, import and export CSV, and never modify another topic.</text>
+      <source>user-comment:2026-12-16 market parity</source>
+    </code>
+    <code id="REQ-DISC-036" type="req" status="accepted">
+      <title>2GIS review collection</title>
+      <text>Collect public 2GIS organization reviews for a topic when an API key is configured, deduplicate them by URL, keep failures explicit, and support an offline fixture for tests without changing other platforms.</text>
+      <source>user-comment:2026-12-16 market parity</source>
+    </code>
+    <code id="REQ-DISC-037" type="req" status="accepted">
+      <title>Avito listing collection</title>
+      <text>Collect public Avito listing mentions for a topic from a fixture or an explicitly enabled live request, respect blocks and rate limits, deduplicate by URL and never bypass a captcha or protection.</text>
+      <source>user-comment:2026-12-16 market parity</source>
+    </code>
+    <code id="REQ-DISC-038" type="req" status="accepted">
+      <title>Topic alerts with delivery outbox</title>
+      <text>Store per-topic alert rules and deliver matching events to Telegram through an injectable transport. Deduplicate the outbox, record sent and failed deliveries, and never send for a disabled rule or another topic.</text>
+      <source>user-comment:2026-12-16 market parity</source>
+    </code>
+    <code id="REQ-DISC-041" type="req" status="accepted">
+      <title>Cross-project overview</title>
+      <text>Start from a workspace overview across all topics instead of a single feed: period totals, new and negative mentions, run errors and unfinished runs, and an attention list of projects that need action, each linking into its project workspace.</text>
+      <source>user-comment:2026-12-16 ui redesign from screenshots</source>
+    </code>
+    <code id="REQ-DISC-042" type="req" status="accepted">
+      <title>Topic comparison and share of voice</title>
+      <text>Compare topics over a bounded period with per-topic totals, share of voice, platform split and sentiment mix, including an empty and an unknown-topic case that stay explicit.</text>
+      <source>user-comment:2026-12-16 ui redesign from screenshots</source>
+    </code>
+    <code id="REQ-DISC-043" type="req" status="accepted">
+      <title>Saved views and URL state</title>
+      <text>Keep topic, section, filters, page and analytics period in the URL so refresh and sharing restore the workspace, and let the user save named filter views locally and reapply or delete them.</text>
+      <source>user-comment:2026-12-16 ui redesign from screenshots</source>
+    </code>
+    <code id="REQ-DISC-044" type="req" status="accepted">
+      <title>Topic reports</title>
+      <text>Build a standalone HTML or JSON report for one topic and period with totals, platforms, days, top sources, sentiment, aspects and run health, escaping all user text and never overwriting an existing export file.</text>
+      <source>user-comment:2026-12-16 ui redesign from screenshots</source>
+    </code>
+    <code id="REQ-DISC-045" type="req" status="accepted">
+      <title>Mention triage</title>
+      <text>Track per-mention triage state inside a topic: status, normalized tags and a note. Only mentions of that topic can be triaged, and lists can filter by status or tag.</text>
+      <source>user-comment:2026-12-16 ui redesign from screenshots</source>
+    </code>
+    <code id="REQ-DISC-046" type="req" status="accepted">
+      <title>Project sidebar shell</title>
+      <text>Use a left sidebar shell like established monitoring products: workspace switcher, section navigation, a top bar with the current section and primary actions, KPI cards and compact tables. On mobile the shell collapses to a top bar and one-row section strip without widening the document.</text>
+      <source>user-comment:2026-12-16 ui redesign from screenshots</source>
+    </code>
+    <code id="REQ-DISC-047" type="req" status="accepted">
+      <title>Source catalog and default platform packages</title>
+      <text>Maintain a catalog of Russian social networks, messengers, video, review, local, marketplace and optional global platforms with honest access modes and connected or planned status. Expose core, reviews, commerce, longtail and global packages; the core default includes social media and review/local platforms, and the configured default contains only platforms with an existing connector.</text>
+      <source>user-comment:2026-12-17 platform parity</source>
+    </code>
+    <code id="REQ-DISC-048" type="req" status="accepted">
+      <title>Mention record v2 metadata and provenance</title>
+      <text>Migrate existing SQLite mention rows compatibly to v2 metadata: native identifier, kind, author, body, media, metrics, rating, reply, deletion flag, collection method and provenance. Preserve legacy rows, update by topic and URL without duplication, isolate topics and reject invalid kinds, methods or payloads before writing.</text>
+      <source>user-comment:2026-12-17 platform parity</source>
+    </code>
+    <code id="REQ-DISC-049" type="req" status="accepted">
+      <title>Dedicated authorized browser profiles</title>
+      <text>Store a separate Chromium profile per platform outside the repository with metadata only and no cookie content exposed. Enrollment succeeds only after an injected or manual login, track missing, needs-login, ready, expired and blocked states, run an action only in a ready profile through an injectable browser starter, record checks, require confirmation to clear a profile, reject unsafe platform keys and never bypass a challenge.</text>
+      <source>user-comment:2026-12-17 platform parity</source>
+    </code>
+    <code id="REQ-DISC-050" type="req" status="accepted">
+      <title>Browser profile controls CLI and API</title>
+      <text>Expose browser profile listing, manual login and confirmed clearing through a command-line interface and local workspace API. Open a visible browser for user login, wait for the window to close, report explicit failures, show connector status separately from profile state, and never expose cookie contents or profile paths in public responses.</text>
+      <source>user-comment:2026-12-17 platform parity CLI and UI login</source>
+    </code>
+    <code id="REQ-DISC-051" type="req" status="accepted">
+      <title>Workspace connections section</title>
+      <text>Provide a Connections section in the workspace listing browser-capable platforms with category, access modes, connector status separate from profile state, search, state and category filters, and login and clear actions with pending and error messages. Keep the table locally scrollable and usable at mobile and desktop widths.</text>
+      <source>user-comment:2026-12-17 platform parity CLI and UI login</source>
+    </code>
+    <code id="REQ-DISC-052" type="req" status="accepted">
+      <title>Rutube public video and comment collection</title>
+      <text>Search public Rutube videos and comments without login for a topic, match brand variants and exclusions, store video and comment records with author, dates, views, likes, native id and public-web provenance via records v2, deduplicate by URL and native id, bound pages, report blocked or HTTP failures explicitly, support an offline fixture and keep other platforms unchanged.</text>
+      <source>user-comment:2026-12-17 platform parity P1</source>
+    </code>
+    <code id="REQ-DISC-053" type="req" status="accepted">
+      <title>Dzen public browser search</title>
+      <text>Search public Dzen articles and videos for a topic through a browser session or offline fixture, extract title, author, relative publication time, canonical URL, native id, metrics and provenance, match brand variants and exclusions, deduplicate by URL, bound scrolling, report empty or blocked results explicitly and use a ready Dzen browser profile when available.</text>
+      <source>user-comment:2026-12-17 platform parity P1 browser connector</source>
+    </code>
+    <code id="REQ-DISC-054" type="req" status="accepted">
+      <title>OK group wall collection</title>
+      <text>Read public OK group walls for a topic through a browser session or offline fixture, find groups from explicit input, brand site links or saved sources, extract posts with group author, date, text, metrics, native id and provenance, match brand variants and exclusions, deduplicate by URL, bound groups and scrolling, report missing groups, captcha and empty pages explicitly and use a ready OK browser profile when available.</text>
+      <source>user-comment:2026-12-17 platform parity P1 browser connector</source>
+    </code>
+    <code id="REQ-DISC-055" type="req" status="accepted">
+      <title>Pikabu public story search</title>
+      <text>Search public Pikabu stories for a topic through a browser session or offline fixture, extract title, author, date, rating, views, native id, canonical URL and provenance, match brand variants and exclusions, deduplicate by URL, bound scrolling, report blocked or empty results explicitly and use a ready Pikabu browser profile when available.</text>
+      <source>user-comment:2026-12-17 platform parity P1 browser connector</source>
+    </code>
+    <code id="REQ-DISC-056" type="req" status="accepted">
+      <title>TenChat profile search</title>
+      <text>Search TenChat publications only through a ready authorized browser profile, extract title, author, date, native id, canonical URL and provenance, match brand variants and exclusions, deduplicate by URL, bound scrolling, refuse collection with an explicit error when the profile is not ready, report blocked or empty results explicitly and support an offline fixture.</text>
+      <source>user-comment:2026-12-17 platform parity P1 browser connector</source>
+    </code>
+    <code id="REQ-DISC-057" type="req" status="accepted">
+      <title>Habr RSS search collection</title>
+      <text>Search public Habr articles through its RSS search feed without login, extract title, author, date, native id, canonical URL, excerpt and provenance, match brand variants and exclusions, deduplicate by URL, bound the feed, report blocked, invalid or empty feeds explicitly and support an offline XML fixture.</text>
+      <source>user-comment:2026-12-17 platform parity P1 public connector</source>
+    </code>
+    <code id="REQ-DISC-058" type="req" status="accepted">
+      <title>Otzovik review collection</title>
+      <text>Search public Otzovik products and reviews for a brand through a browser session or offline fixture, extract product, author, rating, date, title, body, native id, canonical URL and provenance, match brand variants and exclusions, deduplicate by URL, bound products and reviews, report blocked or empty pages explicitly and use a ready Otzovik profile when available.</text>
+      <source>user-comment:2026-12-18 reviews</source>
+    </code>
+    <code id="REQ-DISC-059" type="req" status="accepted">
+      <title>IRecommend review collection</title>
+      <text>Search public IRecommend products and review teasers for a brand through a browser session or offline fixture, extract product, author, rating, date, title, body, native id, canonical URL and provenance, match brand variants and exclusions, deduplicate by URL, bound products and reviews, report blocked or empty pages explicitly and use a ready IRecommend profile when available.</text>
+      <source>user-comment:2026-12-18 reviews</source>
+    </code>
+    <code id="REQ-DISC-060" type="req" status="accepted">
+      <title>Reply drafts for mentions</title>
+      <text>Save a reply draft on a mention of its topic with a timestamp, allow clearing it, limit its length, reject unknown mentions and mentions of another topic, and read drafts back without changing triage status, tags or note.</text>
+      <source>user-comment:2026-12-18 product leftovers</source>
+    </code>
+    <code id="REQ-DISC-061" type="req" status="accepted">
+      <title>Reviews workspace section</title>
+      <text>Provide a Reviews section and local API that lists only review-like mentions of one topic with source, platform, author, rating, body, provenance, reply draft and triage, filter by platform and text, paginate deterministically and never expose another topic.</text>
+      <source>user-comment:2026-12-18 product leftovers</source>
+    </code>
+    <code id="REQ-DISC-062" type="req" status="accepted">
+      <title>Scheduled report exports</title>
+      <text>Store regular report export jobs per topic with period, format, directory and interval, reject unknown topics and invalid settings, run only when due from the scheduler, write a new report file, advance the next deadline, count failures explicitly and allow listing and removing jobs.</text>
+      <source>user-comment:2026-12-18 product leftovers</source>
+    </code>
+  </codes>
+</registry>

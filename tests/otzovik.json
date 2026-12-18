@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "href": "/review_101.html",
+      "product": "/reviews/pizza_dodo_picca/",
+      "product_name": "Пицца \"Додо Пицца\"",
+      "title": "Вкусная пицца",
+      "author": "Анна",
+      "rating": "4",
+      "date": "6 дек 2021",
+      "pros": "Вкусно",
+      "cons": "Жирная",
+      "text": "Orbit отличная доставка. Подробный текст отзыва."
+    },
+    {
+      "href": "/review_102.html",
+      "product": "/reviews/pizza_dodo_picca/",
+      "product_name": "Пицца \"Додо Пицца\"",
+      "title": "Не понравилось",
+      "author": "Иван",
+      "rating": "2",
+      "date": "7 дек 2021",
+      "pros": "",
+      "cons": "Долго",
+      "text": "Orbit опоздал на час."
+    },
+    {
+      "href": "/review_103.html",
+      "product": "/reviews/other_product/",
+      "product_name": "Другой товар",
+      "title": "Другой бренд",
+      "author": "Пётр",
+      "rating": "5",
+      "date": "8 дек 2021",
+      "text": "Без совпадений."
+    },
+    {
+      "href": "https://foreign.example/review_104.html",
+      "product": "/reviews/pizza_dodo_picca/",
+      "title": "Orbit на чужом сайте",
+      "text": "Чужой домен."
+    }
+  ]
+}

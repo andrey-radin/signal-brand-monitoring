@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<classifiers version="1">
+  <domains>
+    <item code="DOMAIN-DISCOVERY" name="discovery" title="Publisher discovery" terms="brand,publisher,headline" />
+  </domains>
+  <layers>
+    <item code="LAYER-DELIVERY" name="delivery" title="Release delivery" terms="release,snapshot,package" />
+    <item code="LAYER-TESTING" name="testing" title="Behavior verification" terms="test,assertion,fixture" />
+    <item code="LAYER-DOMAIN" name="domain" title="Domain layer" terms="entity,usecase,service" />
+    <item code="LAYER-DATA" name="data" title="Persistence" terms="repository,store,model" />
+    <item code="LAYER-API" name="api" title="Transport" terms="route,handler,endpoint" />
+  </layers>
+</classifiers>

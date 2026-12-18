@@ -1,0 +1,13 @@
+{
+  "search": {"items": [
+    {"id":{"videoId":"video1"},"snippet":{"channelId":"UC1","channelTitle":"Обзоры","title":"Обзор Orbit"}},
+    {"id":{"videoId":"video2"},"snippet":{"channelId":"UC2","channelTitle":"Вопросы","title":"Что посоветуете?"}}
+  ]},
+  "commentThreads/video1": {"error":{"errors":[{"reason":"commentsDisabled"}]}},
+  "commentThreads/video2": {"items":[
+    {"snippet":{"topLevelComment":{"id":"c1","snippet":{"textDisplay":"Orbital"}}}}
+  ],"nextPageToken":"second"},
+  "commentThreads/video2/second": {"items":[
+    {"snippet":{"topLevelComment":{"id":"c2","snippet":{"textDisplay":"Попробуйте ORBIT"}}}}
+  ]}
+}

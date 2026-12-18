@@ -1,0 +1,13 @@
+{
+  "chats": [
+    {"id":17,"broadcast":true,"title":"Отзывы","username":"example_channel"},
+    {"id":18,"broadcast":true,"title":"Закрытый канал"},
+    {"id":19,"megagroup":true,"title":"Чат","username":"public_chat"}
+  ],
+  "messages": [
+    {"id":1,"peer_id":{"channel_id":17},"message":"Новый Orbit","date":"2026-12-14T12:00:00Z"},
+    {"id":2,"peer_id":{"channel_id":18},"message":"Orbit"},
+    {"id":3,"peer_id":{"channel_id":19},"message":"Orbit"},
+    {"id":4,"peer_id":{"channel_id":17},"message":"Orbital"}
+  ]
+}

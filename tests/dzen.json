@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "url": "https://dzen.ru/a/orbitarticle01?utm_source=search",
+      "title": "Orbit: обзор доставки",
+      "kind": "article",
+      "card_text": "Орбита Блог\n2 дня назад\nOrbit: обзор доставки\nПодробный разбор Orbit: скорость доставки и качество пиццы."
+    },
+    {
+      "url": "https://dzen.ru/video/watch/orbitvideo01?rid=42",
+      "title": "Orbit — тест пиццы",
+      "kind": "video",
+      "card_text": "12:30\n1,0×\n00:00/12:30\nOrbit Кухня\n54,9 тыс смотрели · 1 неделю назад\nOrbit — тест пиццы"
+    },
+    {
+      "url": "https://dzen.ru/a/foreign02",
+      "title": "Другой бренд",
+      "card_text": "Чужой автор\n3 дня назад\nДругой бренд\nБез совпадений."
+    },
+    {
+      "url": "https://foreign.example/a/orbitfake",
+      "title": "Orbit на чужом сайте",
+      "card_text": "Чужой сайт\n1 день назад\nOrbit на чужом сайте"
+    }
+  ]
+}

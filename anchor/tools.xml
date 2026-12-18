@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tool contract: name, claims (requirement ids), implementation (module#symbol), rights. -->
+<tools version="1">
+  <tool name="telegram.search" claims="REQ-DISC-005" implementation="telegram#discover_telegram" rights="read,write" />
+  <tool name="vk.search" claims="REQ-DISC-003" implementation="vk#discover_vk" rights="read,write" />
+  <tool name="youtube.search" claims="REQ-DISC-002" implementation="youtube#discover_youtube" rights="read,write" />
+  <tool name="brand.search" claims="REQ-DISC-001" implementation="discovery#discover" rights="read,write" />
+  <tool name="monitor.search" claims="REQ-DISC-006" implementation="monitor#monitor" rights="read,write" />
+  <tool name="schedule.run" claims="REQ-DISC-007" implementation="schedule#run_due" rights="read,write" />
+  <tool name="workspace.read" claims="REQ-DISC-008" implementation="api#workspace" rights="read" />
+  <tool name="schedule.claim" claims="REQ-DISC-009" implementation="schedule#claim_topic" rights="read,write" />
+  <tool name="workspace.schedule" claims="REQ-DISC-010" implementation="api#configure_schedule" rights="read,write" />
+  <tool name="news.direct" claims="REQ-DISC-011" implementation="discovery#direct_news" rights="read,write" />
+  <tool name="news.autofeeds" claims="REQ-DISC-012" implementation="discovery#publisher_feeds" rights="read,write" />
+  <tool name="news.sitemap" claims="REQ-DISC-013" implementation="discovery#sitemap_news" rights="read,write" />
+  <tool name="news.search" claims="REQ-DISC-014" implementation="media#search_media" rights="read,write" />
+  <tool name="workspace.publishers" claims="REQ-DISC-015" implementation="api#publishers" rights="read,write" />
+  <tool name="workspace.add_publisher" claims="REQ-DISC-016" implementation="api#add_publisher" rights="read,write" />
+  <tool name="workspace.coverage" claims="REQ-DISC-017" implementation="api#publisher_coverage" rights="read" />
+  <tool name="news.recovery" claims="REQ-DISC-018" implementation="discovery#google_news" rights="read,write" />
+  <tool name="news.feed_search" claims="REQ-DISC-019" implementation="discovery#find_feed" rights="read,write" />
+  <tool name="social.public" claims="REQ-DISC-020" implementation="social#collect_public" rights="read,write" />
+  <tool name="workspace.hide" claims="REQ-DISC-021" implementation="api#hide_mention" rights="read,write" />
+  <tool name="vk.auth" claims="REQ-DISC-023" implementation="vkauth#callback" rights="read,write" />
+  <tool name="maps.reviews" claims="REQ-DISC-024" implementation="reviews#collect_maps" rights="read,write" />
+  <tool name="workspace.analytics" claims="REQ-DISC-025" implementation="api#analytics" rights="read" />
+  <tool name="workspace.topic_edit" claims="REQ-DISC-026" implementation="api#edit_topic" rights="read,write" />
+  <tool name="maintenance.backup" claims="REQ-DISC-027" implementation="maintenance#backup_database" rights="read,write" />
+  <tool name="pilot.report" claims="REQ-DISC-028" implementation="pilot#pilot_report" rights="read" />
+  <tool name="workspace.health" claims="REQ-DISC-029" implementation="api#health" rights="read" />
+  <tool name="sentiment.analyze" claims="REQ-DISC-034" implementation="sentiment#analyze" rights="read" />
+  <tool name="cards.manage" claims="REQ-DISC-035" implementation="cards#save_card" rights="read,write" />
+  <tool name="twogis.reviews" claims="REQ-DISC-036" implementation="twogis#collect_twogis" rights="read,write" />
+  <tool name="avito.search" claims="REQ-DISC-037" implementation="avito#discover_avito" rights="read,write" />
+  <tool name="alerts.deliver" claims="REQ-DISC-038" implementation="alerts#deliver" rights="read,write" />
+  <tool name="workspace.overview" claims="REQ-DISC-041" implementation="api#overview" rights="read" />
+  <tool name="compare.topics" claims="REQ-DISC-042" implementation="compare#compare_topics" rights="read" />
+  <tool name="reports.generate" claims="REQ-DISC-044" implementation="reports#build_report" rights="read,write" />
+  <tool name="triage.manage" claims="REQ-DISC-045" implementation="triage#set_triage" rights="read,write" />
+  <tool name="sources.catalog" claims="REQ-DISC-047" implementation="sources#configured_package" rights="read" />
+  <tool name="records.manage" claims="REQ-DISC-048" implementation="records#save_record" rights="read,write" />
+  <tool name="browser.profiles" claims="REQ-DISC-049" implementation="browser_profiles#run_with_profile" rights="read,write" />
+  <tool name="browser.controls" claims="REQ-DISC-050" implementation="browser_profiles#main" rights="read,write" />
+  <tool name="rutube.search" claims="REQ-DISC-052" implementation="rutube#discover_rutube" rights="read,write" />
+  <tool name="dzen.search" claims="REQ-DISC-053" implementation="dzen#discover_dzen" rights="read,write" />
+  <tool name="ok.search" claims="REQ-DISC-054" implementation="ok#discover_ok" rights="read,write" />
+  <tool name="pikabu.search" claims="REQ-DISC-055" implementation="pikabu#discover_pikabu" rights="read,write" />
+  <tool name="tenchat.search" claims="REQ-DISC-056" implementation="tenchat#discover_tenchat" rights="read,write" />
+  <tool name="habr.search" claims="REQ-DISC-057" implementation="habr#discover_habr" rights="read,write" />
+  <tool name="otzovik.reviews" claims="REQ-DISC-058" implementation="otzovik#discover_otzovik" rights="read,write" />
+  <tool name="irecommend.reviews" claims="REQ-DISC-059" implementation="irecommend#discover_irecommend" rights="read,write" />
+  <tool name="triage.reply" claims="REQ-DISC-060" implementation="triage#set_reply" rights="read,write" />
+  <tool name="workspace.reviews" claims="REQ-DISC-061" implementation="api#reviews_list" rights="read" />
+  <tool name="reports.schedule" claims="REQ-DISC-062" implementation="reports#run_exports" rights="read,write" />
+</tools>

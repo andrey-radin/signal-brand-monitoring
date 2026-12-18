@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Результаты поиска по запросу «Orbit»</title>
+    <link>https://habr.com/ru/</link>
+    <item>
+      <title>Orbit запустил новую доставку</title>
+      <link>https://habr.com/ru/articles/1001/?utm_source=rss</link>
+      <description><![CDATA[<p>Разбираем Orbit: скорость доставки и качество сервиса.</p>]]></description>
+      <dc:creator>Orbit Author</dc:creator>
+      <pubDate>Mon, 14 Dec 2026 11:00:00 +0300</pubDate>
+    </item>
+    <item>
+      <title>Обзор Orbit: качество и скорость</title>
+      <link>https://habr.com/ru/post/1002/</link>
+      <description><![CDATA[<div>Подробный обзор Orbit.</div>]]></description>
+      <dc:creator>Reviewer</dc:creator>
+      <pubDate>Tue, 15 Dec 2026 09:30:00 +0300</pubDate>
+    </item>
+    <item>
+      <title>Другой бренд без совпадений</title>
+      <link>https://habr.com/ru/articles/1003/</link>
+      <description>Пост с исключением ignore.</description>
+      <dc:creator>Someone</dc:creator>
+      <pubDate>Wed, 16 Dec 2026 10:00:00 +0300</pubDate>
+    </item>
+    <item>
+      <title>Orbit на чужом сайте</title>
+      <link>https://foreign.example/ru/articles/1004/</link>
+      <description>Чужой домен.</description>
+      <pubDate>Thu, 17 Dec 2026 10:00:00 +0300</pubDate>
+    </item>
+    <item>
+      <title>Orbit не статья</title>
+      <link>https://habr.com/ru/news/1005/</link>
+      <description>Раздел вне статей.</description>
+      <pubDate>Thu, 17 Dec 2026 11:00:00 +0300</pubDate>
+    </item>
+  </channel>
+</rss>

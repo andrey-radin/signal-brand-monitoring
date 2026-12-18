@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+.nuxt/
+.output/
+web/dist/
+__pycache__/
+.anchor7/
+backups/
+*.sqlite3*
+.env
+anchor/evidence.jsonl
+anchor/graph.json
+anchor/regression.json
+anchor/review_final.json

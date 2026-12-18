@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='utf-8'?>
+<expectations version="1">
+  <expectation id="EXP-DISC-001" requirement="REQ-DISC-001" kind="proved">
+    <statement>A brand search discovers publishers from matching headlines and a repeat adds zero duplicates</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-002" requirement="REQ-DISC-002" kind="proved">
+    <statement>Discover YouTube channels and distinct video and comment matches, report quota errors</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-003" requirement="REQ-DISC-003" kind="proved">
+    <statement>Separate VK group candidates from matching posts, save a matching comment once with its reply link and deduplicate on replay</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-004" requirement="REQ-DISC-004" kind="proved">
+    <statement>A shared archive returns only the requested platform and brand</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-005" requirement="REQ-DISC-005" kind="proved">
+    <statement>Free search stores public broadcast matches once and ignores private chats</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-006" requirement="REQ-DISC-006" kind="proved">
+    <statement>Aliases share one catalog across four platforms, replay adds zero and platform failures are visible</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-007" requirement="REQ-DISC-007" kind="proved">
+    <statement>Scheduled topics survive restart, skip early checks, filter exclusions, revisit sources and record errors and distinct additions per platform</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-008" requirement="REQ-DISC-008" kind="proved">
+    <statement>A saved topic returns its own linked mentions, searchable excerpts and platform runs without collecting other topics or duplicating results</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-009" requirement="REQ-DISC-009" kind="proved">
+    <statement>A busy topic rejects manual collection and skips scheduled checks without duplicate runs while other topics remain available</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-010" requirement="REQ-DISC-010" kind="proved">
+    <statement>Opted-in checks survive restart, respect the selected interval and stop when disabled while manual collection remains available</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-011" requirement="REQ-DISC-011" kind="proved">
+    <statement>Namespaced RSS finds Yandex body matches after recommendations without fetching pages or counting related links. Topics share cached pages for unchanged feeds within 30 minutes and still see fresh RSS. Direct feeds retain regional links, reject foreign hosts, find aliases once, ignore navigation and exclusions, merge Google copies and preserve RSS matches on page failure</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-012" requirement="REQ-DISC-012" kind="proved">
+    <statement>News monitoring discovers a same-site feed, stores a body match and upgrades a Google link. Reopening the database reuses the feed without duplicate mentions. Invalid, private, foreign and control sources are skipped</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-013" requirement="REQ-DISC-013" kind="proved">
+    <statement>Without RSS a nested index yields a news headline and an article alias once despite a cycle and a broken map. At most four maps are tried. Foreign links, excluded text and navigation are ignored. A repeat adds no duplicates and lastmod is never a publication date</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-014" requirement="REQ-DISC-014" kind="proved">
+    <statement>A separate Dzen archive scan retains a dated story, skips exclusions and foreign URLs, adds nothing on replay and reports a truncated archive</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-015" requirement="REQ-DISC-015" kind="proved">
+    <statement>The catalog shows topic mentions, checked articles, time and failures. Pausing a publisher blocks new direct and Google matches only for this topic, keeps history and allows resuming</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-016" requirement="REQ-DISC-016" kind="proved">
+    <statement>Validated RSS and sitemap sources start with zero mentions, survive reopening and collect only for the selected topic. Invalid and duplicate additions fail and pause stops checks</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-017" requirement="REQ-DISC-017" kind="proved">
+    <statement>The catalog distinguishes scanned, empty, missing RSS, failed, waiting and paused publishers per topic. A positive scan with zero matches counts as scanned and pause takes precedence</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-018" requirement="REQ-DISC-018" kind="proved">
+    <statement>A timeout, connection reset or DNS failure gets at most one retry for Google and direct feeds. Local redirects recover a feed, foreign and looping redirects fail, and after HTTP 429 another topic keeps RSS matches without calling Google until the stored pause expires</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-019" requirement="REQ-DISC-019" kind="proved">
+    <statement>A same-host fallback feed saves a dated body match and is reused without duplicates. Advertised and ordinary feed links take priority, foreign items are ignored, explicit URLs stay exact and discovery tries at most six candidates before sitemap fallback</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-020" requirement="REQ-DISC-020" kind="proved">
+    <statement>Public VK, Telegram, YouTube and Dzen each save a linked alias match once. Exclusions and foreign posts are ignored, replay adds zero and unreadable pages report failure</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-021" requirement="REQ-DISC-021" kind="proved">
+    <statement>The workspace separates visible and hidden mentions with a hidden count. Hiding removes a mention from the default feed and keeps it in the hidden view, restoring returns it, other topics are untouched and non-web URLs are rejected</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-023" requirement="REQ-DISC-023" kind="proved">
+    <statement>A local callback rejects a wrong state, exchanges the code once, stores tokens outside the repository and refreshes an expiring access token while keeping a valid one</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-024" requirement="REQ-DISC-024" kind="proved">
+    <statement>A brand search resolves one organization and each review text is saved once with a dated unique link. A captcha page fails explicitly, replay adds zero and an unrelated organization is ignored</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-025" requirement="REQ-DISC-025" kind="proved">
+    <statement>One topic returns its own bounded-period totals by platform and day, top sources, run health, hidden count, repeats and match coverage. All numerators use the same period, old mentions and another topic are excluded, coverage never exceeds one and a zero window stays empty</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-026" requirement="REQ-DISC-026" kind="proved">
+    <statement>The operator creates and edits a topic with all six supported platforms, aliases, exclusions and interval and pauses or resumes it from the workspace. Existing platform state is kept, removed platforms stop collecting, an empty platform list is rejected and another topic is untouched</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-027" requirement="REQ-DISC-027" kind="proved">
+    <statement>A checked backup preserves mentions and settings, a restore to a new file reproduces them, existing files are protected by default, corrupt backups are rejected and retention removes only recognized successful backups beyond the limit</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-028" requirement="REQ-DISC-028" kind="proved">
+    <statement>A read-only report counts successful, DNS, HTTP 429 and unfinished runs per platform, compares error-free attempts to 95 percent, preserves source data and labels unmeasured precision and coverage explicitly</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-029" requirement="REQ-DISC-029" kind="proved">
+    <statement>Health returns ready for a readable initialized database and running scheduler, and HTTP 503 for a missing database, missing schema or failed scheduler without creating a database or leaking its path</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-030" requirement="REQ-DISC-030" kind="manual">
+    <statement>Browser checks show that analytics refresh and topic changes discard stale responses, old publication dates include the year and distinguish discovery time, all six platforms can be saved, and analytics tables scroll locally without document overflow at 375, 768 and 1440 pixels</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-031" requirement="REQ-DISC-031" kind="proved">
+    <statement>A source ZIP excludes historical review, logs and receipts, includes a valid empty review template, matches its manifest hashes and leaves source review unchanged. An isolated installation initializes the template and passes fresh regression, smoke and automated check with explicit --no-review and zero warnings without importing historical verdicts or claiming acceptance; full strict check still requires fresh verdicts</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-032" requirement="REQ-DISC-032" kind="proved">
+    <statement>A failed first news variant does not prevent a later alias from saving its match; replay adds zero, the original error remains visible and HTTP 429 prevents further network requests while direct feed matches survive</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-033" requirement="REQ-DISC-033" kind="manual">
+    <statement>Browser checks at 375, 768 and 1440 pixels show no document overflow, a single-row scrollable tab strip at 375, the first mention starting above 812 pixels on a 375×812 viewport, focus in the topic settings dialog, hide with undo restoring the mention, an unchanged feed while polling marks new data, analytics switching 7/30/90 days with a by-day chart, and CSV export containing every filtered mention</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-034" requirement="REQ-DISC-034" kind="proved">
+    <statement>Russian mention text is classified as positive, neutral or negative with a bounded score, negation and intensifiers change the result, and product aspects such as price, quality, delivery, staff, assortment and freshness are extracted without treating an empty text as a match</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-035" requirement="REQ-DISC-035" kind="proved">
+    <statement>Company cards are created, edited, filtered and deleted per topic with their platform links and status, duplicate cards with the same address or phone are reported, and CSV export/import round-trips the rows without touching another topic</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-036" requirement="REQ-DISC-036" kind="proved">
+    <statement>A 2GIS organization fixture saves each review once with its dated unique link, replay adds zero, pagination is bounded, an unrelated organization is ignored and a missing API key or blocked response fails explicitly</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-037" requirement="REQ-DISC-037" kind="proved">
+    <statement>An Avito listing fixture saves each matching public listing once with its URL and date, excluded terms are skipped, replay adds zero, a block or captcha fails explicitly and no live request is made without explicit opt-in</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-038" requirement="REQ-DISC-038" kind="proved">
+    <statement>Alert rules for new mentions, keywords, negative mentions and run errors are stored per topic, matching events enter an outbox once, a Telegram delivery is recorded as sent or failed through an injectable transport, and disabled rules or another topic send nothing</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-041" requirement="REQ-DISC-041" kind="proved">
+    <statement>The overview aggregates every topic for the selected period with in-period totals, new and negative mentions, failed and unfinished runs and the last check, ranks projects needing attention first, and never mixes counts between topics</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-042" requirement="REQ-DISC-042" kind="proved">
+    <statement>Topic comparison reports each existing topic with its in-period total, share of voice, platform split and sentiment mix, shares sum to the compared total, old mentions outside the period are excluded, and an empty selection stays empty</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-043" requirement="REQ-DISC-043" kind="manual">
+    <statement>Browser checks show the URL carries topic, section, filters and period after navigation, a reload restores them, back and forward keep the state, and a saved view can be applied and deleted from local storage</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-044" requirement="REQ-DISC-044" kind="proved">
+    <statement>A topic report for HTML or JSON contains period totals, platforms, days, top sources, sentiment, aspects and run health with all user text escaped, is written to a new export file without overwriting an existing one, and stays inside the requested topic and period</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-045" requirement="REQ-DISC-045" kind="proved">
+    <statement>Mentions carry triage status, normalized tags and a note scoped to their topic, another topic or an unknown URL is rejected, and lists filter by status or tag without changing the mention itself</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-046" requirement="REQ-DISC-046" kind="manual">
+    <statement>Browser checks at 375, 768 and 1440 pixels show the sidebar shell with project switcher and section navigation, the overview as the entry screen, one-row section navigation on mobile, and no document overflow</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-047" requirement="REQ-DISC-047" kind="proved">
+    <statement>The source catalog lists Russian social networks, messengers, video, review and local platforms with access modes and connected or planned status, exposes core/reviews/commerce/longtail/global default packages, keeps every package member in the catalog, logs the configured package without planned platforms and rejects unknown keys without exposing mutable catalog copies</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-048" requirement="REQ-DISC-048" kind="proved">
+    <statement>Legacy mention rows survive an idempotent v2 migration with explicit defaults, enriched records preserve native id, kind, author, body, media, metrics, rating, reply, deletion and provenance, repeated saves update without duplication while preserving discovery time, topics stay isolated and invalid kinds, methods or payloads leave the table unchanged</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-049" requirement="REQ-DISC-049" kind="proved">
+    <statement>A dedicated platform profile is created with metadata only and no cookie contents exposed, enrollment marks it ready only after an injected opener succeeds, failed login leaves it needing login, missing, needs-login, expired and blocked profiles refuse to launch, a ready profile runs an action through an injected starter and records its check with cleanup on errors, blocking and clearing require explicit state or confirmation, and unknown or traversal keys are rejected</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-050" requirement="REQ-DISC-050" kind="proved">
+    <statement>The browser profile CLI and API list browser-capable platforms without cookie contents or profile paths, show connector and profile states separately, log in through an injected opener, report unknown platforms and browser launch failures explicitly, require confirmation to clear a profile and preserve it when confirmation is absent</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-051" requirement="REQ-DISC-051" kind="manual">
+    <statement>Browser checks show the Connections section lists browser-capable platforms with category, access and separate connector/profile states, filters by search, state and category, shows a pending login message and reports actions without horizontal document overflow at 375, 768 and 1440 pixels</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-052" requirement="REQ-DISC-052" kind="proved">
+    <statement>Public Rutube video and comment matches are saved once with author, dates, views, likes, native id and public-web provenance, excluded text is skipped, hidden videos and foreign content are ignored, replay adds zero, pagination follows bounded next links, blocked responses fail explicitly with a clear message and the monitor fixture route keeps other platforms unchanged</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-053" requirement="REQ-DISC-053" kind="proved">
+    <statement>Dzen search saves matching articles and videos once with title, author, relative publication time, canonical URL, native id, metrics and provenance, skips excluded text and duplicates, isolates topics, bounds scrolling, reports empty, blocked or invalid results explicitly, uses a ready Dzen browser profile with browser-profile provenance, falls back to a cleaned public browser profile, supports an offline fixture and routes monitor dzen through fixture or error capture</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-054" requirement="REQ-DISC-054" kind="proved">
+    <statement>OK group posts are saved once with group author, date, text, metrics, native id and provenance, excluded text and foreign groups are skipped, replay adds zero, groups and scrolling are bounded, missing groups, captcha and empty pages fail explicitly, an offline fixture works and a ready OK profile is used with browser-profile provenance while the public fallback cleans up its temporary profile</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-055" requirement="REQ-DISC-055" kind="proved">
+    <statement>Pikabu stories are saved once with title, author, date, rating, views, native id, canonical URL and provenance, excluded text and foreign hosts are skipped, replay adds zero, topics stay isolated, scrolling is bounded, blocked, captcha and empty results fail explicitly, a ready Pikabu profile is used with browser-profile provenance, the public fallback cleans up, and monitor routes the fixture and records platform errors</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-056" requirement="REQ-DISC-056" kind="proved">
+    <statement>TenChat publications are saved once with title, author, date, native id, canonical URL and provenance, excluded text and duplicates are skipped, topics stay isolated, scrolling is bounded, collection without a ready profile is refused with an explicit login error, blocked and empty pages fail explicitly, a ready profile runs through run_with_profile, an offline fixture works and monitor routes the fixture and records platform errors</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-057" requirement="REQ-DISC-057" kind="proved">
+    <statement>Habr RSS search saves matching articles once with title, author, date, native id, canonical URL, cleaned excerpt and provenance, skips excluded text, foreign hosts and non-article paths, replay adds zero, topics stay isolated, the live feed uses an encoded query, blocked, invalid or empty feeds fail explicitly, an offline XML fixture works and monitor routes the fixture and records platform errors</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-058" requirement="REQ-DISC-058" kind="proved">
+    <statement>Otzovik reviews are saved once with product, author, rating, date, title, body, native id, canonical URL and provenance, excluded text and foreign hosts are skipped, replay adds zero, topics stay isolated, products and reviews are bounded, blocked and empty pages fail explicitly, an offline fixture works, a ready profile runs collection and the public fallback cleans up</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-059" requirement="REQ-DISC-059" kind="proved">
+    <statement>IRecommend review teasers are saved once with product, author, rating, date, title, body, native id, canonical URL and provenance, excluded text and duplicates are skipped, topics stay isolated, products and reviews are bounded, blocked and empty pages fail explicitly, an offline fixture works, a ready profile runs collection and the public fallback cleans up</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-060" requirement="REQ-DISC-060" kind="proved">
+    <statement>A reply draft is saved on one mention of its topic with a timestamp, reads back by URL, can be cleared, is limited to 2000 characters, rejects unknown mentions and other topics, and leaves triage status, tags and note unchanged</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-061" requirement="REQ-DISC-061" kind="proved">
+    <statement>The reviews endpoint returns only review-like mentions of the requested topic with source, platform, author, rating, body, provenance, reply draft and triage, filters by platform and normalized text, paginates deterministically, exposes the reply endpoint for its own topic only and rejects other topics with 404</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+  <expectation id="EXP-DISC-062" requirement="REQ-DISC-062" kind="proved">
+    <statement>Export jobs are stored per topic with period, format, directory and interval, invalid settings and unknown topics are rejected, due jobs write a new report file and advance their deadline, early calls do nothing, failures are counted and rescheduled, and jobs can be listed and removed</statement>
+    <evidence kind="log" min_records="1" relation="gte" />
+  </expectation>
+</expectations>

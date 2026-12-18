@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "href": "/content/orbit-review-1",
+      "product": "/content/pitstsa-orbit",
+      "product_name": "Пицца Orbit",
+      "author": "Sergey",
+      "title": "Orbit вкусная",
+      "teaser": "Orbit отличная пицца",
+      "text": "Sergey\n04.01.2024\n4\n+4 фото\nOrbit вкусная\nOrbit отличная пицца"
+    },
+    {
+      "href": "/content/orbit-review-2",
+      "product": "/content/pitstsa-orbit",
+      "product_name": "Пицца Orbit",
+      "author": "Happy",
+      "title": "Обзор Orbit",
+      "teaser": "Качество Orbit",
+      "text": "Happy\n13.09.2024\n3\nОбзор Orbit\nКачество Orbit"
+    },
+    {
+      "href": "/content/other-3",
+      "product": "/content/other-product",
+      "product_name": "Другой товар",
+      "author": "Someone",
+      "title": "Другой бренд",
+      "teaser": "Без совпадений",
+      "text": "Someone\n01.01.2024\n5\nДругой бренд\nБез совпадений"
+    }
+  ]
+}

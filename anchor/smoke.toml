@@ -1,0 +1,99 @@
+# End-to-end smoke plan. Each step emits one evidence record.
+[[step]]
+name = "workspace"
+transport = "exec"
+tool = "workspace.read"
+expectation = "EXP-DISC-008"
+event = "workspace.loaded"
+command = ["uv", "run", "--no-project", "--python", ".venv", "python", "-c", '''
+import tempfile, src.api as api
+from fastapi.testclient import TestClient
+with tempfile.TemporaryDirectory() as folder:
+    api.DATABASE = folder + '/topics.db'
+    with TestClient(api.app) as client:
+        client.post('/api/topics', json={'name':'Orbit'}).raise_for_status()
+        print(client.get('/api/workspace?brand=Orbit').raise_for_status().text)
+''']
+expect_exit = 0
+expect_log = ['"mentions":[]', '"total":0']
+
+[[step]]
+name = "schedule"
+transport = "exec"
+tool = "schedule.run"
+expectation = "EXP-DISC-007"
+event = "schedule.completed"
+command = ["python", "-c", "import tempfile,subprocess,sys; d=tempfile.TemporaryDirectory(); cmd=[sys.executable,'-m','src.schedule','--db',d.name+'/topics.db']; subprocess.run(cmd+['save','Orbit'],check=True); subprocess.run(cmd+['run','--fixtures','tests'],check=True); subprocess.run(cmd+['run','--fixtures','tests'],check=True); d.cleanup()"]
+expect_exit = 0
+expect_log = ["checked=4 new_mentions=7 failed=0", "checked=0 new_mentions=0 failed=0"]
+
+[[step]]
+name = "monitor"
+transport = "exec"
+tool = "monitor.search"
+expectation = "EXP-DISC-006"
+event = "monitor.completed"
+command = ["python", "-m", "src.monitor", "Orbit Brand", "--alias", "Orbit", "--fixtures", "tests", "--db", ":memory:"]
+expect_exit = 0
+expect_log = ["new_mentions=7 failed_platforms=0", "vk sources=2 mentions=2"]
+
+[[step]]
+name = "telegram"
+transport = "exec"
+tool = "telegram.search"
+expectation = "EXP-DISC-005"
+event = "telegram.completed"
+command = ["python", "-m", "src.telegram", "Orbit", "--fixture", "tests/telegram.json", "--db", ":memory:"]
+expect_exit = 0
+expect_log = ["new_sources=1 new_mentions=1", "example_channel/1"]
+
+[[step]]
+name = "vk"
+transport = "exec"
+tool = "vk.search"
+expectation = "EXP-DISC-003"
+event = "vk.completed"
+command = ["python", "-m", "src.vk", "Orbit", "--fixture", "tests/vk.json", "--db", ":memory:"]
+expect_exit = 0
+expect_log = ["new_sources=2 new_mentions=2", "wall-17_8", "club21"]
+
+[[step]]
+name = "discover"
+transport = "exec"
+tool = "brand.search"
+expectation = "EXP-DISC-001"
+event = "discovery.completed"
+command = ["python", "-m", "src.discovery", "Orbit", "--feed", "tests/news.xml", "--db", ":memory:"]
+expect_exit = 0
+expect_log = ["new_sources=1 new_mentions=2", "press.example"]
+
+[[step]]
+name = "youtube"
+transport = "exec"
+tool = "youtube.search"
+expectation = "EXP-DISC-002"
+event = "youtube.completed"
+command = ["python", "-m", "src.youtube", "Orbit", "--fixture", "tests/youtube.json", "--db", ":memory:"]
+expect_exit = 0
+expect_log = ["channels=2 videos=1 comments=1 disabled=1", "video2&lc=c2"]
+#
+# [smoke]
+# transport = "exec"   # exec | mcp
+# timeout = 60
+#
+# [[step]]
+# name = "login"
+# transport = "exec"
+# tool = "auth.login"
+# expectation = "EXP-AUTH-001"
+# command = ["python", "-m", "demo.login"]
+# expect_exit = 0
+# expect_log = ["auth.login.ok"]
+#
+# [[step]]
+# name = "login-over-mcp"
+# transport = "mcp"
+# tool = "auth.login"
+# expectation = "EXP-AUTH-001"
+# server = ["python", "scripts/mcp_server.py"]
+# args = { user = "alice", password = "secret" }

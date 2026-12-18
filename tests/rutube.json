@@ -1,0 +1,67 @@
+{
+  "videos": [
+    {
+      "id": "orbitvideo01",
+      "title": "Orbit — обзор доставки",
+      "description": "Разбираем Orbit: качество, скорость и цены.",
+      "publication_ts": "2026-12-10T09:00:00",
+      "created_ts": "2026-12-10T08:00:00",
+      "hits": 1234,
+      "duration": 185,
+      "is_hidden": false,
+      "is_deleted": false,
+      "is_live": false,
+      "video_url": "https://rutube.ru/video/orbitvideo01/",
+      "author": {
+        "id": 100,
+        "name": "Orbit Channel",
+        "site_url": "https://rutube.ru/video/person/100/"
+      }
+    },
+    {
+      "id": "foreignvideo02",
+      "title": "Пицца без бренда",
+      "description": "Просто рецепт.",
+      "publication_ts": "2026-12-11T09:00:00",
+      "hits": 20,
+      "duration": 60,
+      "is_hidden": false,
+      "is_deleted": false,
+      "author": {"id": 200, "name": "Кухня", "site_url": "https://rutube.ru/video/person/200/"}
+    },
+    {
+      "id": "hiddenvideo03",
+      "title": "Orbit скрытое видео",
+      "description": "Скрытая запись.",
+      "publication_ts": "2026-12-12T09:00:00",
+      "hits": 999,
+      "is_hidden": true,
+      "author": {"id": 100, "name": "Orbit Channel", "site_url": "https://rutube.ru/video/person/100/"}
+    }
+  ],
+  "comments": {
+    "orbitvideo01": [
+      {
+        "id": "orbitcomment01",
+        "text": "Orbit отлично доставил заказ, рекомендую!",
+        "created_ts": "2026-12-11T10:30:00",
+        "parent_id": null,
+        "replies_number": 1,
+        "likes_number": 7,
+        "dislikes_number": 0,
+        "user": {"id": 55, "name": "Анна", "site_url": "https://rutube.ru/video/person/55/"}
+      },
+      {
+        "id": "foreigncomment02",
+        "text": "Просто комментарий о погоде",
+        "created_ts": "2026-12-11T11:30:00",
+        "parent_id": null,
+        "replies_number": 0,
+        "likes_number": 1,
+        "dislikes_number": 0,
+        "user": {"id": 56, "name": "Борис", "site_url": "https://rutube.ru/video/person/56/"}
+      }
+    ],
+    "foreignvideo02": []
+  }
+}

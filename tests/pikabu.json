@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "href": "/story/orbit_novaya_dostavka_1001",
+      "title": "Orbit запустил новую доставку",
+      "text": "12\nOrbit Official\nOrbit запустил новую доставку\n2 часа назад\n1.2K\n\nПодробности о доставке Orbit."
+    },
+    {
+      "href": "/story/obzor_orbit_1002",
+      "title": "Обзор Orbit: качество и скорость",
+      "text": "5\nПользователь\nОбзор Orbit: качество и скорость\nвчера\n890\n\nРазбор качества Orbit."
+    },
+    {
+      "href": "/story/foreign_1003",
+      "title": "Другой бренд",
+      "text": "3\nКто-то\nДругой бренд\n1 день назад\n10\n\nБез совпадений."
+    },
+    {
+      "href": "https://foreign.example/story/fake_1004",
+      "title": "Orbit на чужом сайте",
+      "text": "3\nКто-то\nOrbit на чужом сайте\n1 день назад\n10\n\nЧужой домен."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "newsfeed.search": {"response":{"items":[
+    {"owner_id":-17,"id":8,"text":"Отзывы об Orbit","date":1700000000},
+    {"owner_id":-12,"id":1,"text":"Orbital"}
+  ],"groups":[{"id":17,"name":"Отзывы","is_closed":0}]}},
+  "wall.search":{"response":{"items":[],"groups":[]}},
+  "wall.getComments":{"response":{"count":2,"items":[
+    {"id":41,"from_id":5,"text":"Мой Orbit работает","date":1700000100},
+    {"id":42,"from_id":6,"text":"Другой бренд","date":1700000200}
+  ]}},
+  "groups.search":{"response":{"count":3,"items":[
+    {"id":17,"name":"Отзывы","is_closed":0},
+    {"id":21,"name":"Orbit новости","is_closed":0},
+    {"id":23,"name":"Orbit клуб","is_closed":1}
+  ]}}
+}

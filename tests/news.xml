@@ -1,0 +1,5 @@
+<rss version="2.0"><channel>
+  <item><title>ORBIT выходит на рынок - Газета</title><link>https://example.org/a</link><source url="https://press.example">Газета</source></item>
+  <item><title>Orbit меняет цены</title><link>https://example.org/b</link><source url="https://press.example/">Газета</source></item>
+  <item><title>Orbital news - Orbit</title><link>https://example.org/c</link><source url="https://other.example">Orbit</source></item>
+</channel></rss>

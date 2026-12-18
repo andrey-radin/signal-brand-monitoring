@@ -1,0 +1,10 @@
+target-version = "py313"
+line-length = 120
+exclude = [".venv", "web", ".anchor7", "anchor", "docs", "__pycache__"]
+
+[lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[lint.per-file-ignores]
+"tests/*.py" = ["E402"]
