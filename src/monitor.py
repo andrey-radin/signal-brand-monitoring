@@ -168,6 +168,10 @@ def monitor(db: sqlite3.Connection, brand: str, queries: list[str], platforms: l
 
 
 def _main() -> None:
+    try:
+        sys.stdout.reconfigure(errors='replace')
+    except (AttributeError, OSError):
+        pass
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('brand')
     parser.add_argument('--alias', action='append', default=[])

@@ -11,7 +11,6 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $separator = [IO.Path]::DirectorySeparatorChar
-$rootPrefix = $root.TrimEnd('\', '/') + $separator
 $output = if ([IO.Path]::IsPathRooted($OutputDirectory)) {
     [IO.Path]::GetFullPath($OutputDirectory)
 } else { [IO.Path]::GetFullPath((Join-Path $root $OutputDirectory)) }
@@ -58,29 +57,31 @@ while (-not (Test-Path -LiteralPath $ancestor)) { $ancestor = [IO.Directory]::Ge
 Assert-NoReparse $ancestor
 
 $files = [Collections.Generic.List[string]]::new()
-function Add-Input([string]$Path) {
+function Add-Input([string]$Path, [string]$Relative) {
     Assert-NoReparse $Path
-    $relative = $Path.Substring($rootPrefix.Length).Replace('\', '/')
-    if ($relative -match $blocked -or $relative -in $historicalState) { return }
-    if ($extensions -contains [IO.Path]::GetExtension($Path).ToLowerInvariant() -or $rootFiles -contains $relative) {
-        $files.Add($relative)
+    $Relative = $Relative.Replace('\', '/')
+    if ($Relative -match $blocked -or $Relative -in $historicalState) { return }
+    if ($extensions -contains [IO.Path]::GetExtension($Path).ToLowerInvariant() -or $rootFiles -contains $Relative) {
+        $files.Add($Relative)
     }
 }
-function Add-Tree([string]$Path) {
+function Add-Tree([string]$Path, [string]$Relative) {
     Assert-NoReparse $Path
     foreach ($item in Get-ChildItem -Force -LiteralPath $Path) {
-        $relative = $item.FullName.Substring($rootPrefix.Length).Replace('\', '/')
-        if ($relative -match $blocked) { continue }
-        if ($item.PSIsContainer) { Add-Tree $item.FullName } else { Add-Input $item.FullName }
+        # Relative names are built from the walk itself: short 8.3 root paths
+        # (for example RUNNER~1) never collide with long child paths.
+        $child = if ($Relative) { "$Relative/$($item.Name)" } else { $item.Name }
+        if ($child -match $blocked) { continue }
+        if ($item.PSIsContainer) { Add-Tree $item.FullName $child } else { Add-Input $item.FullName $child }
     }
 }
 foreach ($relative in ($rootFiles + $webFiles)) {
     $path = Join-Path $root $relative
-    if (Test-Path -LiteralPath $path -PathType Leaf) { Add-Input $path }
+    if (Test-Path -LiteralPath $path -PathType Leaf) { Add-Input $path $relative }
 }
 foreach ($tree in $trees) {
     $path = Join-Path $root $tree
-    if (Test-Path -LiteralPath $path -PathType Container) { Add-Tree $path }
+    if (Test-Path -LiteralPath $path -PathType Container) { Add-Tree $path $tree }
 }
 $selected = @($files | Sort-Object -Unique)
 foreach ($required in @('src/api.py', 'web/package-lock.json', 'anchor.toml', 'anchor/tests.toml', 'anchor/review-template.xml', 'scripts/New-Release.ps1')) {

@@ -12,10 +12,11 @@ import argparse
 import json
 import logging
 import sqlite3
-from time import sleep, time
+import sys
 from contextlib import closing
 from hashlib import sha256
 from pathlib import Path
+from time import sleep, time
 
 from src.discovery import _normalize, _query, _schema
 from src.monitor import CONNECTORS, PLATFORMS, _variants, monitor
@@ -173,6 +174,10 @@ def _run_topic(db: sqlite3.Connection, key: str, fixtures: Path | None = None, *
 
 
 def _main() -> None:
+    try:
+        sys.stdout.reconfigure(errors='replace')
+    except (AttributeError, OSError):
+        pass
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', default='discovery.sqlite3')
     commands = parser.add_subparsers(dest='action', required=True)
