@@ -38,6 +38,7 @@ let topicGeneration = 0
 let undoTimer: ReturnType<typeof setTimeout>
 type View = 'overview' | 'feed' | 'reviews' | 'publishers' | 'history' | 'analytics' | 'cards' | 'alerts' | 'compare' | 'connections'
 const view = ref<View>('overview')
+const VIEWS: View[] = ['overview', 'feed', 'reviews', 'publishers', 'history', 'analytics', 'cards', 'alerts', 'compare', 'connections']
 const stats = ref<Analytics>()
 const statsLoading = ref(false)
 const statsError = ref('')
@@ -58,7 +59,7 @@ showHidden.value = urlParams.get('hidden') === '1'
 page.value = Math.max(0, Number(urlParams.get('page') || 0) || 0)
 if ([7, 30, 90].includes(Number(urlParams.get('days')))) statsDays.value = Number(urlParams.get('days'))
 const wantedView = urlParams.get('view')
-if (['overview', 'feed', 'reviews', 'publishers', 'history', 'analytics', 'cards', 'alerts', 'compare', 'connections'].includes(wantedView || '')) view.value = wantedView as View
+if (VIEWS.includes(wantedView as View)) view.value = wantedView as View
 const sectionTitles: Record<View, string> = { overview: 'Сводка', compare: 'Сравнение', feed: 'Упоминания', reviews: 'Отзывы', analytics: 'Аналитика', publishers: 'Источники', history: 'История сбора', cards: 'Карточки', alerts: 'Оповещения', connections: 'Подключения' }
 const topTitle = computed(() => sectionTitles[view.value])
 let restoring = false
@@ -114,7 +115,7 @@ async function applyUrl() {
   }
   resetStats()
   const nextView = params.get('view')
-  view.value = ['overview', 'feed', 'publishers', 'history', 'analytics', 'cards', 'alerts', 'compare', 'connections'].includes(nextView || '') ? nextView as View : 'overview'
+  view.value = VIEWS.includes(nextView as View) ? nextView as View : 'overview'
   undo.value = null
   await nextTick()
   restoring = false
@@ -130,7 +131,14 @@ try {
 } catch { savedViews.value = [] }
 const viewName = ref('')
 const activeView = ref('')
-function persistViews() { try { localStorage.setItem('signal.views.v1', JSON.stringify(savedViews.value)) } catch { /* private mode */ } }
+let applyingView = false
+function persistViews() {
+  try {
+    localStorage.setItem('signal.views.v1', JSON.stringify(savedViews.value))
+  } catch {
+    actionError.value = 'Не удалось сохранить вид в браузере.'
+  }
+}
 function snapshotView(name: string): SavedView {
   return { name, topic: brand.value, view: view.value, comparison: comparison.value ? [...comparison.value] : undefined, platform: platform.value, source: source.value,
     domain: domain.value, q: search.value, sentiment: sentiment.value, status: triageStatus.value, tag: triageTag.value, hidden: showHidden.value, page: page.value, days: statsDays.value }
@@ -138,6 +146,8 @@ function snapshotView(name: string): SavedView {
 function saveView() {
   const name = viewName.value.trim()
   if (!name) return
+  if (savedViews.value.some(item => item.name === name) &&
+      !confirm(`Вид «${name}» уже сохранён. Заменить его?`)) return
   savedViews.value = [...savedViews.value.filter(item => item.name !== name), snapshotView(name)]
   activeView.value = name
   viewName.value = ''
@@ -150,6 +160,7 @@ async function applyView(name: string) {
     actionError.value = 'Проект сохранённого вида больше не существует.'
     return
   }
+  applyingView = true
   restoring = true
   topicGeneration++
   ++request
@@ -172,16 +183,21 @@ async function applyView(name: string) {
   undo.value = null
   await nextTick()
   restoring = false
+  applyingView = false
   syncUrl()
   void load()
   if (saved.view === 'analytics') void loadStats()
 }
 function deleteView() {
   if (!activeView.value) return
+  if (!confirm(`Удалить сохранённый вид «${activeView.value}»?`)) return
   savedViews.value = savedViews.value.filter(item => item.name !== activeView.value)
   activeView.value = ''
   persistViews()
 }
+watch([brand, view, platform, source, domain, search, sentiment, triageStatus, triageTag, showHidden], () => {
+  if (!applyingView && activeView.value) activeView.value = ''
+})
 const catalogVersion = ref(0)
 const workspaceVersion = ref(0)
 function showPublisher(host: string) {
@@ -706,7 +722,7 @@ onUnmounted(() => {
         </section>
         <Overview v-else-if="view==='overview'" :days="statsDays" :version="workspaceVersion" @open="select" />
         <Compare v-else-if="view==='compare' && current" :days="statsDays" :topics="topics" :brand="brand" :version="workspaceVersion" :selected="comparison" @selection="setComparison" @open="select" />
-        <Connections v-else-if="view==='connections'" />
+        <Connections v-else-if="view==='connections'" :version="workspaceVersion" />
         <section v-else-if="current" class="content">
         <p v-if="collectError" role="alert" class="bad">{{ collectError }}</p>
         <div v-if="collecting" class="progress">
@@ -733,9 +749,9 @@ onUnmounted(() => {
         </details>
         <p v-if="stale" class="stale"><span role="status">Появились новые данные.</span> <button class="link" @click="reloadWorkspace">Обновить</button></p>
         <PublisherList v-if="view==='publishers'" :key="brand" :brand="brand" :version="catalogVersion" @open="showPublisher" />
-        <Cards v-else-if="view==='cards'" :key="brand" :brand="brand" />
+        <Cards v-else-if="view==='cards'" :key="brand" :brand="brand" :version="workspaceVersion" />
 <Reviews v-else-if="view==='reviews' && current" :key="brand" :brand="brand" :version="workspaceVersion" />
-        <Alerts v-else-if="view==='alerts'" :key="brand" :brand="brand" />
+        <Alerts v-else-if="view==='alerts'" :key="brand" :brand="brand" :version="workspaceVersion" />
         <template v-else-if="view==='analytics'">
           <p v-if="statsLoading" role="status">Считаем аналитику…</p>
           <div v-if="statsError" class="bar bad"><span role="alert">{{ statsError }}</span><button class="link" @click="loadStats">Повторить</button></div>

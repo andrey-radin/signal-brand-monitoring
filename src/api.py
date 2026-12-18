@@ -37,6 +37,8 @@
 #              accepts="reviews_list, Review, Reviews, ReplyInput, triage_reply" proof="log" logs="reviews.loaded">EXP-DISC-061 The reviews endpoint lists only review-like mentions of one topic with source, platform, author, rating, body, provenance, reply draft and triage, filters by platform and text, paginates deterministically and exposes no other topic</invariant>
 #   <invariant id="INV-DISC-070" requirement="REQ-DISC-066" checks="EXP-DISC-066"
 #              accepts="workspace, reviews_list, triage_reply" proof="manual">EXP-DISC-066 The workspace shows a retryable first-load error, paginates reviews, autosaves reply drafts with an unload guard, exposes day-chart values, avoids duplicate source/platform badges and keeps 44px touch controls on narrow screens</invariant>
+#   <invariant id="INV-DISC-071" requirement="REQ-DISC-067" checks="EXP-DISC-067"
+#              accepts="workspace" proof="manual">EXP-DISC-067 Back and forward keep the Reviews view, saved views reset on manual filter changes and require confirmation to overwrite or delete, the global refresh reloads Cards, Alerts and Connections, the reviews filter grid is consistent and counts use Russian plurals</invariant>
 # </anchor7>
 """Локальное рабочее место мониторинга."""
 

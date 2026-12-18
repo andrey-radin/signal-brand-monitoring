@@ -4,7 +4,7 @@ import { Pencil, Plus, Send, Trash2, X } from '@lucide/vue'
 type Kind = 'new_mention' | 'keyword' | 'negative' | 'run_error'
 type Rule = { id: number; brand: string; kind: Kind; value: string; channel: 'telegram'; destination: string; enabled: boolean; created: number }
 
-const props = defineProps<{ brand: string }>()
+const props = defineProps<{ brand: string; version?: number }>()
 const rules = ref<Rule[]>([])
 const loaded = ref(false)
 const readError = ref('')
@@ -29,7 +29,7 @@ async function load() {
     loaded.value = true
   } catch { readError.value = 'Не удалось загрузить правила оповещений.' }
 }
-watch(() => props.brand, load, { immediate: true })
+watch([() => props.brand, () => props.version], load, { immediate: true })
 function openNew() {
   editing.value = null
   form.value = blank()
@@ -102,7 +102,7 @@ async function deliver() {
     <p v-if="readError" role="alert" class="bad">{{ readError }}</p>
     <p v-else-if="!loaded" role="status">Загружаем правила…</p>
     <template v-else>
-      <div class="bar summary"><span role="status">{{ rules.length }} правил</span></div>
+      <div class="bar summary"><span role="status">{{ rules.length }} {{ plural(rules.length, 'правило', 'правила', 'правил') }}</span></div>
       <p v-if="!rules.length">Правил нет. Добавьте оповещение о новых или негативных упоминаниях.</p>
       <article v-for="rule in rules" :key="rule.id" class="rule-row">
         <div class="meta"><b>{{ kinds[rule.kind] }}</b><span v-if="rule.value">{{ rule.value }}</span><span>{{ rule.destination }}</span><span :class="rule.enabled ? 'enabled' : 'disabled'">{{ rule.enabled ? 'Включено' : 'Выключено' }}</span>

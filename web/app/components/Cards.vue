@@ -9,7 +9,7 @@ type Card = {
 }
 type Duplicate = { left: Card; right: Card; reason: string }
 
-const props = defineProps<{ brand: string }>()
+const props = defineProps<{ brand: string; version?: number }>()
 const rows = ref<Card[]>([])
 const duplicates = ref<Duplicate[]>([])
 const query = ref('')
@@ -40,7 +40,7 @@ async function load() {
     readError.value = 'Не удалось загрузить карточки. Повторите попытку.'
   }
 }
-watch([() => props.brand, query, status], load, { immediate: true })
+watch([() => props.brand, () => props.version, query, status], load, { immediate: true })
 function openNew() {
   editing.value = null
   form.value = blank()
@@ -147,7 +147,7 @@ async function importCsv(event: Event) {
     <p v-if="readError" role="alert" class="bad">{{ readError }}</p>
     <p v-else-if="!loaded" role="status">Загружаем карточки…</p>
     <template v-else>
-      <div class="bar summary"><span role="status">{{ rows.length }} карточек</span></div>
+      <div class="bar summary"><span role="status">{{ rows.length }} {{ plural(rows.length, 'карточка', 'карточки', 'карточек') }}</span></div>
       <p v-if="!rows.length">Карточек нет. Добавьте филиал, магазин или площадку.</p>
       <article v-for="card in rows" :key="card.id" class="card-row">
         <div class="meta"><b>{{ card.name }}</b><span v-if="card.platform">{{ card.platform }}</span><span :class="'status-' + card.status">{{ card.status === 'active' ? 'Активна' : card.status === 'paused' ? 'На паузе' : 'Дубль' }}</span>

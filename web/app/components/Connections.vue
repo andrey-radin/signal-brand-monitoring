@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { LogIn, RefreshCw, Trash2 } from '@lucide/vue'
 
+const props = defineProps<{ version?: number }>()
+
 type ProfileState = 'missing' | 'needs_login' | 'ready' | 'expired' | 'blocked'
 type ProfileInfo = {
   platform: string; state: ProfileState; message: string
@@ -64,6 +66,7 @@ async function load() {
   }
 }
 onMounted(load)
+watch(() => props.version, load)
 function detailOf(event: unknown, fallback: string) {
   const detail = (event as { data?: { detail?: unknown } }).data?.detail
   return typeof detail === 'string' && detail ? detail : fallback

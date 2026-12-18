@@ -252,4 +252,8 @@
     <statement>Browser checks at 375, 768 and 1440 pixels show a retryable feed error instead of endless loading, reviews loaded beyond 30 records, reply drafts saved automatically with a pending state and an unload guard, day-chart values readable without hover, no duplicate source/platform badge, and touch controls at least 44 pixels tall on narrow screens</statement>
     <evidence kind="manual" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-067" requirement="REQ-DISC-067" kind="manual">
+    <statement>Browser checks show back and forward restore the Reviews and Mentions sections, a manual filter change clears the active saved view, overwriting and deleting a saved view require confirmation, the global refresh requests Cards, Alerts and Connections again, the reviews filter grid has no phantom icon padding and counts use correct Russian plural forms</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

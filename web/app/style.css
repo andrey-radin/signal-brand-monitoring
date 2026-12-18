@@ -336,3 +336,13 @@ tbody tr:hover { background:#f8fafb }
   button:not(.link), select, input:not([type="checkbox"]):not([type="radio"]), textarea { min-height:44px }
   .bar.reply button { flex:1 1 100% }
 }
+
+.review-filters { grid-template-columns:minmax(160px,220px) minmax(220px,1fr) auto; align-items:center }
+.review-filters input { padding-left:10px }
+@media(max-width:900px) {
+  .review-filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .review-filters input { grid-column:1/-1 }
+}
+@media(max-width:540px) {
+  .review-filters { grid-template-columns:1fr }
+}

@@ -76,13 +76,13 @@ function shortDate(value: string | null) {
 
 <template>
   <section class="reviews">
-    <div class="bar filters">
+    <div class="bar filters review-filters">
       <select v-model="platform" aria-label="Площадка отзывов">
         <option value="">Все площадки</option>
         <option v-for="(label, key) in labels" :key="key" :value="key">{{ label }}</option>
       </select>
       <input v-model.trim="query" maxlength="200" type="search" placeholder="Поиск по отзыву или автору" aria-label="Поиск отзывов">
-      <span class="end">{{ total }} отзывов</span>
+      <span class="end">{{ total }} {{ plural(total, 'отзыв', 'отзыва', 'отзывов') }}</span>
     </div>
     <p v-if="readError" role="alert" class="bad">{{ readError }} <button class="link" @click="load()">Повторить</button></p>
     <p v-else-if="loading && !rows.length" role="status">Загружаем отзывы…</p>

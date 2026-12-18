@@ -316,5 +316,10 @@
       <text>The workspace shows a retryable error instead of an endless loading state when the first feed load fails, paginates reviews beyond the first page, autosaves reply drafts with a pending state and warns before leaving with unsaved drafts, exposes day-chart values without hovering, avoids duplicate source and platform badges, and keeps touch controls at least 44 pixels tall on narrow screens.</text>
       <source>user-comment:2026-12-18 UX audit fixes</source>
     </code>
+    <code id="REQ-DISC-067" type="req" status="accepted">
+      <title>Workspace UI state consistency</title>
+      <text>The workspace preserves the Reviews section through browser back and forward, resets the active saved view after manual filter or project changes, requires confirmation before overwriting or deleting a saved view, refreshes Cards, Alerts and Connections from the global refresh action, uses a consistent reviews filter grid and Russian plural forms for counts.</text>
+      <source>user-comment:2026-12-18 UX audit P2</source>
+    </code>
   </codes>
 </registry>
