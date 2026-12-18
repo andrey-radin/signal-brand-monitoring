@@ -51,7 +51,9 @@ class ReleaseTest(unittest.TestCase):
             with evidence('EXP-DISC-031', anchor='scripts/verify_release.py#verify_release',
                           proof={'event': 'release.verified', 'historical_state_excluded': True,
                                  'empty_template': True, 'source_review_unchanged': True}):
-                subprocess.run(command, cwd=root, check=True, capture_output=True)
+                completed = subprocess.run(command, cwd=root, capture_output=True, text=True)
+                if completed.returncode != 0:
+                    self.fail(f'New-Release.ps1 failed: {completed.stderr}{completed.stdout}')
                 bundle = root / '.anchor7/releases/fixture'
                 manifest = json.loads((bundle / 'fixture.manifest.json').read_text(encoding='utf-8'))
                 self.assertTrue(verify_release(bundle / 'fixture.manifest.json')['empty_template'])

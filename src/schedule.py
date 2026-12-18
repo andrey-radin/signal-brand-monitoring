@@ -134,6 +134,15 @@ def run_due(db: sqlite3.Connection, fixtures: Path | None = None, *,
     return checked, total, failed
 
 
+def _print(text: str) -> None:
+    """Печать в консоль с заменой символов, недоступных в её кодировке."""
+    try:
+        print(text, flush=True)
+    except UnicodeEncodeError:
+        encoding = sys.stdout.encoding or 'ascii'
+        print(text.encode(encoding, 'replace').decode(encoding), flush=True)
+
+
 def _run_topic(db: sqlite3.Connection, key: str, fixtures: Path | None = None, *,
                manual: bool = False, embedded: bool = False) -> tuple[int, int, int]:
     """Вызывается под блокировкой темы. Ручной запуск игнорирует срок проверки."""
@@ -169,7 +178,7 @@ def _run_topic(db: sqlite3.Connection, key: str, fixtures: Path | None = None, *
         checked += 1
         total += added
         failed += int(bool(error))
-        print(f'{name} {platform} revisit={source or "-"} new_mentions={added} {error or "ok"}', flush=True)
+        _print(f'{name} {platform} revisit={source or "-"} new_mentions={added} {error or "ok"}')
     return checked, total, failed
 
 
