@@ -797,7 +797,7 @@ onUnmounted(() => {
           <small v-if="runningPlatforms">Площадки: {{ runningPlatforms }}</small>
           <small class="end">Сбор идёт на сервере и продолжится, если закрыть вкладку.</small>
         </div>
-        <details class="schedule-settings" :open="wide">
+        <details class="schedule-settings">
         <summary>Расписание · {{ scheduleStatus }}</summary>
         <form class="schedule bar" @submit.prevent="schedule(true)">
           <div class="schedule-info">
@@ -823,7 +823,6 @@ onUnmounted(() => {
           <template v-if="stats && stats.brand === brand">
             <div class="analytics-tools">
               <p class="analytics-context">{{ current.name }} · Обнаружено за последние {{ stats.days }} дней, включая скрытые упоминания. Период считается по дате обнаружения, а не публикации.</p>
-              <label class="period">Период<select v-model.number="statsDays" aria-label="Период аналитики"><option :value="7">7 дней</option><option :value="30">30 дней</option><option :value="90">90 дней</option></select></label>
               <div class="bar report-actions">
                 <button class="outline" @click="downloadReport('html')"><Download />Отчёт HTML</button>
                 <button class="outline" @click="downloadReport('json')"><Download />Отчёт JSON</button>

@@ -180,13 +180,13 @@ async function importCsv(event: Event) {
 
 <style scoped>
 .intro { justify-content:space-between; flex-wrap:wrap; margin-bottom:16px }
-.intro h2 { font-size:18px; color:var(--ink); text-transform:none; letter-spacing:-.02em; margin:0 }
+.intro h2 { margin:0 }
 .intro .actions { flex-wrap:wrap }
 .upload { display:inline-flex; align-items:center; gap:8px; padding:10px 13px; border-radius:9px; font-weight:700; font-size:14px; cursor:pointer }
 .upload input { position:absolute; width:1px; height:1px; opacity:0 }
 .card-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0 0 20px; padding:16px; border:1px solid var(--line); border-radius:12px }
-.card-form label { display:grid; gap:5px; font-size:13px; font-weight:650; color:var(--muted) }
-.card-form input,.card-form select { color:var(--ink); font-weight:500 }
+.card-form label { display:grid; gap:5px; font-size:13px; font-weight:600; color:var(--muted) }
+.card-form input,.card-form select { color:var(--ink); font-weight:400 }
 .card-form .wide,.card-form button { grid-column:1/-1 }
 .duplicates { display:grid; gap:4px; margin:0 0 16px; padding:12px 14px; border-radius:10px; background:#fff8e8; border:1px solid #ecd9a8; font-size:13px }
 .duplicates b { color:#7a5200 }

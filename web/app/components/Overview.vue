@@ -53,7 +53,7 @@ const date = (value: number | null) => value
     <div v-else-if="failed" class="bar bad"><span role="alert">Не удалось загрузить сводку.</span><button class="link" @click="load">Повторить</button></div>
     <template v-else-if="data">
       <p class="context">Все проекты · последние {{ data.days }} дней по дате обнаружения. Сначала — ошибки и незавершённые проверки, затем негатив и новые упоминания.</p>
-      <div class="cards">
+      <div class="cards overview-cards">
         <div><small>Всего проектов</small><b>{{ number(data.topics) }}</b></div>
         <div><small>Упоминаний за период</small><b>{{ number(data.total) }}</b></div>
         <div><small>Новых за сутки</small><b>{{ number(data.new) }}</b></div>
@@ -89,19 +89,17 @@ const date = (value: number | null) => value
 </template>
 
 <style scoped>
-.context { font-size:13px; color:var(--muted); margin:0 0 4px }
-h2 { font-size:15px; color:var(--ink); text-transform:none; letter-spacing:-.01em; margin:18px 0 8px }
-.bad-cell { color:#ad3522; font-weight:750; display:inline-flex; align-items:center; gap:4px }
+.context { font-size:13px; color:var(--muted); margin:0 0 4px; max-width:75ch }
+.bad-cell { color:#ad3522; font-weight:700; display:inline-flex; align-items:center; gap:4px }
 .bad-cell svg { width:14px; height:14px }
 .open { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; min-height:32px }
 td small { color:var(--muted) }
 section { min-width:0 }
-.cards { grid-template-columns:repeat(auto-fit,minmax(145px,1fr)) }
 .list-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap }
 .list-heading span,.list-count { color:var(--muted); font-size:12px }
 .list-count { margin:8px 0 12px }
 .list-tools { display:flex; flex-wrap:wrap; gap:12px }
-.list-tools label { display:grid; gap:5px; font-size:12px; font-weight:650; min-width:0 }
+.list-tools label { display:grid; gap:5px; font-size:12px; font-weight:600; min-width:0 }
 .project-search { flex:1 1 260px }
 .list-tools input,.list-tools select { box-sizing:border-box; width:100%; min-width:0; min-height:38px; border:1px solid var(--line,#d7dfe0); border-radius:7px; padding:7px 10px; color:var(--ink); background:var(--surface,#fff); font:inherit }
 .table-scroll { max-width:100%; max-height:65vh; overflow:auto }
@@ -111,8 +109,7 @@ th,td { padding:9px 12px }
 th:nth-child(n+2):nth-child(-n+6),td:nth-child(n+2):nth-child(-n+6) { text-align:right }
 .project-name { min-width:180px; max-width:280px; white-space:normal; overflow-wrap:anywhere }
 .project-name small { display:block; margin-top:3px; font-size:11px }
-.project-link { border:0; background:transparent; color:var(--ink); font:inherit; font-weight:750; text-align:left; padding:3px 0; cursor:pointer; overflow-wrap:anywhere }
+.project-link { border:0; background:transparent; color:var(--ink); font:inherit; font-weight:700; text-align:left; padding:3px 0; cursor:pointer; overflow-wrap:anywhere }
 .project-link:hover { text-decoration:underline }
-:is(button,input,select):focus-visible { outline:2px solid var(--accent,#1d7a4f); outline-offset:3px }
-@media(max-width:600px) { .list-tools label { flex:1 1 100% } .cards { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:600px) { .list-tools label { flex:1 1 100% } }
 </style>

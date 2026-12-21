@@ -127,13 +127,13 @@ async function deliver() {
 
 <style scoped>
 .intro { justify-content:space-between; flex-wrap:wrap; margin-bottom:12px }
-.intro h2 { font-size:18px; color:var(--ink); text-transform:none; letter-spacing:-.02em; margin:0 }
+.intro h2 { margin:0 }
 .intro .actions { flex-wrap:wrap }
 .hint { font-size:13px; color:var(--muted); margin:0 0 16px }
 .alert-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:0 0 20px; padding:16px; border:1px solid var(--line); border-radius:12px }
-.alert-form label { display:grid; gap:5px; font-size:13px; font-weight:650; color:var(--muted) }
+.alert-form label { display:grid; gap:5px; font-size:13px; font-weight:600; color:var(--muted) }
 .alert-form label.check { display:flex; align-items:center; gap:8px }
-.alert-form select,.alert-form input { color:var(--ink); font-weight:500 }
+.alert-form select,.alert-form input { color:var(--ink); font-weight:400 }
 .alert-form button { grid-column:1/-1 }
 .rule-row { border-top:1px solid var(--line); padding:14px 0 }
 .rule-row:first-of-type { border-top:0 }

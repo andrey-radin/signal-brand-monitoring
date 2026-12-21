@@ -43,6 +43,8 @@
 #              accepts="workspace" proof="manual">EXP-DISC-068 A CSV export keeps the captured project and filters, the undo toast pauses while hovered or focused, Cards and Alerts keep a retry action after errors, the Sources select exposes all coverage keys, the collection switch has a stable label and switching projects scrolls to the top</invariant>
 #   <invariant id="INV-DISC-074" requirement="REQ-DISC-070" checks="EXP-DISC-070"
 #              accepts="workspace" proof="manual">EXP-DISC-070 The interface calls a workspace a project, uses shared Russian number and plural formatting, restores and clears new-form drafts, shows inline triage state, and renders section navigation as links with aria-current and mobile scroll-to-active</invariant>
+#   <invariant id="INV-DISC-075" requirement="REQ-DISC-071" checks="EXP-DISC-071"
+#              accepts="workspace" proof="manual">EXP-DISC-071 The workspace keeps one responsive grid: metric cards fill their row at every width, headings share one scale, prose stays within a readable measure, one period control is shown and the schedule panel starts collapsed</invariant>
 # </anchor7>
 """Локальное рабочее место мониторинга."""
 

@@ -147,8 +147,7 @@ const platforms = (row: TopicRow) => Object.entries(row.by_platform).map(([key, 
 </template>
 
 <style scoped>
-.context { font-size:13px; color:var(--muted); margin:0 0 4px }
-h2 { font-size:15px; color:var(--ink); text-transform:none; letter-spacing:-.01em; margin:18px 0 8px }
+.context { font-size:13px; color:var(--muted); margin:0 0 4px; max-width:75ch }
 .sharebar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:#eef2f2 }
 .sharebar i { display:block; height:100% }
 .legend { list-style:none; display:flex; flex-wrap:wrap; gap:6px 16px; padding:0; margin:8px 0 4px; font-size:12px; color:var(--muted) }
@@ -164,13 +163,13 @@ section { min-width:0 }
 .comparison-heading>span,.group-summary { font-size:12px; color:var(--muted); overflow-wrap:anywhere }
 .selection { margin:14px 0; padding:12px; border:1px solid var(--line,#d7dfe0); border-radius:8px }
 .selection summary { cursor:pointer; font-size:13px; font-weight:700; min-height:28px }
-.search-label { display:grid; gap:5px; margin:12px 0; font-size:12px; font-weight:650 }
+.search-label { display:grid; gap:5px; margin:12px 0; font-size:12px; font-weight:600 }
 .search-label input { box-sizing:border-box; width:100%; min-width:0; min-height:38px; border:1px solid var(--line,#d7dfe0); border-radius:6px; padding:7px 10px; color:var(--ink); background:var(--surface,#fff); font:inherit }
 fieldset { padding:0; border:0; margin:0; min-width:0 }
 legend { font-size:12px; color:var(--muted); margin-bottom:8px }
 .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); max-height:260px; overflow:auto; gap:4px; padding:3px }
 .choices label { display:flex; align-items:center; gap:9px; padding:8px; border-radius:5px; font-size:13px; cursor:pointer; min-width:0 }
-.choices label.chosen { background:var(--accent-soft,#edf5f0) }
+.choices label.chosen { background:var(--soft,#edf5f0) }
 .choices label span { overflow-wrap:anywhere; min-width:0 }
 .choices input { flex:none; width:16px; height:16px; accent-color:var(--accent,#1d7a4f) }
 .choices small { display:block; color:var(--muted); font-size:11px; margin-top:2px }
@@ -181,6 +180,5 @@ table { width:100%; font-variant-numeric:tabular-nums }
 th:nth-child(2),th:nth-child(3),td:nth-child(2),td:nth-child(3) { text-align:right }
 td:first-child { min-width:160px; max-width:240px; white-space:normal; overflow-wrap:anywhere }
 td:nth-child(4),td:nth-child(5) { min-width:180px; max-width:300px; white-space:normal }
-:is(button,input,summary):focus-visible { outline:2px solid var(--accent,#1d7a4f); outline-offset:3px }
 @media(max-width:600px) { .choices { grid-template-columns:minmax(0,1fr) } .selection { padding:10px } }
 </style>

@@ -163,16 +163,16 @@ const date = (value: number | null) => value
 
 <style scoped>
 .intro { justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; margin-bottom:12px }
-.intro h2 { margin:0 0 4px; font-size:17px; text-transform:none; letter-spacing:-.02em; color:var(--ink) }
-.hint { max-width:760px; margin:0; color:var(--muted); font-size:13px; line-height:1.5 }
+.intro h2 { margin:0 0 4px }
+.hint { max-width:75ch; margin:0; color:var(--muted); font-size:13px; line-height:1.5 }
 .filters { grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); margin-top:12px }
 .filters .search { position:relative }
-.filters label { display:grid; gap:5px; font-size:12px; color:var(--muted); font-weight:650 }
+.filters label { display:grid; gap:5px; font-size:12px; color:var(--muted); font-weight:600 }
 .filters input, .filters select { width:100%; min-width:0; padding:9px 10px; font-size:13px; color:var(--ink); background:#fff; border:1px solid var(--line,#dce5e6); border-radius:8px }
 .list-count { margin:10px 0; font-size:12px; color:var(--muted) }
 .table-scroll { overflow-x:auto; max-width:100%; border:1px solid var(--line,#dce5e6); border-radius:8px; background:#fff }
 table { min-width:900px; width:100%; border-collapse:collapse; font-size:13px }
-th { background:#f8fafc; color:var(--muted); font-size:11px; font-weight:650; white-space:nowrap }
+th { background:#f8fafc; color:var(--muted); font-size:11px; font-weight:600; white-space:nowrap }
 th, td { padding:11px 12px; border-bottom:1px solid var(--line,#dce5e6); text-align:left; vertical-align:top }
 tbody tr:hover { background:#f8fafb }
 .platform { min-width:170px; max-width:260px; overflow-wrap:anywhere }
@@ -182,7 +182,7 @@ tbody tr:hover { background:#f8fafb }
 .connector { display:inline-block; padding:3px 7px; border-radius:6px; font-size:11px; font-weight:700; white-space:nowrap }
 .connector.connected { background:#e1f1ec; color:#005b51 }
 .connector.planned { background:#f1f3f5; color:#576675 }
-.profile-state { display:inline-block; padding:3px 7px; border-radius:6px; font-size:11px; font-weight:750; white-space:nowrap }
+.profile-state { display:inline-block; padding:3px 7px; border-radius:6px; font-size:11px; font-weight:700; white-space:nowrap }
 .state-ready { background:#e1f1ec; color:#005b51 }
 .state-missing { background:#eef1f2; color:#4a5b60 }
 .state-needs_login, .state-expired { background:#fff5df; color:#7c5207 }

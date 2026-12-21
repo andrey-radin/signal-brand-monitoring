@@ -336,5 +336,10 @@
       <text>The interface consistently calls a brand workspace a project, formats counters with shared Russian number and plural helpers, restores unsaved new-topic, card and alert forms after closing and clears them after a successful save, shows triage save state next to the edited mention, and renders section navigation as deep-linkable links with aria-current that scroll the active item into view on mobile.</text>
       <source>user-comment:2026-12-18 UX audit P2</source>
     </code>
+    <code id="REQ-DISC-071" type="req" status="accepted">
+      <title>Consistent responsive workspace layout</title>
+      <text>Keep one visual grid across the workspace: metric cards fill their row at every width, headings share one scale, prose stays within a readable measure, and secondary controls do not duplicate or dominate the content. Preserve the Signal identity and the existing data controls.</text>
+      <source>user-comment:2026-12-21 grid composition typography review</source>
+    </code>
   </codes>
 </registry>

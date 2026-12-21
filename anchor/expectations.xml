@@ -268,4 +268,8 @@
     <statement>Browser checks show project terminology in the interface, localized counters with correct plurals, restored drafts for new topic, card and alert forms that clear after save, inline triage save state, and section navigation as links with aria-current, working history and a visible active item on mobile</statement>
     <evidence kind="manual" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-071" requirement="REQ-DISC-071" kind="manual">
+    <statement>Browser checks at 375, 768, 1024, 1201 and 1440 pixels show no document overflow, metric card rows without orphan or empty columns, one period control per screen, a collapsed schedule panel, and a single heading scale across overview, feed, analytics, settings, connections and cards</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

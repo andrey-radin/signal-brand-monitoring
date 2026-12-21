@@ -160,7 +160,7 @@ section { container-type:inline-size }
 @container(max-width:760px) { .coverage { grid-template-columns:repeat(3,minmax(0,1fr)) } }
 @container(max-width:400px) { .coverage { grid-template-columns:repeat(2,minmax(0,1fr)) } }
 .intro { justify-content:space-between; flex-wrap:wrap; margin-bottom:16px }
-.intro h2 { font-size:18px; color:var(--ink); text-transform:none; letter-spacing:-.02em; margin:0 }
+.intro h2 { margin:0 }
 form { margin-bottom:20px; gap:10px; grid-template-columns:minmax(0,1fr) }
 form label,form input { min-width:0 }
 form button { justify-self:start }
@@ -169,7 +169,7 @@ form button { justify-self:start }
 small { display:block; font-size:12px }
 .mobile { display:none }
 .link,.control { padding:6px 0; justify-content:start; min-height:36px }
-.link,.good { color:var(--accent); font-weight:750 }
+.link,.good { color:var(--accent); font-weight:700 }
 .issue { grid-column:1/-1; font-size:12px }
 .issue summary { cursor:pointer; min-height:32px; display:flex; align-items:center }
 @container(max-width:620px) {
