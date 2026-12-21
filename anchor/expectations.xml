@@ -272,4 +272,8 @@
     <statement>Browser checks at 375, 768, 1024, 1201 and 1440 pixels show no document overflow, metric card rows without orphan or empty columns, one period control per screen, a collapsed schedule panel, and a single heading scale across overview, feed, analytics, settings, connections and cards</statement>
     <evidence kind="manual" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-072" requirement="REQ-DISC-072" kind="manual">
+    <statement>Browser and API checks show analytics switching between discovery and publication dates, excluding hidden mentions from all figures while still reporting them, disclosing undated mentions, showing stories and repeats that reconcile with the total, exposing the last successful run per platform, and opening the filtered feed from a metric, platform bar or source row without document overflow at 375, 768 and 1440 pixels</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

@@ -95,13 +95,20 @@ i.busy { background:#b36b00 }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:18px 0 }
 .cards div { border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:6px; min-width:0; overflow-wrap:anywhere }
 .cards small { color:var(--muted); font-size:12px }
+.cards .metric { border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:grid; gap:6px; min-width:0; overflow-wrap:anywhere; text-align:left; justify-content:start; font-weight:400; background:#fff }
+.cards .metric:hover { background:#fff; border-color:var(--accent) }
+.cards .metric-sub { color:var(--accent) }
 .cards b { font-size:24px }
 .bars { list-style:none; padding:0; display:grid; gap:8px }
 .bars li { display:grid; grid-template-columns:minmax(90px,150px) 1fr auto; align-items:center; gap:10px; font-size:13px }
+.bars button { padding:0; font:inherit; font-weight:inherit; justify-content:flex-start; text-align:left; color:inherit; background:none }
+.bars button:hover { background:none; text-decoration:underline }
 .bars i { display:block; height:8px; border-radius:4px; background:var(--accent); min-width:2px }
 .bars.match-locations li { grid-template-columns:minmax(0,1fr) auto }
 .analytics-context { font-size:13px; overflow-wrap:anywhere; margin:0; max-width:75ch }
 .analytics-tools { display:flex; align-items:flex-start; gap:12px; flex-wrap:wrap; margin:16px 0 4px }
+.analytics-filters { gap:12px; flex-wrap:wrap; margin-top:8px }
+.analytics-note { color:var(--muted) }
 .analytics-tools .analytics-context { flex:1 1 320px }
 .period { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); white-space:nowrap }
 .period select { padding:6px 8px; font-size:13px }
@@ -263,7 +270,7 @@ input[type=checkbox] { width:17px; height:17px; accent-color:var(--accent) }
 .content .schedule-info small { font-size:11px }
 .overview-cards { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin:20px 0 26px }
 @media(max-width:1400px) { .overview-cards { grid-template-columns:repeat(3,minmax(0,1fr)) } }
-.cards > div { background:#fff; border-radius:9px; padding:17px 18px }
+.cards > div, .cards > .metric { background:#fff; border-radius:9px; padding:17px 18px }
 .cards b { font-size:27px; font-weight:700 }
 .cards small { font-size:11px }
 .table-scroll { background:#fff }
@@ -316,7 +323,7 @@ tbody tr:hover { background:#f8fafb }
   .contentwrap { padding:16px }
   .content { padding:16px }
   .overview-cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:14px 0 20px }
-  .cards > div { padding:12px }
+  .cards > div, .cards > .metric { padding:12px }
   .cards b { font-size:24px }
   .schedule { gap:6px }
   .saved-views { gap:6px }

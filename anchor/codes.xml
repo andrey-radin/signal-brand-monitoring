@@ -341,5 +341,10 @@
       <text>Keep one visual grid across the workspace: metric cards fill their row at every width, headings share one scale, prose stays within a readable measure, and secondary controls do not duplicate or dominate the content. Preserve the Signal identity and the existing data controls.</text>
       <source>user-comment:2026-12-21 grid composition typography review</source>
     </code>
+    <code id="REQ-DISC-072" type="req" status="accepted">
+      <title>Explainable analytics and honest counting</title>
+      <text>Analytics must explain its numbers: choose the period date field and whether hidden mentions are included, report mentions without a usable publication date, show unique stories next to raw mentions, expose platform run freshness and let a metric, platform or source open the matching feed. Grouping and filters must stay consistent across every figure and the top source table.</text>
+      <source>user-comment:2026-12-21 analytics and data trust</source>
+    </code>
   </codes>
 </registry>

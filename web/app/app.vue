@@ -10,7 +10,7 @@ const matchLabels = { summary: 'В анонсе', body: 'В тексте', page:
 const sentimentLabels = { positive: 'Позитив', neutral: 'Нейтрально', negative: 'Негатив' }
 const aspectLabels: Record<string, string> = { price: 'цена', quality: 'качество', delivery: 'доставка', staff: 'персонал', assortment: 'ассортимент', freshness: 'свежесть', service: 'сервис', taste: 'вкус' }
 type Workspace = { runs: Run[]; mentions: Mention[]; total: number; hidden_total: number; sources: string[] }
-type Analytics = { brand: string; name: string; days: number; total: number; hidden: number; by_platform: Record<string, number>; by_day: { day: string; platform: Platform; total: number; hidden: number }[]; top_sources: { domain: string; name: string; platform: Platform; mentions: number; hidden: number; last_found: string }[]; matched_in: Record<string, number>; excerpt_coverage: number; health: { platform: Platform; attempts: number; completed: number; ok: number; unfinished: number; added: number; last_finished: number | null }[]; repeats: number }
+type Analytics = { brand: string; name: string; days: number; date_field: 'found' | 'published'; include_hidden: boolean; total: number; hidden: number; undated: number; stories: number; by_platform: Record<string, number>; by_day: { day: string; platform: Platform; total: number; hidden: number }[]; top_sources: { domain: string; name: string; platform: Platform; mentions: number; hidden: number; last_found: string }[]; matched_in: Record<string, number>; excerpt_coverage: number; health: { platform: Platform; attempts: number; completed: number; ok: number; unfinished: number; added: number; last_finished: number | null; last_ok: number | null }[]; repeats: number }
 
 const topics = ref<Topic[]>([])
 const brand = ref('')
@@ -49,6 +49,8 @@ const stats = ref<Analytics>()
 const statsLoading = ref(false)
 const statsError = ref('')
 const statsDays = ref(30)
+const statsDateField = ref<'found' | 'published'>('found')
+const statsIncludeHidden = ref(true)
 const domain = ref('')
 const urlParams = new URLSearchParams(location.search)
 const comparison = ref<string[] | undefined>(urlParams.has('compare') ? urlParams.getAll('compare').filter(Boolean).slice(0, 6) : undefined)
@@ -64,6 +66,8 @@ triageTag.value = urlParams.get('tag') || ''
 showHidden.value = urlParams.get('hidden') === '1'
 page.value = Math.max(0, Number(urlParams.get('page') || 0) || 0)
 if ([7, 30, 90].includes(Number(urlParams.get('days')))) statsDays.value = Number(urlParams.get('days'))
+if (urlParams.get('date') === 'published') statsDateField.value = 'published'
+statsIncludeHidden.value = urlParams.get('without_hidden') !== '1'
 const wantedView = urlParams.get('view')
 if (VIEWS.includes(wantedView as View)) view.value = wantedView as View
 const sectionTitles: Record<View, string> = { overview: 'Сводка', compare: 'Сравнение', feed: 'Упоминания', reviews: 'Отзывы', analytics: 'Аналитика', publishers: 'Источники', history: 'История сбора', cards: 'Карточки', alerts: 'Оповещения', connections: 'Подключения' }
@@ -89,6 +93,8 @@ function syncUrl(replace = false) {
   if (showHidden.value) params.set('hidden', '1')
   if (page.value) params.set('page', String(page.value))
   if (statsDays.value !== 30) params.set('days', String(statsDays.value))
+  if (statsDateField.value !== 'found') params.set('date', statsDateField.value)
+  if (!statsIncludeHidden.value) params.set('without_hidden', '1')
   const route = `${brand.value}:${view.value}`
   const url = `${location.pathname}?${params}`
   if (url !== location.pathname + location.search) {
@@ -97,7 +103,7 @@ function syncUrl(replace = false) {
   }
   previousRoute = route
 }
-watch([brand, view, comparison, platform, source, domain, search, sentiment, triageStatus, triageTag, showHidden, page, statsDays], () => syncUrl())
+watch([brand, view, comparison, platform, source, domain, search, sentiment, triageStatus, triageTag, showHidden, page, statsDays, statsDateField, statsIncludeHidden], () => syncUrl())
 async function applyUrl() {
   restoring = true
   ++request
@@ -114,6 +120,8 @@ async function applyUrl() {
   showHidden.value = params.get('hidden') === '1'
   page.value = Math.max(0, Number(params.get('page') || 0) || 0)
   statsDays.value = [7, 30, 90].includes(Number(params.get('days'))) ? Number(params.get('days')) : 30
+  statsDateField.value = params.get('date') === 'published' ? 'published' : 'found'
+  statsIncludeHidden.value = params.get('without_hidden') !== '1'
   const topic = params.get('topic') || ''
   if (topic && topic !== brand.value && topics.value.some(t => t.brand === topic)) {
     brand.value = topic
@@ -459,7 +467,7 @@ async function loadStats() {
   statsLoading.value = !stats.value
   statsError.value = ''
   try {
-    const result = await $fetch<Analytics>('/api/analytics', { query: { brand: key, days: statsDays.value } })
+    const result = await $fetch<Analytics>('/api/analytics', { query: { brand: key, days: statsDays.value, date_field: statsDateField.value, include_hidden: statsIncludeHidden.value } })
     if (id === statsRequest && brand.value === key && view.value === 'analytics') {
       if (result.brand !== key) throw new Error('Unexpected analytics topic')
       stats.value = result
@@ -480,11 +488,32 @@ function openAnalytics() {
   view.value = 'analytics'
   void loadStats()
 }
-watch(statsDays, () => {
+watch([statsDays, statsDateField, statsIncludeHidden], () => {
   if (restoring) return
   if (view.value !== 'analytics') return
   resetStats()
   void loadStats()
+})
+function drillAnalytics(target: { hidden?: boolean; platform?: string; domain?: string } = {}) {
+  reset()
+  if (target.hidden) showHidden.value = true
+  if (target.platform) platform.value = target.platform
+  if (target.domain) domain.value = target.domain
+  page.value = 0
+  view.value = 'feed'
+  data.value = undefined
+  window.scrollTo({ top: 0 })
+  void load()
+}
+const stalePlatforms = computed(() => {
+  const topic = current.value
+  if (!topic || !stats.value || stats.value.brand !== topic.brand) return []
+  const health = new Map(stats.value.health.map(row => [row.platform, row]))
+  const week = 7 * 86400
+  return topic.platforms.filter(key => {
+    const row = health.get(key)
+    return !row?.last_ok || Date.now() / 1000 - row.last_ok > week
+  }).map(key => labels[key])
 })
 const daily = computed(() => {
   const s = stats.value
@@ -822,16 +851,22 @@ onUnmounted(() => {
           <div v-if="statsError" class="bar bad"><span role="alert">{{ statsError }}</span><button class="link" @click="loadStats">Повторить</button></div>
           <template v-if="stats && stats.brand === brand">
             <div class="analytics-tools">
-              <p class="analytics-context">{{ current.name }} · Обнаружено за последние {{ stats.days }} дней, включая скрытые упоминания. Период считается по дате обнаружения, а не публикации.</p>
+              <p class="analytics-context">{{ current.name }} · {{ stats.days }} дней по дате {{ stats.date_field === 'published' ? 'публикации' : 'обнаружения' }}{{ stats.include_hidden ? ', включая скрытые упоминания' : ', без скрытых упоминаний' }}.</p>
               <div class="bar report-actions">
                 <button class="outline" @click="downloadReport('html')"><Download />Отчёт HTML</button>
                 <button class="outline" @click="downloadReport('json')"><Download />Отчёт JSON</button>
               </div>
             </div>
+            <div class="bar analytics-filters">
+              <label class="period">Дата<select v-model="statsDateField" aria-label="Дата периода аналитики"><option value="found">обнаружения</option><option value="published">публикации</option></select></label>
+              <label class="period">Скрытые<select v-model="statsIncludeHidden" aria-label="Учитывать скрытые упоминания"><option :value="true">учитывать</option><option :value="false">не учитывать</option></select></label>
+              <small v-if="stats.undated" class="analytics-note">Без даты публикации: {{ formatNumber(stats.undated) }}.</small>
+            </div>
+            <p v-if="stalePlatforms.length" class="stale"><span role="status">Нет успешных проверок за неделю: {{ stalePlatforms.join(' · ') }}.</span></p>
             <h2 class="sr-only">Аналитика проекта</h2>
             <div class="cards">
-              <div><small>Обнаружено за {{ stats.days }} дней</small><b>{{ formatNumber(stats.total) }}</b></div>
-              <div><small>Скрыто</small><b>{{ formatNumber(stats.hidden) }}</b></div>
+              <button class="metric" @click="drillAnalytics()"><small>Обнаружено за {{ stats.days }} дней</small><b>{{ formatNumber(stats.total) }}</b><small class="metric-sub">{{ formatNumber(stats.stories) }} сюжетов</small></button>
+              <button class="metric" @click="drillAnalytics({ hidden: true })"><small>Скрыто</small><b>{{ formatNumber(stats.hidden) }}</b><small class="metric-sub">показать</small></button>
               <div><small>Повторов по заголовку</small><b>{{ formatNumber(stats.repeats) }}</b></div>
               <div><small>С фрагментом текста</small><b>{{ Math.round(stats.excerpt_coverage * 100) }}%</b></div>
             </div>
@@ -846,18 +881,18 @@ onUnmounted(() => {
             </details>
             <p v-if="!stats.total" class="notice">За выбранный период упоминаний нет.</p>
             <h3>По площадкам</h3>
-            <ul class="bars"><li v-for="(n,p) in stats.by_platform" :key="p"><span>{{ labels[p as Platform] }}</span><i :style="{width: (100*n/Math.max(1,stats.total))+'%'}"/><b>{{ n }}</b></li></ul>
+            <ul class="bars"><li v-for="(n,p) in stats.by_platform" :key="p"><button @click="drillAnalytics({ platform: p })">{{ labels[p as Platform] }}</button><i :style="{width: (100*n/Math.max(1,stats.total))+'%'}"/><b>{{ n }}</b></li></ul>
             <h3 id="analytics-sources">Источники · топ-20 за период</h3>
             <p id="table-scroll-hint" class="table-hint">Если таблица не помещается, прокрутите её по горизонтали. С клавиатуры — стрелками после перехода к таблице.</p>
             <div class="table-scroll" role="region" aria-labelledby="analytics-sources" aria-describedby="table-scroll-hint" tabindex="0">
-            <table><caption>Упоминания по источникам за {{ stats.days }} дней по дате обнаружения, включая скрытые</caption><thead><tr><th scope="col">Источник</th><th scope="col">Площадка</th><th scope="col">Упоминаний</th><th scope="col">Скрыто</th><th scope="col">Последнее обнаружение</th></tr></thead><tbody>
-              <tr v-for="s in stats.top_sources" :key="s.domain"><td>{{ s.name }}</td><td>{{ labels[s.platform] }}</td><td>{{ s.mentions }}</td><td>{{ s.hidden }}</td><td>{{ date(s.last_found.replace(' ', 'T') + 'Z') }}</td></tr>
+            <table><caption>Упоминания по источникам за {{ stats.days }} дней по дате {{ stats.date_field === 'published' ? 'публикации' : 'обнаружения' }}{{ stats.include_hidden ? ', включая скрытые' : ', без скрытых' }}</caption><thead><tr><th scope="col">Источник</th><th scope="col">Площадка</th><th scope="col">Упоминаний</th><th scope="col">Скрыто</th><th scope="col">Последнее обнаружение</th></tr></thead><tbody>
+              <tr v-for="s in stats.top_sources" :key="s.domain"><td><button class="link" @click="drillAnalytics({ domain: s.domain })">{{ s.name }}</button></td><td>{{ labels[s.platform] }}</td><td>{{ s.mentions }}</td><td>{{ s.hidden }}</td><td>{{ date(s.last_found.replace(' ', 'T') + 'Z') }}</td></tr>
             </tbody></table>
             </div>
             <h3 id="analytics-runs">Работа сбора · запуски</h3>
             <div class="table-scroll" role="region" aria-labelledby="analytics-runs" aria-describedby="table-scroll-hint" tabindex="0">
-            <table><caption>Запуски, начатые за последние {{ stats.days }} дней</caption><thead><tr><th scope="col">Площадка</th><th scope="col">Запусков</th><th scope="col">Успешных</th><th scope="col">Незавершённых</th><th scope="col">Новых</th><th scope="col">Последнее завершение</th></tr></thead><tbody>
-              <tr v-for="h in stats.health" :key="h.platform"><td>{{ labels[h.platform] }}</td><td>{{ h.attempts }}</td><td>{{ h.ok }}</td><td>{{ h.unfinished }}</td><td>{{ h.added }}</td><td>{{ h.last_finished ? date(h.last_finished) : '—' }}</td></tr>
+            <table><caption>Запуски, начатые за последние {{ stats.days }} дней</caption><thead><tr><th scope="col">Площадка</th><th scope="col">Запусков</th><th scope="col">Успешных</th><th scope="col">Незавершённых</th><th scope="col">Новых</th><th scope="col">Последнее завершение</th><th scope="col">Последний успех</th></tr></thead><tbody>
+              <tr v-for="h in stats.health" :key="h.platform"><td>{{ labels[h.platform] }}</td><td>{{ h.attempts }}</td><td>{{ h.ok }}</td><td>{{ h.unfinished }}</td><td>{{ h.added }}</td><td>{{ h.last_finished ? date(h.last_finished) : '—' }}</td><td>{{ h.last_ok ? date(h.last_ok) : '—' }}</td></tr>
             </tbody></table>
             </div>
             <h3>Где найдено совпадение</h3>

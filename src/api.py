@@ -45,6 +45,8 @@
 #              accepts="workspace" proof="manual">EXP-DISC-070 The interface calls a workspace a project, uses shared Russian number and plural formatting, restores and clears new-form drafts, shows inline triage state, and renders section navigation as links with aria-current and mobile scroll-to-active</invariant>
 #   <invariant id="INV-DISC-075" requirement="REQ-DISC-071" checks="EXP-DISC-071"
 #              accepts="workspace" proof="manual">EXP-DISC-071 The workspace keeps one responsive grid: metric cards fill their row at every width, headings share one scale, prose stays within a readable measure, one period control is shown and the schedule panel starts collapsed</invariant>
+#   <invariant id="INV-DISC-076" requirement="REQ-DISC-072" checks="EXP-DISC-072"
+#              accepts="analytics, Analytics, RunHealth" proof="manual">EXP-DISC-072 Analytics selects discovery or publication dates, optionally excludes hidden mentions while still counting them, reports undated mentions and unique stories, exposes the last successful run and opens the matching feed from a metric, platform or source</invariant>
 # </anchor7>
 """Локальное рабочее место мониторинга."""
 
@@ -156,10 +158,19 @@ class Workspace(BaseModel):
     hidden_total: int
 
 
+def _story_key(url: str, title: str, domain: str) -> str:
+    """Group one story by normalized title; untitled mentions fall back to their URL."""
+    clean_title = _normalize(title or '')
+    if clean_title:
+        return f'title:{clean_title}'
+    return f'url:{(url or "").strip().lower()}|{(domain or "").strip().lower()}'
+
+
 def _connection() -> sqlite3.Connection:
     db = sqlite3.connect(DATABASE, timeout=15)
     db.row_factory = sqlite3.Row
     db.create_function('normalize', 1, _normalize)
+    db.create_function('story_key', 3, _story_key)
     db.execute('PRAGMA journal_mode=WAL')
     db.execute('PRAGMA foreign_keys=ON')
     return db
@@ -411,14 +422,19 @@ class RunHealth(BaseModel):
     unfinished: int
     added: int
     last_finished: int | None
+    last_ok: int | None = None
 
 
 class Analytics(BaseModel):
     brand: str
     name: str
     days: int
+    date_field: str = 'found'
+    include_hidden: bool = True
     total: int
     hidden: int
+    undated: int = 0
+    stories: int = 0
     by_platform: dict[str, int]
     by_day: list[DayPoint]
     top_sources: list[SourceRow]
@@ -428,52 +444,78 @@ class Analytics(BaseModel):
     repeats: int
 
 
+_ISO_DAY = "GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'"
+
+
 @app.get('/api/analytics')
-def analytics(brand: Term, days: int = Query(30, ge=1, le=3650)) -> Analytics:
+def analytics(brand: Term, days: int = Query(30, ge=1, le=3650),
+              date_field: Literal['found', 'published'] = 'found',
+              include_hidden: bool = True) -> Analytics:
     key = _normalize(brand)
     since = f'-{days} days'
     platform = """CASE WHEN instr(m.domain, ':')=0 THEN 'news'
                    ELSE substr(m.domain, 1, instr(m.domain, ':')-1) END"""
     hidden = '''EXISTS(SELECT 1 FROM hidden_mentions h
                        WHERE h.brand=m.brand AND h.url=m.url)'''
-    window = "m.brand=? AND m.found_at >= datetime('now', ?)"
+    scope = '' if include_hidden else f' AND NOT {hidden}'
+    dated = f'm.published {_ISO_DAY}'
+    if date_field == 'published':
+        window = f"m.brand=? AND {dated} AND substr(m.published,1,10) >= date('now', ?)"
+        day_expr = 'substr(m.published,1,10)'
+    else:
+        window = "m.brand=? AND m.found_at >= datetime('now', ?)"
+        day_expr = 'substr(m.found_at,1,10)'
+    params = (key, since)
     with closing(_connection()) as db:
         _require_topic(db, key)
         name = db.execute('SELECT name FROM topics WHERE brand=?', (key,)).fetchone()[0]
-        total = db.execute(f'SELECT count(*) FROM mentions m WHERE {window}', (key, since)).fetchone()[0]
+        total = db.execute(f'SELECT count(*) FROM mentions m WHERE {window}{scope}', params).fetchone()[0]
         hidden_total = db.execute(f'''SELECT count(*) FROM mentions m
-                                      WHERE {window} AND {hidden}''', (key, since)).fetchone()[0]
-        by_platform = dict(db.execute(f'SELECT {platform}, count(*) FROM mentions m WHERE {window} GROUP BY 1',
-                                      (key, since)))
+                                      WHERE {window} AND {hidden}''', params).fetchone()[0]
+        undated = db.execute(f'''SELECT count(*) FROM mentions m
+                                 WHERE m.brand=? AND m.found_at >= datetime('now', ?)
+                                 AND COALESCE(trim(m.published),'') NOT {_ISO_DAY}''',
+                             params).fetchone()[0]
+        by_platform = dict(db.execute(f'SELECT {platform}, count(*) FROM mentions m WHERE {window}{scope} GROUP BY 1',
+                                      params))
         by_day = [DayPoint(day=day, platform=channel, total=count, hidden=hidden_count) for day, channel, count, hidden_count
-                  in db.execute(f'''SELECT substr(m.found_at,1,10), {platform}, count(*), sum({hidden})
-                                    FROM mentions m WHERE {window} GROUP BY 1,2 ORDER BY 1,2''', (key, since))]
+                  in db.execute(f'''SELECT {day_expr}, {platform}, count(*), sum({hidden})
+                                    FROM mentions m WHERE {window}{scope} GROUP BY 1,2 ORDER BY 1,2''', params)]
         top_sources = [SourceRow(domain=domain, name=source, platform=channel, mentions=count,
                                  hidden=hidden_count, last_found=last)
                        for domain, source, channel, count, hidden_count, last in db.execute(
                            f'''SELECT m.domain, coalesce(s.name, m.domain), {platform}, count(*), sum({hidden}), max(m.found_at)
                                FROM mentions m LEFT JOIN sources s ON s.domain=m.domain
-                               WHERE {window} GROUP BY m.domain ORDER BY 4 DESC LIMIT 20''', (key, since))]
+                               WHERE {window}{scope} GROUP BY m.domain ORDER BY 4 DESC LIMIT 20''', params)]
         matched_in = dict(db.execute(f'''SELECT coalesce(e.matched_in, 'not_recorded'), count(*)
                                          FROM mentions m LEFT JOIN news_excerpts e
-                                         ON e.brand=m.brand AND e.url=m.url WHERE {window} GROUP BY 1''', (key, since)))
+                                         ON e.brand=m.brand AND e.url=m.url WHERE {window}{scope} GROUP BY 1''', params))
         excerpts = db.execute(f'''SELECT count(*) FROM mentions m JOIN news_excerpts e
-                                  ON e.brand=m.brand AND e.url=m.url WHERE {window}''', (key, since)).fetchone()[0]
+                                  ON e.brand=m.brand AND e.url=m.url WHERE {window}{scope}''', params).fetchone()[0]
         health = [RunHealth(platform=channel, attempts=attempts, completed=completed, ok=ok, unfinished=unfinished,
-                            added=added or 0, last_finished=last)
-                  for channel, attempts, completed, ok, unfinished, added, last in db.execute(
+                            added=added or 0, last_finished=last, last_ok=last_ok)
+                  for channel, attempts, completed, ok, unfinished, added, last, last_ok in db.execute(
                       '''SELECT platform, count(*), sum(finished IS NOT NULL),
-                         sum(finished IS NOT NULL AND error IS NULL), sum(finished IS NULL), sum(added), max(finished)
+                         sum(finished IS NOT NULL AND error IS NULL), sum(finished IS NULL), sum(added), max(finished),
+                         max(CASE WHEN finished IS NOT NULL AND error IS NULL THEN finished END)
                          FROM runs WHERE brand=? AND started >= ? GROUP BY platform''',
                       (key, int(time()) - days * 86400))]
         repeats = db.execute(f'''SELECT coalesce(sum(copies-1), 0) FROM (
-                                    SELECT count(*) copies FROM mentions m WHERE {window} AND trim(title) <> ''
-                                    GROUP BY normalize(title) HAVING copies > 1)''', (key, since)).fetchone()[0]
-    result = Analytics(brand=key, name=name, days=days, total=total, hidden=hidden_total,
-                       by_platform=by_platform, by_day=by_day, top_sources=top_sources,
-                       matched_in=matched_in, excerpt_coverage=excerpts / total if total else 0.0,
+                                    SELECT count(*) copies FROM mentions m WHERE {window}{scope} AND trim(title) <> ''
+                                    GROUP BY normalize(title) HAVING copies > 1)''', params).fetchone()[0]
+        stories = db.execute(f'''SELECT count(*) FROM (
+                                    SELECT story_key(m.url, m.title, m.domain) FROM mentions m
+                                    WHERE {window}{scope} GROUP BY 1)''', params).fetchone()[0]
+    result = Analytics(brand=key, name=name, days=days, date_field=date_field,
+                       include_hidden=include_hidden, total=total, hidden=hidden_total,
+                       undated=undated, stories=stories, by_platform=by_platform, by_day=by_day,
+                       top_sources=top_sources, matched_in=matched_in,
+                       excerpt_coverage=excerpts / total if total else 0.0,
                        health=health, repeats=repeats)
-    logging.getLogger('analytics').info('analytics.loaded', extra={'total': total, 'days': days})
+    logging.getLogger('analytics').info('analytics.loaded', extra={
+        'total': total, 'days': days, 'stories': stories,
+        'date_field': date_field, 'include_hidden': include_hidden,
+    })
     return result
 
 

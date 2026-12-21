@@ -670,6 +670,45 @@ class WorkspaceTest(unittest.TestCase):
             evidence.assert_ok('EXP-DISC-025', predicate=lambda r: r['proof']['total'] == 0
                                and r['proof']['days'] == 1)
 
+    def test_analytics_date_field_hidden_toggle_and_stories(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                patch('src.api.DATABASE', str(Path(folder) / 'topics.db')), TestClient(app) as client:
+            client.post('/api/topics', json={'name': 'Orbit', 'platforms': ['news', 'vk']}).raise_for_status()
+            with closing(sqlite3.connect(Path(folder) / 'topics.db')) as db, db:
+                db.execute("INSERT INTO sources(domain,name) VALUES('press.example','Press')")
+                rows = [
+                    ('orbit', 'https://press.example/a', 'press.example', 'Orbit update', '-2 days', '-2 days'),
+                    ('orbit', 'https://press.example/b', 'press.example', 'Orbit update', None, '-2 days'),
+                    ('orbit', 'https://press.example/c', 'press.example', 'Orbit old', '-400 days', '-2 days'),
+                    ('orbit', 'https://vk.com/wall1_1', 'vk:1', '', '-1 days', '-2 days'),
+                    ('orbit', 'https://press.example/d', 'press.example', 'Orbit hidden', None, '-2 days'),
+                ]
+                for brand, url, domain, title, published, found in rows:
+                    db.execute('''INSERT INTO mentions(brand,url,domain,title,published,found_at)
+                                  VALUES(?,?,?,?,CASE WHEN ? IS NULL THEN NULL ELSE datetime('now',?) END,
+                                         datetime('now',?))''',
+                               (brand, url, domain, title, published, published, found))
+                db.execute('INSERT INTO hidden_mentions VALUES(?,?)', ('orbit', 'https://press.example/d'))
+                db.execute('''INSERT INTO runs(brand,platform,started,finished,added,error)
+                              VALUES('orbit','news',unixepoch('now')-100,unixepoch('now')-90,1,NULL)''')
+                db.execute('''INSERT INTO runs(brand,platform,started,finished,added,error)
+                              VALUES('orbit','news',unixepoch('now')-80,unixepoch('now')-70,0,'timeout')''')
+            data = client.get('/api/analytics?brand=orbit&days=30').json()
+            self.assertEqual((data['date_field'], data['include_hidden']), ('found', True))
+            self.assertEqual((data['total'], data['hidden'], data['stories'], data['repeats'], data['undated']),
+                             (5, 1, 4, 1, 2))
+            health = data['health'][0]
+            self.assertEqual((health['attempts'], health['ok']), (2, 1))
+            self.assertIsNotNone(health['last_ok'])
+            self.assertLess(health['last_ok'], health['last_finished'])
+            visible = client.get('/api/analytics?brand=orbit&days=30&include_hidden=false').json()
+            self.assertEqual((visible['include_hidden'], visible['total'], visible['hidden'], visible['stories'],
+                              visible['repeats']), (False, 4, 1, 3, 1))
+            published = client.get('/api/analytics?brand=orbit&days=30&date_field=published').json()
+            self.assertEqual((published['date_field'], published['total'], published['hidden'],
+                              published['stories'], published['undated']), ('published', 2, 0, 2, 2))
+            self.assertEqual(client.get('/api/analytics?brand=orbit&date_field=bad').status_code, 422)
+
     def test_all_six_platforms_create_and_edit(self):
         attach(logging.getLogger('topics'), expectation='EXP-DISC-026', anchor='src/api.py#edit_topic')
         platforms = ['news', 'youtube', 'vk', 'telegram', 'dzen', 'yandex']
