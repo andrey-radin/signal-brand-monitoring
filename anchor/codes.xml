@@ -346,5 +346,10 @@
       <text>Analytics must explain its numbers: choose the period date field and whether hidden mentions are included, report mentions without a usable publication date, show unique stories next to raw mentions, expose platform run freshness and let a metric, platform or source open the matching feed. Grouping and filters must stay consistent across every figure and the top source table.</text>
       <source>user-comment:2026-12-21 analytics and data trust</source>
     </code>
+    <code id="REQ-DISC-073" type="req" status="accepted">
+      <title>Complete analytics drill-down</title>
+      <text>Every analytics dimension that maps to a mention filter opens the matching feed: a day on the by-day chart filters by the selected discovery or publication date and a match location filters by where the brand was found. The feed shows the active day and match filters with a way to clear them, and the stories metric explains how it groups records.</text>
+      <source>user-comment:2026-12-22 self-evaluation follow-up</source>
+    </code>
   </codes>
 </registry>

@@ -22,6 +22,8 @@ const search = ref('')
 const sentiment = ref('')
 const triageStatus = ref('')
 const triageTag = ref('')
+const day = ref('')
+const matchedIn = ref('')
 const showHidden = ref(false)
 const hiding = ref('')
 const triaging = ref<string[]>([])
@@ -51,6 +53,7 @@ const statsError = ref('')
 const statsDays = ref(30)
 const statsDateField = ref<'found' | 'published'>('found')
 const statsIncludeHidden = ref(true)
+const dateFieldLabel = computed(() => statsDateField.value === 'published' ? 'публикации' : 'обнаружения')
 const domain = ref('')
 const urlParams = new URLSearchParams(location.search)
 const comparison = ref<string[] | undefined>(urlParams.has('compare') ? urlParams.getAll('compare').filter(Boolean).slice(0, 6) : undefined)
@@ -63,6 +66,8 @@ search.value = urlParams.get('q') || ''
 sentiment.value = urlParams.get('sentiment') || ''
 triageStatus.value = urlParams.get('status') || ''
 triageTag.value = urlParams.get('tag') || ''
+day.value = urlParams.get('day') || ''
+matchedIn.value = urlParams.get('matched_in') || ''
 showHidden.value = urlParams.get('hidden') === '1'
 page.value = Math.max(0, Number(urlParams.get('page') || 0) || 0)
 if ([7, 30, 90].includes(Number(urlParams.get('days')))) statsDays.value = Number(urlParams.get('days'))
@@ -90,6 +95,8 @@ function syncUrl(replace = false) {
   if (sentiment.value) params.set('sentiment', sentiment.value)
   if (triageStatus.value) params.set('status', triageStatus.value)
   if (triageTag.value) params.set('tag', triageTag.value)
+  if (day.value) params.set('day', day.value)
+  if (matchedIn.value) params.set('matched_in', matchedIn.value)
   if (showHidden.value) params.set('hidden', '1')
   if (page.value) params.set('page', String(page.value))
   if (statsDays.value !== 30) params.set('days', String(statsDays.value))
@@ -103,7 +110,7 @@ function syncUrl(replace = false) {
   }
   previousRoute = route
 }
-watch([brand, view, comparison, platform, source, domain, search, sentiment, triageStatus, triageTag, showHidden, page, statsDays, statsDateField, statsIncludeHidden], () => syncUrl())
+watch([brand, view, comparison, platform, source, domain, search, sentiment, triageStatus, triageTag, day, matchedIn, showHidden, page, statsDays, statsDateField, statsIncludeHidden], () => syncUrl())
 async function applyUrl() {
   restoring = true
   ++request
@@ -117,6 +124,8 @@ async function applyUrl() {
   sentiment.value = params.get('sentiment') || ''
   triageStatus.value = params.get('status') || ''
   triageTag.value = params.get('tag') || ''
+  day.value = params.get('day') || ''
+  matchedIn.value = params.get('matched_in') || ''
   showHidden.value = params.get('hidden') === '1'
   page.value = Math.max(0, Number(params.get('page') || 0) || 0)
   statsDays.value = [7, 30, 90].includes(Number(params.get('days'))) ? Number(params.get('days')) : 30
@@ -314,6 +323,8 @@ async function load() {
       q: search.value, domain: domain.value, offset: page.value * 30, hidden: showHidden.value,
       sentiment: sentiment.value || undefined,
       status: triageStatus.value || undefined, tag: triageTag.value || undefined,
+      day: day.value || undefined, date_field: statsDateField.value,
+      matched_in: matchedIn.value || undefined,
     } })
     if (id === request) {
       data.value = result
@@ -330,8 +341,11 @@ async function load() {
     if (id === request) feedLoading.value = false
   }
 }
+const hasFilters = computed(() => !!(search.value || platform.value || source.value || domain.value ||
+  sentiment.value || triageStatus.value || triageTag.value || day.value || matchedIn.value))
 function resetFilters() {
   domain.value = platform.value = source.value = search.value = sentiment.value = triageStatus.value = triageTag.value = ''
+  day.value = matchedIn.value = ''
   page.value = 0
 }
 function reset() {
@@ -494,11 +508,13 @@ watch([statsDays, statsDateField, statsIncludeHidden], () => {
   resetStats()
   void loadStats()
 })
-function drillAnalytics(target: { hidden?: boolean; platform?: string; domain?: string } = {}) {
+function drillAnalytics(target: { hidden?: boolean; platform?: string; domain?: string; day?: string; matchedIn?: string } = {}) {
   reset()
   if (target.hidden) showHidden.value = true
   if (target.platform) platform.value = target.platform
   if (target.domain) domain.value = target.domain
+  if (target.day) day.value = target.day
+  if (target.matchedIn) matchedIn.value = target.matchedIn
   page.value = 0
   view.value = 'feed'
   data.value = undefined
@@ -851,7 +867,7 @@ onUnmounted(() => {
           <div v-if="statsError" class="bar bad"><span role="alert">{{ statsError }}</span><button class="link" @click="loadStats">Повторить</button></div>
           <template v-if="stats && stats.brand === brand">
             <div class="analytics-tools">
-              <p class="analytics-context">{{ current.name }} · {{ stats.days }} дней по дате {{ stats.date_field === 'published' ? 'публикации' : 'обнаружения' }}{{ stats.include_hidden ? ', включая скрытые упоминания' : ', без скрытых упоминаний' }}.</p>
+              <p class="analytics-context">{{ current.name }} · {{ stats.days }} дней по дате {{ dateFieldLabel }}{{ stats.include_hidden ? ', включая скрытые упоминания' : ', без скрытых упоминаний' }}.</p>
               <div class="bar report-actions">
                 <button class="outline" @click="downloadReport('html')"><Download />Отчёт HTML</button>
                 <button class="outline" @click="downloadReport('json')"><Download />Отчёт JSON</button>
@@ -870,11 +886,15 @@ onUnmounted(() => {
               <div><small>Повторов по заголовку</small><b>{{ formatNumber(stats.repeats) }}</b></div>
               <div><small>С фрагментом текста</small><b>{{ Math.round(stats.excerpt_coverage * 100) }}%</b></div>
             </div>
+            <p class="chart-caption">Сюжеты группируются по заголовку; записи без заголовка — по ссылке.</p>
             <h3>По дням</h3>
-            <div class="day-chart" aria-hidden="true">
-              <div v-for="d in daily" :key="d.day" class="day" :title="`${d.day}: ${d.total}`"><i :style="{height: d.total ? Math.max(2, 100*d.total/dailyMax)+'%' : '0'}"/></div>
+            <div class="day-chart" role="group" aria-label="Упоминания по дням">
+              <template v-for="d in daily" :key="d.day">
+                <button v-if="d.total" class="day" :title="`${d.day}: ${d.total}`" :aria-label="`${d.day}: ${d.total} упоминаний`" @click="drillAnalytics({ day: d.day })"><i :style="{height: Math.max(2, 100*d.total/dailyMax)+'%'}"/></button>
+                <div v-else class="day" aria-hidden="true"></div>
+              </template>
             </div>
-            <p class="chart-caption">Максимум за день: {{ dailyMax }} · значения по дням доступны ниже</p>
+            <p class="chart-caption">Максимум за день: {{ dailyMax }} · нажмите на день, чтобы открыть ленту; значения доступны ниже</p>
             <details class="chart-data">
               <summary>Значения по дням</summary>
               <ul><li v-for="d in daily" :key="d.day"><span>{{ d.day }}</span><b>{{ d.total }}</b></li></ul>
@@ -885,7 +905,7 @@ onUnmounted(() => {
             <h3 id="analytics-sources">Источники · топ-20 за период</h3>
             <p id="table-scroll-hint" class="table-hint">Если таблица не помещается, прокрутите её по горизонтали. С клавиатуры — стрелками после перехода к таблице.</p>
             <div class="table-scroll" role="region" aria-labelledby="analytics-sources" aria-describedby="table-scroll-hint" tabindex="0">
-            <table><caption>Упоминания по источникам за {{ stats.days }} дней по дате {{ stats.date_field === 'published' ? 'публикации' : 'обнаружения' }}{{ stats.include_hidden ? ', включая скрытые' : ', без скрытых' }}</caption><thead><tr><th scope="col">Источник</th><th scope="col">Площадка</th><th scope="col">Упоминаний</th><th scope="col">Скрыто</th><th scope="col">Последнее обнаружение</th></tr></thead><tbody>
+            <table><caption>Упоминания по источникам за {{ stats.days }} дней по дате {{ dateFieldLabel }}{{ stats.include_hidden ? ', включая скрытые' : ', без скрытых' }}</caption><thead><tr><th scope="col">Источник</th><th scope="col">Площадка</th><th scope="col">Упоминаний</th><th scope="col">Скрыто</th><th scope="col">Последнее обнаружение</th></tr></thead><tbody>
               <tr v-for="s in stats.top_sources" :key="s.domain"><td><button class="link" @click="drillAnalytics({ domain: s.domain })">{{ s.name }}</button></td><td>{{ labels[s.platform] }}</td><td>{{ s.mentions }}</td><td>{{ s.hidden }}</td><td>{{ date(s.last_found.replace(' ', 'T') + 'Z') }}</td></tr>
             </tbody></table>
             </div>
@@ -897,7 +917,7 @@ onUnmounted(() => {
             </div>
             <h3>Где найдено совпадение</h3>
             <p><small>Фрагмент текста сохранён у {{ Math.round(stats.excerpt_coverage * 100) }}% упоминаний. Точность поиска пока не измеряется — нужна разметка.</small></p>
-            <ul class="bars match-locations"><li v-for="(n,kind) in stats.matched_in" :key="kind"><span>{{ matchLabels[kind as keyof typeof matchLabels] || 'Место совпадения не сохранено' }}</span><b>{{ n }}</b></li></ul>
+            <ul class="bars match-locations"><li v-for="(n,kind) in stats.matched_in" :key="kind"><button @click="drillAnalytics({ matchedIn: String(kind) })">{{ matchLabels[kind as keyof typeof matchLabels] || 'Место совпадения не сохранено' }}</button><b>{{ n }}</b></li></ul>
           </template>
         </template>
         <p v-else-if="!data && !feedError" role="status">Загрузка…</p>
@@ -927,6 +947,10 @@ onUnmounted(() => {
             <select v-model="triageStatus" aria-label="Фильтр по статусу"><option value="">Все статусы</option><option value="new">Новое</option><option value="in_progress">В работе</option><option value="done">Готово</option><option value="ignored">Игнорировано</option></select>
             <input v-model.trim="triageTag" maxlength="60" placeholder="Фильтр по тегу" aria-label="Фильтр по тегу">
           </div>
+          <div v-if="day || matchedIn" class="bar active-filters">
+            <button v-if="day" class="outline" @click="day=''">День: {{ day }} · {{ dateFieldLabel }} <X /></button>
+            <button v-if="matchedIn" class="outline" @click="matchedIn=''">{{ matchLabels[matchedIn as keyof typeof matchLabels] || 'Место совпадения не сохранено' }} <X /></button>
+          </div>
           <details class="saved-section">
           <summary>Сохранённые виды</summary>
           <div class="bar saved-views">
@@ -942,9 +966,9 @@ onUnmounted(() => {
           <div class="bar summary" tabindex="-1">
             <span aria-live="polite">{{ showHidden ? 'Скрытых по фильтрам' : 'В ленте по фильтрам' }}: {{ data.total }}</span>
             <small class="summary-note" :title="showHidden ? 'Показаны только скрытые упоминания' : 'Сначала новые. Показаны все сохранённые упоминания, включая старые публикации.'">{{ showHidden ? 'только скрытые' : 'сначала новые' }} · скрыто всего: {{ data.hidden_total }}</small>
-            <button v-if="search || platform || source || domain || sentiment || triageStatus || triageTag || showHidden" class="end" @click="reset">Сбросить фильтры</button>
+            <button v-if="hasFilters || showHidden" class="end" @click="reset">Сбросить фильтры</button>
           </div>
-          <p v-if="!data.total">{{ current.running ? 'Ищем публикации…' : showHidden ? 'По этим фильтрам скрытых нет.' : search || platform || source || domain || sentiment || triageStatus || triageTag ? 'По этим фильтрам ничего не найдено.' : 'Упоминаний пока нет. Посмотрите результаты проверок в истории.' }}<button v-if="search || platform || source || domain || sentiment || triageStatus || triageTag || showHidden" class="link" @click="reset">Сбросить фильтры</button></p>
+          <p v-if="!data.total">{{ current.running ? 'Ищем публикации…' : showHidden ? 'По этим фильтрам скрытых нет.' : hasFilters ? 'По этим фильтрам ничего не найдено.' : 'Упоминаний пока нет. Посмотрите результаты проверок в истории.' }}<button v-if="hasFilters || showHidden" class="link" @click="reset">Сбросить фильтры</button></p>
           <article v-for="(m,index) in data.mentions" :key="m.url">
             <div class="meta"><b>{{ m.source }}</b><span v-if="labels[m.platform] !== m.source" :class="'p-'+m.platform">{{ labels[m.platform] }}</span><span v-if="m.sentiment" :class="'s-'+m.sentiment">{{ sentimentLabels[m.sentiment] }}</span><button class="end hide" :aria-label="(m.hidden ? 'Вернуть' : 'Скрыть') + ' упоминание «' + m.title + '»'" :disabled="hiding === m.url" @click="toggleHidden(m, index)">{{ m.hidden ? 'Вернуть' : 'Скрыть' }}</button></div>
             <div class="mention-dates"><time v-if="m.published" :datetime="m.published">Опубликовано: {{ date(m.published) }}</time><span v-else>Дата публикации неизвестна</span><time :datetime="m.found_at.replace(' ', 'T') + 'Z'">Обнаружено: {{ date(m.found_at.replace(' ', 'T') + 'Z') }}</time></div>

@@ -1,190 +1,190 @@
 <?xml version='1.0' encoding='utf-8'?>
-<review version="1" role="review" reviewer="agent:implementer-self-review" run="410a4d72a8f528ad844b3bd4e42badf19ac384414ee17f88ac81af2c6b0725b6" candidate_id="abd05a23549f45a45d3821414cc8e793b4cb0b97f831aed70df3f441cd61eff4">
+<review version="1" role="review" reviewer="agent:implementer-self-review" run="15dcce843029e3e943d677c2d539ad13f51ed4472debcb50d12ad5009d2ef30d" candidate_id="17d4b1b589dcd543552fec6714ac23fa7076dd780f4fe852546da80a104b2259">
   <verdict target="EXP-DISC-001" decision="pass" reason="The fixture yields two links from one publisher and rejects a publisher-only match. Replay adds zero rows. Smoke confirms the same domain through the CLI. Deduplication is scoped to the normalized brand and URL.">
-    <evidence_ref seq="39695" />
+    <evidence_ref seq="40907" />
   </verdict>
   <verdict target="EXP-DISC-002" decision="pass" reason="Offline replay adds zero after two matches. CLI finds the second-page comment despite disabled comments on the first video. Tests exercise HTTP quota errors and partial persistence. Live coverage remains unverified.">
-    <evidence_ref seq="39856" />
+    <evidence_ref seq="41068" />
   </verdict>
   <verdict target="EXP-DISC-003" decision="pass" reason="VK fixture produced two public candidates, one wall post and one matching comment with a reply URL, with no additions on replay. Non-matching comments were ignored. Group access failure preserved the post and comment. Live access needs a token.">
-    <evidence_ref seq="39805" />
+    <evidence_ref seq="41017" />
   </verdict>
   <verdict target="EXP-DISC-004" decision="pass" reason="The mixed SQLite test asserted an empty result for a second brand and exact domain sets in all four platform histories.">
-    <evidence_ref seq="39357" />
+    <evidence_ref seq="40569" />
   </verdict>
   <verdict target="EXP-DISC-005" decision="pass" reason="The request omits paid Stars. Only one public post survived the fixture filters. Renaming its channel updated the URL with zero additions. Live access pending.">
-    <evidence_ref seq="39752" />
+    <evidence_ref seq="40964" />
   </verdict>
   <verdict target="EXP-DISC-006" decision="pass" reason="Offline quota failure left four matches, recovery added two and replay added zero. All six URLs and four candidates were keyed to one topic. CLI smoke confirmed six matches via alias.">
-    <evidence_ref seq="39841" />
+    <evidence_ref seq="41053" />
   </verdict>
   <verdict target="EXP-DISC-007" decision="pass" reason="After reopening SQLite an early check ran no jobs. The news exclusion left one URL despite a VK failure. Recovery and a wall-only post added one each, then the cursor rotated with zero duplicates. CLI smoke ran in separate processes.">
-    <evidence_ref seq="39697" />
+    <evidence_ref seq="40909" />
   </verdict>
   <verdict target="EXP-DISC-008" decision="pass" reason="Two API checks produced three links and four run records for one topic. Source and platform filters worked. Searching for a normalized excerpt-only term returned exactly one link with the original text and body label. Smoke read back an empty topic.">
-    <evidence_ref seq="39349" />
+    <evidence_ref seq="40564" />
   </verdict>
   <verdict target="EXP-DISC-009" decision="pass" reason="The API rejected concurrent collection with 409. Fresh record 12917 shows acquired=false between successful claims. The scheduler skipped the busy topic and collected Other. The latest claim succeeded.">
-    <evidence_ref seq="39690" />
+    <evidence_ref seq="40902" />
   </verdict>
   <verdict target="EXP-DISC-010" decision="pass" reason="Changing 60 to 2 minutes moved the first deadline to 1120. At 1119 no work ran. Restart at 1120 added two links for Orbit only and advanced the deadline to 1240. Disabling cleared the deadline, skipped the overdue check and allowed manual replay.">
-    <evidence_ref seq="39339" />
+    <evidence_ref seq="40544" />
   </verdict>
   <verdict target="EXP-DISC-011" decision="pass" reason="Namespaced feed yielded two exact Yandex body excerpts with zero page reads. Related links were excluded, interview content survived and replay added zero. The page window still shares pages at 1799 seconds and refreshes at 1800. Regional and article matches survived a feed failure and a page timeout.">
-    <evidence_ref seq="39607" />
+    <evidence_ref seq="40819" />
   </verdict>
   <verdict target="EXP-DISC-012" decision="pass" reason="A broken candidate did not prevent discovery. Three same-host items gave a direct replacement, a body hit and one exclusion. Reopened SQLite reused the feed. A timeout preserved its address and the cooldown blocked premature requests. Control and foreign links were absent from requests and a private address opened no socket.">
-    <evidence_ref seq="39606" />
+    <evidence_ref seq="40818" />
   </verdict>
   <verdict target="EXP-DISC-013" decision="pass" reason="The nested news index skipped a root cycle and malformed XML. Five links and three page reads yielded a dated headline and undated alias once, then zero additions. A separate request trace stops at four maps and skips the third level.">
-    <evidence_ref seq="39512" />
+    <evidence_ref seq="40724" />
   </verdict>
   <verdict target="EXP-DISC-014" decision="pass" reason="Dzen kept the dated alias and rejected a foreign URL and an exclusion. Replay added zero and a truncated archive failed.">
-    <evidence_ref seq="39466" />
+    <evidence_ref seq="40678" />
   </verdict>
   <verdict target="EXP-DISC-015" decision="pass" reason="Two direct records yielded one saved mention and the other publisher timed out. Pausing blocked the direct request and Google match but allowed the second topic. Resuming grew the original archive from one to three. Browser controls opened the correct domain feed.">
-    <evidence_ref seq="39337" />
+    <evidence_ref seq="40542" />
   </verdict>
   <verdict target="EXP-DISC-016" decision="pass" reason="Three validated additions start at zero. The reopened collector saves two stories while a feed is paused, then the third after resume. The other topic makes no requests. Invalid inputs leave the catalog empty and a repeated domain returns 409.">
-    <evidence_ref seq="39328" />
+    <evidence_ref seq="40533" />
   </verdict>
   <verdict target="EXP-DISC-017" decision="pass" reason="Each of six domains has one distinct outcome with no saved matches. Pause overrides two scanned items and resume restores the successful status. The same six domains are waiting in the other topic. A subsequent direct feed test reports one failure and one scan.">
-    <evidence_ref seq="39336" />
+    <evidence_ref seq="40541" />
   </verdict>
   <verdict target="EXP-DISC-018" decision="pass" reason="A 429 persisted a retry deadline of 2200. After reopening SQLite, the second topic saved a direct RSS match while skipping Google at 2199. Search resumed at 2200. Offline tests also verified recovery after a timeout, a same-host redirect and rejection of loops and foreign hosts. The Windows task started the local API with the original Qegg deadline.">
-    <evidence_ref seq="39608" />
+    <evidence_ref seq="40820" />
   </verdict>
   <verdict target="EXP-DISC-019" decision="pass" reason="Declared and ordinary links won in priority order. The second common address yielded one local Atom entry with a dated body match. Reopening used the saved URL once without duplicates. Six invalid candidates led to sitemap validation while an explicit invalid URL stopped immediately.">
-    <evidence_ref seq="39488" />
+    <evidence_ref seq="40700" />
   </verdict>
   <verdict target="EXP-DISC-020" decision="pass" reason="Each platform stored one direct URL for the alias and zero on replay. A foreign wall and an excluded message were absent. Unreadable YouTube failed explicitly and a partial VK failure retained the accessible post. Coverage is limited to public pages and archive samples.">
-    <evidence_ref seq="39742" />
+    <evidence_ref seq="40954" />
   </verdict>
   <verdict target="EXP-DISC-021" decision="pass" reason="The workspace reported one hidden mention and split the feed into visible and hidden views. Hiding one of two mentions left the default feed at one, the hidden view returned exactly that URL flagged hidden and the second topic kept its mention. A schemeless URL was rejected with 422. Restoring returned both and cleared the hidden count.">
-    <evidence_ref seq="39324" />
+    <evidence_ref seq="40529" />
   </verdict>
   <verdict target="EXP-DISC-023" decision="pass" reason="The local callback rejected a mismatched state without exchanging the code. A matching state exchanged once with the PKCE verifier and device id. Tokens were written outside the repository, and a valid access token avoided a request while an expired one refreshed and replaced the stored refresh token.">
-    <evidence_ref seq="39808" />
+    <evidence_ref seq="41020" />
   </verdict>
   <verdict target="EXP-DISC-024" decision="pass" reason="The brand search resolved the Qegg organization and ignored the unrelated one. Two reviews were saved once with unique links, the excluded review was skipped and replay added zero. A captcha page returned an explicit error. Live collection from the public page saved 15 reviews.">
-    <evidence_ref seq="39630" />
+    <evidence_ref seq="40842" />
   </verdict>
   <verdict target="EXP-DISC-025" decision="pass" reason="Reviewed analytics and the bounded-window regression: three recent mentions give two hidden, one repeat and excerpt coverage 2/3; old mentions, old runs and another topic are excluded from every field. A one-day empty window clears totals, groups, excerpts and health. The original cross-topic and invalid-window tests also pass.">
-    <evidence_ref seq="39309" />
+    <evidence_ref seq="40514" />
   </verdict>
   <verdict target="EXP-DISC-026" decision="pass" reason="The API test edits one topic from the workspace: an empty platform list is rejected and an unknown topic returns 404. The existing news job keeps its due and cursor, a removed platform stops collecting and a new one starts ready. The paused topic rejects manual runs and resumes them, the topic.updated log proves enabled=true, and the other topic keeps its platforms, interval and enabled state.">
-    <evidence_ref seq="39351" />
+    <evidence_ref seq="40556" />
   </verdict>
   <verdict target="EXP-DISC-027" decision="pass" reason="Reviewed maintenance.py and its regression tests: SQLite backup includes committed WAL rows and settings, reopens with integrity_check, restore exclusively creates a new file, and retention removes only validated owned snapshots. Missing, corrupt, existing and hardlink destinations are tested. No live database restore was performed.">
-    <evidence_ref seq="39463" />
+    <evidence_ref seq="40675" />
   </verdict>
   <verdict target="EXP-DISC-028" decision="pass" reason="Reviewed pilot_report and its fixture test: five in-window attempts yield four finished, two successful, one unfinished, one DNS and one 429; bytes remain unchanged. Empty windows have no rate and precision and coverage explicitly remain unmeasured.">
-    <evidence_ref seq="39567" />
+    <evidence_ref seq="40779" />
   </verdict>
   <verdict target="EXP-DISC-029" decision="pass" reason="Reviewed health and its API tests: initialized readable tables and scheduler readiness return ready; missing, uninitialized, corrupt databases and scheduler failure return 503 without creating a file or returning its path. This is local readiness, not a guarantee of external collector availability.">
-    <evidence_ref seq="39322" />
+    <evidence_ref seq="40527" />
   </verdict>
   <verdict target="EXP-DISC-030" decision="pass" reason="Fresh browser checks on the isolated fixture API show overview entry, project switcher and sidebar sections, a single 58px locally scrolling mobile section row and no document overflow at 375, 768 and 1440 across analytics, overview and comparison. Mobile first mention starts at 712px. Independent static review findings were fixed and verified; this acceptance is implementer review, not independent attestation. Analytics delayed response A does not replace B, explicit refresh updates B, dialog focus enters INPUT and seven-day analytics shows seven bars. Supplemental checks validate delayed hide topic switching and filtered CSV count; dates/platform behavior retains its prior review evidence in docs/design-review-20261216.md.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-031" decision="pass" reason="Reviewed release exclusions, manifest verification, empty review template and guarded initialization. The regression executes the actual packaging script on an isolated Git fixture and verifies ZIP membership, hashes, unchanged source review and overwrite refusal. Installation verification explicitly skips semantic review; full strict check still rejects missing verdicts with V12 and acceptance requires a fresh candidate review.">
-    <evidence_ref seq="39610" />
+    <evidence_ref seq="40822" />
   </verdict>
   <verdict target="EXP-DISC-032" decision="pass" reason="Reviewed the per-query exception boundary: only news catches expected network and response failures locally, so later aliases can save matches while errors remain in the returned platform result. Other connectors retain their exception behavior. Tests exercise DNS and invalid RSS before an alias match, replay with zero additions, and shared HTTP 429 cooldown with one fetch and retained direct-feed match. This does not demonstrate improved live DNS availability or the 95 percent target.">
-    <evidence_ref seq="39534" />
+    <evidence_ref seq="40746" />
   </verdict>
   <verdict target="EXP-DISC-033" decision="pass" reason="Fresh browser checks on the isolated fixture API show overview entry, project switcher and sidebar sections, a single 58px locally scrolling mobile section row and no document overflow at 375, 768 and 1440 across analytics, overview and comparison. Mobile first mention starts at 712px. Independent static review findings were fixed and verified; this acceptance is implementer review, not independent attestation. Analytics delayed response A does not replace B, explicit refresh updates B, dialog focus enters INPUT and seven-day analytics shows seven bars. Supplemental checks validate delayed hide topic switching and filtered CSV count; dates/platform behavior retains its prior review evidence in docs/design-review-20261216.md.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-034" decision="pass" reason="Reviewed src/sentiment.py and its 14 tests: lexicon scoring is bounded to -100..100, negation within three tokens flips the sign, intensifiers raise the absolute score, eight aspects are extracted, annotate() is bounded by limit, idempotent and topic-scoped, and the workspace API exposes the label, score and aspects in feed items with a sentiment filter. A negative filter on the isolated copy returned one mention with sentiment negative and score -6. Rule-based scoring is intentionally honest: it is not a measured precision or recall claim.">
-    <evidence_ref seq="39724" />
+    <evidence_ref seq="40936" />
   </verdict>
   <verdict target="EXP-DISC-035" decision="pass" reason="Reviewed src/cards.py, its 7 tests and the workspace API/UI: cards are created, edited, filtered and deleted only within their topic, duplicate pairs are detected by normalized phone or address, and CSV import/export round-trips. Endpoint checks on the isolated copy created, paused, listed, exported and deleted a card; the Cards panel added and removed a card through the UI. No live company data was changed.">
-    <evidence_ref seq="39403" />
+    <evidence_ref seq="40615" />
   </verdict>
   <verdict target="EXP-DISC-036" decision="pass" reason="Reviewed src/twogis.py, tests/twogis.json and 7 tests: a matching organization saves reviews once with dated unique links, replay adds zero, pagination is bounded, unrelated organizations and excluded terms are ignored, and a missing key or HTTP block fails explicitly without network access when no key is configured. monitor --fixtures tests --platform 2gis saved one review through the normal collection path. Live access was not exercised because no TWOGIS_KEY is configured.">
-    <evidence_ref seq="39802" />
+    <evidence_ref seq="41014" />
   </verdict>
   <verdict target="EXP-DISC-037" decision="pass" reason="Reviewed src/avito.py, tests/avito.html and 9 tests: fixture listings are saved once by URL, excluded terms are skipped, replay adds zero, topics stay isolated, and live mode requires both the live flag and AVITO_LIVE=1; captcha, 403 and 429 responses fail explicitly with no bypass. monitor --fixtures tests --platform avito saved three Orbit listings through the normal collection path. No live Avito request was made.">
-    <evidence_ref seq="39366" />
+    <evidence_ref seq="40578" />
   </verdict>
   <verdict target="EXP-DISC-038" decision="pass" reason="Reviewed src/alerts.py, its 12 tests and the workspace API/UI: rules are stored per topic, matching new-mention, keyword, negative and run-error events enter the outbox once, an injectable transport records sent or failed delivery with attempts and response, and disabled rules plus other topics send nothing. Endpoint checks on the isolated copy created, edited, listed and deleted a rule and ran delivery with zero pending; the Alerts panel added and removed a rule through the UI. No real Telegram message was sent.">
-    <evidence_ref seq="39268" />
+    <evidence_ref seq="40473" />
   </verdict>
   <verdict target="EXP-DISC-041" decision="pass" reason="API tests assert exact per-project and period totals, error and unfinished counts and attention order, including a backlog above 500 old records. Browser search narrows a portfolio above 100 projects without changing global KPI totals.">
-    <evidence_ref seq="39286" />
+    <evidence_ref seq="40491" />
   </verdict>
   <verdict target="EXP-DISC-042" decision="pass" reason="Tests assert bounded-period totals, platform and sentiment splits, duplicate normalization, empty and unknown selections and exact share denominators. Repeated topics preserve a comma-containing project even when its name segments are existing projects. Browser empty selection stays empty and an explicit two-project group survives navigation and reload.">
-    <evidence_ref seq="39414" />
+    <evidence_ref seq="40626" />
   </verdict>
   <verdict target="EXP-DISC-043" decision="pass" reason="Fresh browser checks restore search, sentiment, triage status and tag and period after reload; Back and Forward restore sections. A named local view applies and deletes successfully. Project group is preserved as repeated URL compare parameters. Source and domain serialization and watcher restoration were reviewed in app.vue.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-044" decision="pass" reason="Module and API tests verify topic and period isolation, all report sections, HTML escaping and JSON round trip, and refusal to overwrite an existing export. A greater-than-500 archive is fully annotated. Browser buttons download standalone HTML and valid JSON for orbit with expected filenames.">
-    <evidence_ref seq="39624" />
+    <evidence_ref seq="40836" />
   </verdict>
   <verdict target="EXP-DISC-045" decision="pass" reason="Module and API tests verify topic ownership even for shared URLs, reject foreign and unknown mentions, normalize and deduplicate tags and filter exact tags and states. Reading triage preserves rollback of an existing transaction. Browser status, tags and note survive reload and combined filters return the intended mention.">
-    <evidence_ref seq="39788" />
+    <evidence_ref seq="41000" />
   </verdict>
   <verdict target="EXP-DISC-046" decision="pass" reason="Fresh browser checks on the isolated fixture API show overview entry, project switcher and sidebar sections, a single 58px locally scrolling mobile section row and no document overflow at 375, 768 and 1440 across analytics, overview and comparison. Mobile first mention starts at 712px. Independent static review findings were fixed and verified; this acceptance is implementer review, not independent attestation.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-047" decision="pass" reason="Tests assert the source catalog contains Russian social, messenger, video, review, local and marketplace platforms with honest access modes and connected or planned status, every package member exists, core includes social plus review/local defaults, configured_package contains only connected connectors and logs sources.loaded, and unknown/traversal keys are rejected without mutating copies.">
-    <evidence_ref seq="39749" />
+    <evidence_ref seq="40961" />
   </verdict>
   <verdict target="EXP-DISC-048" decision="pass" reason="Tests assert idempotent migration preserves legacy rows with explicit defaults, enriched records round-trip author, native id, body, media, metrics, rating, reply, deletion and provenance, repeated saves update one row while preserving found_at, topics stay isolated, invalid kinds/methods/payloads write nothing, and save logs records.changed.">
-    <evidence_ref seq="39854" />
+    <evidence_ref seq="41066" />
   </verdict>
   <verdict target="EXP-DISC-049" decision="pass" reason="Tests assert separate metadata-only profiles expose no cookie contents, enrollment marks ready only after injected opener success, failed login stays needs_login, missing/needs_login/expired/blocked states refuse launch, ready action runs through injected starter with cleanup on errors and records check, clearing requires confirmation, and unsafe keys are rejected.">
-    <evidence_ref seq="39382" />
+    <evidence_ref seq="40594" />
   </verdict>
   <verdict target="EXP-DISC-050" decision="pass" reason="CLI and API tests assert browser-capable platforms list without cookie contents or profile paths, connector and profile states stay separate, login through injected opener marks ready, unknown platforms and browser launch failures return explicit errors, and clearing requires confirmation while preserving the profile without it.">
-    <evidence_ref seq="39381" />
+    <evidence_ref seq="40593" />
   </verdict>
   <verdict target="EXP-DISC-051" decision="pass" reason="Browser check on the isolated API at 8001: Connections lists 46 platforms, search Rutube leaves one planned/missing row, category social leaves four rows, ready filter shows empty state, delayed mocked login shows waiting text then ready feedback, document width fits viewport at 375/768/1440 and the table scrolls locally with no page errors.">
     <slice kind="code" file="tests/workspace-browser.js" from="38" to="96" />
   </verdict>
   <verdict target="EXP-DISC-052" decision="pass" reason="Tests assert Rutube fixture saves a matched video and comment with author, dates, views, likes, native id and public-web provenance, exclusions skip text, hidden and foreign content is ignored, replay adds zero, live pagination follows bounded next links, HTTP 429 fails explicitly, and monitor fixture routing works.">
-    <evidence_ref seq="39662" />
+    <evidence_ref seq="40874" />
   </verdict>
   <verdict target="EXP-DISC-053" decision="pass" reason="Reviewed src/dzen.py, its six tests and tests/dzen.json: fixture search saves a matching article and video once with title, author, relative publication date, canonical URL without query, native id, views/duration and fixture provenance; excluded text, foreign hosts and duplicates are skipped, topics stay isolated, scrolling is bounded to five steps, a ready dzen profile runs through run_with_profile with browser_profile provenance, the public fallback cleans up its temporary profile, and empty, captcha and invalid results fail explicitly. Monitor routes dzen fixtures and records platform errors. A live public Playwright search for ???? ????? saved three matching cards in 5.25 seconds without login.">
-    <evidence_ref seq="39423" />
+    <evidence_ref seq="40635" />
   </verdict>
   <verdict target="EXP-DISC-054" decision="pass" reason="Reviewed src/ok.py, its seven tests and tests/ok.json: public group wall blocks are parsed into posts with group author, date, text, likes/shares/views, native id, canonical topic URL and provenance; foreign group blocks and excluded text are skipped, replay adds zero, groups are capped at three and scrolling at five steps, handles are validated without path traversal, and missing groups, captcha and empty pages fail explicitly. A ready OK profile runs through run_with_profile with browser-profile provenance; otherwise a temporary public Chromium profile is cleaned up. Monitor routes OK fixtures and records platform errors. A live public run on ok.ru/dodopizza saved one matching post in 2.37 seconds without login.">
-    <evidence_ref seq="39546" />
+    <evidence_ref seq="40758" />
   </verdict>
   <verdict target="EXP-DISC-055" decision="pass" reason="Reviewed src/pikabu.py, its six tests and tests/pikabu.json: story cards are parsed into posts with title, author, date, rating, views, native id, canonical URL and provenance; foreign hosts and excluded text are skipped, replay adds zero, topics stay isolated, scrolling is bounded to five steps, blocked, captcha and empty pages fail explicitly, a ready Pikabu profile runs through run_with_profile with browser-profile provenance, the public fallback cleans up, and monitor routes the fixture and records platform errors. A live public search for ???? ????? saved 2 sources and 4 mentions in 5.08 seconds.">
-    <evidence_ref seq="39565" />
+    <evidence_ref seq="40777" />
   </verdict>
   <verdict target="EXP-DISC-056" decision="pass" reason="Reviewed src/tenchat.py, its six tests and tests/tenchat.json: publications are parsed into posts with title, author, date, native id, canonical URL and provenance; excluded text and duplicates are skipped, topics stay isolated, scrolling is bounded, and collection without a ready profile is refused with an explicit login error (verified live against the workspace). A ready profile path runs through run_with_profile, empty pages fail explicitly, and monitor routes the fixture and records platform errors. No live logged-in TenChat search was performed.">
-    <evidence_ref seq="39772" />
+    <evidence_ref seq="40984" />
   </verdict>
   <verdict target="EXP-DISC-057" decision="pass" reason="Reviewed src/habr.py, its five tests and tests/habr.xml: RSS search items are parsed into articles with title, author, ISO date, native id, canonical URL, HTML-cleaned excerpt and provenance; foreign hosts, non-article paths, excluded text and duplicates are skipped, replay adds zero, topics stay isolated, the live feed uses an encoded query, and blocked, invalid or empty feeds fail explicitly. Monitor routes the XML fixture and records platform errors. A live public RSS search for ???? ????? saved 5 matching articles in 0.66 seconds without login.">
-    <evidence_ref seq="39448" />
+    <evidence_ref seq="40660" />
   </verdict>
   <verdict target="EXP-DISC-058" decision="pass" reason="Reviewed src/otzovik.py, its five tests and tests/otzovik.json: product and review pages are parsed into reviews with product, author, rating, date, title, body, pros/cons, native id, canonical URL and provenance; foreign hosts and excluded text are skipped, replay adds zero, topics stay isolated, products and reviews are bounded, blocked and empty results fail explicitly, a ready profile runs collection through run_with_profile, the public fallback cleans up, and monitor routes the fixture and records platform errors. A live public run for ???? ????? saved 2 sources and 4 reviews in 6.05 seconds.">
-    <evidence_ref seq="39556" />
+    <evidence_ref seq="40768" />
   </verdict>
   <verdict target="EXP-DISC-059" decision="pass" reason="Reviewed src/irecommend.py, its five tests and tests/irecommend.json: review teasers are parsed with product, author, rating, date, title, body, native id, canonical URL and provenance; duplicates and excluded text are skipped, topics stay isolated, products and reviews are bounded, blocked and empty results fail explicitly, a ready profile runs collection through run_with_profile, the public fallback cleans up, and monitor routes the fixture and records platform errors. A live public run for ???? ????? saved 1 source and 2 teasers in 2.23 seconds.">
-    <evidence_ref seq="39455" />
+    <evidence_ref seq="40667" />
   </verdict>
   <verdict target="EXP-DISC-060" decision="pass" reason="Reviewed src/triage.py and its reply tests: a draft is saved on one mention of its topic with an ISO timestamp, reads back by URL, can be cleared to an empty draft without a timestamp, is limited to 2000 characters, rejects unknown mentions and mentions of another topic, and leaves triage status, tags and note unchanged. The local API exposes the same operation and returns 422 for foreign or unknown mentions.">
-    <evidence_ref seq="39784" />
+    <evidence_ref seq="40996" />
   </verdict>
   <verdict target="EXP-DISC-061" decision="pass" reason="Reviewed the reviews endpoint, Review models and tests: only review-like mentions of the requested topic are returned with source, platform, author, rating, body, provenance, reply draft and triage; platform and normalized text filters, deterministic pagination and topic isolation are asserted, another topic returns 404, and the reply endpoint rejects mentions outside the topic. Nuxt typecheck and build pass with the new Reviews section.">
-    <evidence_ref seq="39641" />
+    <evidence_ref seq="40853" />
   </verdict>
   <verdict target="EXP-DISC-062" decision="pass" reason="Reviewed export jobs in src/reports.py and src/schedule.py plus tests: jobs store period, format, directory and interval per topic, invalid settings and unknown topics are rejected, due jobs write a new non-overwritten report file and advance their deadline, early calls do nothing, failures are counted and rescheduled, and jobs can be listed and removed. The CLI exposes export-save/list/run/remove and the scheduler runs due exports.">
-    <evidence_ref seq="39430" />
+    <evidence_ref seq="40642" />
   </verdict>
   <verdict target="EXP-DISC-063" decision="pass" reason="Reviewed src/yandex_business.py, its four tests and tests/yandex_business.json: inbox entries are stored once with author, date, rating, body, native id, canonical Yandex URL and provenance; malformed and foreign URLs are skipped; live collection and publication require a ready yandex_business profile and run through run_with_profile; replies require confirm=True, a valid length and an existing mention, are published once through an injected replier, and only a confirmed result writes reply_text, reply_at and published provenance. Repeats and unconfirmed publications leave the record unchanged. No live Yandex Business login was available, so the browser selectors still need verification with the user profile.">
-    <evidence_ref seq="39825" />
+    <evidence_ref seq="41037" />
   </verdict>
   <verdict target="EXP-DISC-064" decision="pass" reason="Reviewed src/yell.py, its six tests and tests/yell.json: company search and review pages are parsed into reviews with company, author, rating, date, title, body, native id, canonical company URL and provenance; unrelated companies and excluded text are skipped, replay adds zero, topics stay isolated, companies and scrolling are bounded, blocked, captcha and empty pages fail explicitly, a ready Yell profile runs through run_with_profile and the public fallback cleans up. Monitor routes the fixture and records platform errors. A live public run for ???? ????? in Moscow saved 2 sources and 7 reviews with correct ratings in 5.64 seconds.">
-    <evidence_ref seq="39849" />
+    <evidence_ref seq="41061" />
   </verdict>
   <verdict target="EXP-DISC-065" decision="pass" reason="Reviewed src/google_maps.py, its six tests and tests/google_maps.json: place cards are saved once with name, rating, address, category, phone, native place id from the data URL, canonical place URL and provenance; foreign hosts and excluded text are skipped, topics stay isolated, places and scrolling are bounded, consent, captcha, blocked and empty responses fail explicitly, a ready Google Maps profile runs through run_with_profile and the public fallback cleans up. Monitor routes the fixture and records platform errors. A live public search for ???? ????? saved 8 place cards with ratings in 3.31 seconds. Headless Google Maps is a limited version without reviews, so review collection remains out of scope without login or API.">
-    <evidence_ref seq="39442" />
+    <evidence_ref seq="40654" />
   </verdict>
   <verdict target="EXP-DISC-066" decision="pass" reason="Fresh browser checks on the built workspace at 375/768/1440: a forced /api/workspace 500 shows the retryable feed error (no endless loading) and ????????? reloads 30 articles; Reviews paginates 30 to 38 rows via ???????? ???; typing a reply saves automatically and shows ?????????, with a beforeunload guard while a save is pending; the analytics day chart exposes 30 day/value rows in a details list; duplicate source/platform badges are suppressed when labels match; icon and toolbar controls are 44px tall on mobile. All 21 viewport/view combinations had zero console errors and no horizontal overflow.">
     <slice kind="code" file="web/app/app.vue" from="763" to="789" />
@@ -204,7 +204,7 @@
     <slice kind="code" file="web/app/components/PublisherList.vue" from="120" to="146" />
   </verdict>
   <verdict target="EXP-DISC-069" decision="pass" reason="Reviewed the cooperative cancel in src/schedule.py and its test: a cancel request made during the first platform stops the loop before the next platform, logs collection.cancelled with the topic, keeps the completed platform result and next run discards the flag. The local API exposes POST /api/runs/cancel and returns 200 for an existing topic; the workspace shows ?????????? ???? while a topic is running.">
-    <evidence_ref seq="39665" />
+    <evidence_ref seq="40877" />
   </verdict>
   <verdict target="EXP-DISC-070" decision="pass" reason="Fresh browser checks: dialog titles read ?????????? ????????/?????? ???????; an unsaved new-topic draft and a new-card draft were restored after closing and reopening with the hint, and drafts clear after save; triage showed inline ???????????; counters render ?38 ????????; the section navigation is 10 links with aria-current, deep-link hrefs, working back navigation and a visible active item on mobile at 375px. Typecheck and build pass.">
     <slice kind="code" file="web/app/app.vue" from="243" to="250" />
@@ -222,5 +222,9 @@
   <verdict target="EXP-DISC-072" decision="pass" reason="Implementer browser review of the fresh production build at 1440, 768 and 375: analytics switches between discovery and publication dates and keeps both in the URL; excluding hidden mentions changes the total from 52 to 48 while the hidden card still shows 4; 37 undated mentions are disclosed; stories plus repeats reconcile with the total (52 = 51 + 1); a platform bar, a source row, the total card and the hidden card open the feed with platform=dzen, domain=yandex:1207372605, no filter and hidden=1; the health table exposes the last success; no document overflow and no console errors. API tests cover the date field, hidden toggle, stories and last_ok. Typecheck and build pass.">
     <slice kind="code" file="src/api.py" from="450" to="519" />
     <slice kind="code" file="web/app/app.vue" from="860" to="900" />
+  </verdict>
+  <verdict target="EXP-DISC-073" decision="pass" reason="Implementer browser review of the fresh production build at 1440, 768 and 375: a day bar opens the feed with day=2026-12-15 and a removable chip labelled with the selected discovery date; a match-location bar opens matched_in=not_recorded with its chip; a direct URL with day, matched_in and date=published restores both chips and the publication label; the stories caption explains title grouping; no document overflow and no console errors. API tests cover day filtering by found and published dates, match locations and invalid values. Typecheck and build pass.">
+    <slice kind="code" file="src/api.py" from="346" to="407" />
+    <slice kind="code" file="web/app/app.vue" from="889" to="895" />
   </verdict>
 </review>

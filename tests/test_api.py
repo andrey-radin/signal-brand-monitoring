@@ -709,6 +709,41 @@ class WorkspaceTest(unittest.TestCase):
                               published['stories'], published['undated']), ('published', 2, 0, 2, 2))
             self.assertEqual(client.get('/api/analytics?brand=orbit&date_field=bad').status_code, 422)
 
+    def test_workspace_filters_by_day_date_field_and_match_location(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                patch('src.api.DATABASE', str(Path(folder) / 'topics.db')), TestClient(app) as client:
+            client.post('/api/topics', json={'name': 'Orbit', 'platforms': ['news']}).raise_for_status()
+            with closing(sqlite3.connect(Path(folder) / 'topics.db')) as db, db:
+                db.execute("INSERT INTO sources(domain,name) VALUES('press.example','Press')")
+                db.executemany('''INSERT INTO mentions(brand,url,domain,title,published,found_at)
+                                  VALUES(?,?,?,?,?,?)''', [
+                    ('orbit', 'https://press.example/a', 'press.example', 'Orbit A',
+                     '2026-01-02 10:00:00', '2026-01-05 10:00:00'),
+                    ('orbit', 'https://press.example/b', 'press.example', 'Orbit B',
+                     '2026-01-03 10:00:00', '2026-01-05 11:00:00'),
+                    ('orbit', 'https://press.example/c', 'press.example', 'Orbit C',
+                     None, '2026-01-06 10:00:00'),
+                ])
+                db.executemany('INSERT INTO news_excerpts VALUES(?,?,?,?)', [
+                    ('orbit', 'https://press.example/a', 'body', 'Orbit A excerpt'),
+                    ('orbit', 'https://press.example/c', 'page', 'Orbit C excerpt'),
+                ])
+            def urls(**query):
+                response = client.get('/api/workspace', params={'brand': 'orbit', **query})
+                self.assertEqual(response.status_code, 200, response.text)
+                return {item['url'] for item in response.json()['mentions']}
+            self.assertEqual(len(urls()), 3)
+            self.assertEqual(urls(day='2026-01-05'), {'https://press.example/a', 'https://press.example/b'})
+            self.assertEqual(urls(day='2026-01-03', date_field='published'), {'https://press.example/b'})
+            self.assertEqual(urls(day='2026-01-05', date_field='published'), set())
+            self.assertEqual(urls(matched_in='body'), {'https://press.example/a'})
+            self.assertEqual(urls(matched_in='page'), {'https://press.example/c'})
+            self.assertEqual(urls(matched_in='not_recorded'), {'https://press.example/b'})
+            self.assertEqual(client.get('/api/workspace', params={
+                'brand': 'orbit', 'day': '05.01.2026'}).status_code, 422)
+            self.assertEqual(client.get('/api/workspace', params={
+                'brand': 'orbit', 'date_field': 'bad'}).status_code, 422)
+
     def test_all_six_platforms_create_and_edit(self):
         attach(logging.getLogger('topics'), expectation='EXP-DISC-026', anchor='src/api.py#edit_topic')
         platforms = ['news', 'youtube', 'vk', 'telegram', 'dzen', 'yandex']

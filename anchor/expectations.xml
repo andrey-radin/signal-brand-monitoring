@@ -276,4 +276,8 @@
     <statement>Browser and API checks show analytics switching between discovery and publication dates, excluding hidden mentions from all figures while still reporting them, disclosing undated mentions, showing stories and repeats that reconcile with the total, exposing the last successful run per platform, and opening the filtered feed from a metric, platform bar or source row without document overflow at 375, 768 and 1440 pixels</statement>
     <evidence kind="manual" min_records="1" relation="gte" />
   </expectation>
+  <expectation id="EXP-DISC-073" requirement="REQ-DISC-073" kind="manual">
+    <statement>Browser and API checks show a day bar opening the feed filtered by that day and the selected date field, a match-location bar opening the feed filtered by that location, visible removable day and match chips, a story-grouping caption, and no document overflow at 375, 768 and 1440 pixels</statement>
+    <evidence kind="manual" min_records="1" relation="gte" />
+  </expectation>
 </expectations>

@@ -113,7 +113,8 @@ i.busy { background:#b36b00 }
 .period { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); white-space:nowrap }
 .period select { padding:6px 8px; font-size:13px }
 .day-chart { display:flex; align-items:flex-end; gap:3px; height:90px; padding:8px 10px; border:1px solid var(--line); border-radius:10px; background:#fafcfc; overflow-x:auto }
-.day-chart .day { flex:1 1 0; min-width:4px; height:100%; display:flex; align-items:flex-end; background:#eef4f4; border-radius:3px }
+.day-chart .day { flex:1 1 0; min-width:4px; height:100%; display:flex; align-items:flex-end; background:#eef4f4; border-radius:3px; padding:0 }
+.day-chart button.day:hover { background:#dceae7 }
 .day-chart .day i { display:block; width:100%; min-height:0; background:var(--accent); border-radius:3px 3px 0 0 }
 .chart-caption { font-size:12px; color:var(--muted); margin:6px 0 14px }
 .chart-data { margin:0 0 14px; font-size:12px; color:var(--muted) }
@@ -290,6 +291,7 @@ tbody tr:hover { background:#f8fafb }
 .triage select { padding:7px 9px; font-size:12px }
 .triage input:focus { background:white }
 .triage-filters { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px }
+.active-filters { gap:8px; flex-wrap:wrap; margin-top:8px }
 .triage-filters input,.triage-filters select { font-size:12px; padding:7px 10px }
 .triage-filters input { flex:1; max-width:220px }
 .report-actions { flex-wrap:wrap }

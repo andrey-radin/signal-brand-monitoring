@@ -47,6 +47,8 @@
 #              accepts="workspace" proof="manual">EXP-DISC-071 The workspace keeps one responsive grid: metric cards fill their row at every width, headings share one scale, prose stays within a readable measure, one period control is shown and the schedule panel starts collapsed</invariant>
 #   <invariant id="INV-DISC-076" requirement="REQ-DISC-072" checks="EXP-DISC-072"
 #              accepts="analytics, Analytics, RunHealth" proof="manual">EXP-DISC-072 Analytics selects discovery or publication dates, optionally excludes hidden mentions while still counting them, reports undated mentions and unique stories, exposes the last successful run and opens the matching feed from a metric, platform or source</invariant>
+#   <invariant id="INV-DISC-077" requirement="REQ-DISC-073" checks="EXP-DISC-073"
+#              accepts="workspace" proof="manual">EXP-DISC-073 Day and match-location analytics open the matching feed, the feed shows and clears both filters, stories explain their grouping and the workspace filters by day and match location</invariant>
 # </anchor7>
 """Локальное рабочее место мониторинга."""
 
@@ -347,7 +349,10 @@ def workspace(brand: Term, platform: Platform | None = None, source: str = '',
               limit: int = Query(30, ge=1, le=100), domain: str = '', hidden: bool = False,
               sentiment: Literal['positive', 'neutral', 'negative'] | None = None,
               status: Literal['new', 'in_progress', 'done', 'ignored'] | None = None,
-              tag: str = Query('', max_length=60)) -> Workspace:
+              tag: str = Query('', max_length=60),
+              day: str | None = Query(None, pattern=r'^\d{4}-\d{2}-\d{2}$'),
+              date_field: Literal['found', 'published'] = 'found',
+              matched_in: Literal['summary', 'body', 'page', 'not_recorded'] | None = None) -> Workspace:
     key = _normalize(brand)
     with closing(_connection()) as db:
         _require_topic(db, key)
@@ -374,9 +379,13 @@ def workspace(brand: Term, platform: Platform | None = None, source: str = '',
         params = (key, platform, platform, hidden, sentiment, sentiment, status, status, wanted_tag, wanted_tag)
         sources = db.execute(feed + 'SELECT DISTINCT source' + scope + ' ORDER BY source', params)
         scope += """ AND (?='' OR domain=?) AND (?='' OR source=?) AND (?='' OR instr(normalize(title), ?)>0
-                     OR instr(normalize(coalesce(excerpt,'')), ?)>0)"""
+                     OR instr(normalize(coalesce(excerpt,'')), ?)>0)
+                     AND (? IS NULL OR substr(CASE WHEN ?='published' THEN coalesce(published,'')
+                                                  ELSE found_at END,1,10)=?)
+                     AND (? IS NULL OR coalesce(matched_in,'not_recorded')=?)"""
         query = _normalize(q)
-        params += (domain, domain, source, source, query, query, query)
+        params += (domain, domain, source, source, query, query, query,
+                   day, date_field, day, matched_in, matched_in)
         total = db.execute(feed + 'SELECT count(*)' + scope, params).fetchone()[0]
         rows = db.execute(feed + 'SELECT *' + scope + ' ORDER BY id DESC LIMIT ? OFFSET ?',
                           (*params, limit, offset))
